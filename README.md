@@ -106,7 +106,6 @@ node --test test/*.test.mjs   # 또는 npm test
 node scripts/screenshot.mjs   # 68개 체크 + downloads/sajusise-mvp-mobile.png(390px) / -desktop.png(1440px) / -mobile-chart.png
 ```
 
-- Playwright(크로미움)가 필요합니다(프로젝트 의존성에는 포함하지 않음). `PLAYWRIGHT_MODULE` 또는 `NODE_PATH`로 playwright 경로 지정.
 - Playwright(크로미움)가 필요합니다(프로젝트 의존성에는 포함하지 않음). `PLAYWRIGHT_MODULE` 또는 `NODE_PATH`로 playwright 경로를 지정하고, 필요하면 `PLAYWRIGHT_BROWSERS_PATH`로 브라우저 설치 위치를 지정합니다.
 - 검증 항목 요약: 4탭 동작, 필터·정렬·상세시트·모달, 390px 가로 넘침 없음, 콘솔 오류 0, JSON-LD 4종, 원국 계산 중 **네트워크 요청 0건**, localStorage/sessionStorage 0, 음력/시간모름/진태양시, 조건 필터 링크, 데스크톱 3카드 한 줄.
 
