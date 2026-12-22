@@ -1,9 +1,9 @@
 {
   "schema_version": "1.0",
-  "date_kst": "2026-12-21",
-  "generated_at": "2026-12-21T07:00:00+09:00",
-  "data_version": "2026-12-21.1",
-  "note": "가격 스냅샷 변경 로그. 첫 스냅샷에는 이전 값이 없으므로 변동 항목은 아직 없다.",
+  "date_kst": "2026-12-22",
+  "generated_at": "2026-12-22T13:29:58+09:00",
+  "data_version": "2026-12-22.1",
+  "note": "가격 스냅샷 변경 로그. 필드별 변동과 일일 점검 결과를 기록한다. 값이 확인되지 않은 항목은 변동 없음으로 기록하지 않고 status(unchanged_unverified)로 남긴다.",
   "items": [
     {
       "date": "2026-12-21",
@@ -14,6 +14,127 @@
       "before": null,
       "after": "12개 서비스 1차 공개 확인 스냅샷 생성",
       "reason": "첫 스냅샷",
+      "source_url": null
+    },
+    {
+      "date": "2026-12-22",
+      "service_id": "chosun",
+      "service_name": "조선사주",
+      "product_id": "chosun_aekttaem_newyear",
+      "field": "list_price_krw",
+      "before": null,
+      "after": 115000,
+      "reason": "일일 자동 점검 — 조선사주 공식 정통사주 페이지",
+      "source_url": "https://chosunsaju.com/saju/traditional"
+    },
+    {
+      "date": "2026-12-22",
+      "service_id": "chosun",
+      "service_name": "조선사주",
+      "product_id": "chosun_aekttaem_newyear",
+      "field": "instant_discount_krw",
+      "before": null,
+      "after": 77100,
+      "reason": "일일 자동 점검 — 조선사주 공식 정통사주 페이지",
+      "source_url": "https://chosunsaju.com/saju/traditional"
+    },
+    {
+      "date": "2026-12-22",
+      "service_id": "chosun",
+      "service_name": "조선사주",
+      "product_id": "chosun_traditional_lifetime",
+      "field": "list_price_krw",
+      "before": null,
+      "after": 115000,
+      "reason": "일일 자동 점검 — 조선사주 공식 정통사주 페이지",
+      "source_url": "https://chosunsaju.com/saju/traditional"
+    },
+    {
+      "date": "2026-12-22",
+      "service_id": "chosun",
+      "service_name": "조선사주",
+      "product_id": "chosun_traditional_lifetime",
+      "field": "instant_discount_krw",
+      "before": null,
+      "after": 77100,
+      "reason": "일일 자동 점검 — 조선사주 공식 정통사주 페이지",
+      "source_url": "https://chosunsaju.com/saju/traditional"
+    },
+    {
+      "date": "2026-12-22",
+      "service_id": "chosun",
+      "service_name": "조선사주",
+      "product_id": "chosun_seolhwa_newyear",
+      "field": "list_price_krw",
+      "before": null,
+      "after": 115000,
+      "reason": "일일 자동 점검 — 조선사주 공식 정통사주 페이지",
+      "source_url": "https://chosunsaju.com/saju/traditional"
+    },
+    {
+      "date": "2026-12-22",
+      "service_id": "chosun",
+      "service_name": "조선사주",
+      "product_id": "chosun_seolhwa_newyear",
+      "field": "instant_discount_krw",
+      "before": null,
+      "after": 87100,
+      "reason": "일일 자동 점검 — 조선사주 공식 정통사주 페이지",
+      "source_url": "https://chosunsaju.com/saju/traditional"
+    },
+    {
+      "date": "2026-12-22",
+      "service_id": "chosun",
+      "service_name": "조선사주",
+      "product_id": "chosun_job_guide",
+      "field": "list_price_krw",
+      "before": null,
+      "after": 60000,
+      "reason": "일일 자동 점검 — 조선사주 공식 정통사주 페이지",
+      "source_url": "https://chosunsaju.com/saju/traditional"
+    },
+    {
+      "date": "2026-12-22",
+      "service_id": "chosun",
+      "service_name": "조선사주",
+      "product_id": "chosun_job_guide",
+      "field": "instant_discount_krw",
+      "before": null,
+      "after": 40100,
+      "reason": "일일 자동 점검 — 조선사주 공식 정통사주 페이지",
+      "source_url": "https://chosunsaju.com/saju/traditional"
+    },
+    {
+      "date": "2026-12-22",
+      "service_id": "chosun",
+      "service_name": "조선사주",
+      "product_id": "chosun_csat",
+      "field": "list_price_krw",
+      "before": null,
+      "after": 217000,
+      "reason": "일일 자동 점검 — 조선사주 공식 정통사주 페이지",
+      "source_url": "https://chosunsaju.com/saju/traditional"
+    },
+    {
+      "date": "2026-12-22",
+      "service_id": "chosun",
+      "service_name": "조선사주",
+      "product_id": "chosun_csat",
+      "field": "instant_discount_krw",
+      "before": null,
+      "after": 152000,
+      "reason": "일일 자동 점검 — 조선사주 공식 정통사주 페이지",
+      "source_url": "https://chosunsaju.com/saju/traditional"
+    },
+    {
+      "date": "2026-12-22",
+      "service_id": null,
+      "service_name": null,
+      "product_id": null,
+      "field": "daily_check",
+      "before": "2026-12-21",
+      "after": "검증 52건(변동 5건) · 기존값 유지(미확인) 15건",
+      "reason": "일일 스냅샷 점검 (첫 전일 비교)",
       "source_url": null
     }
   ]
