@@ -1,0 +1,14 @@
+# 사주시세 원격 HTTP MCP Worker — Cloudflare Worker 설정 (Free 플랜, 바인딩 없음)
+# 배포: Cloudflare 대시보드 Workers & Pages → Create Worker (또는 코드 에디터에 worker/dist/sajusise-mcp-worker.mjs 붙여넣기)
+# 로컬 검증: node --test test/worker.test.mjs
+name = "sajusise-mcp"
+main = "index.mjs"
+compatibility_date = "2026-12-21"
+
+# 완전 무상태: KV · D1 · Durable Objects · R2 · 유료 기능 사용 안 함
+workers_dev = true
+preview_urls = false
+
+[vars]
+# Worker 가 데이터를 읽는 사주시세 정적 사이트 (기본값과 동일). 바꿀 때만 사용.
+SAJUSISE_SITE_URL = "https://sajusise.pages.dev"

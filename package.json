@@ -1,0 +1,22 @@
+{
+  "name": "sajusise-mvp",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "사주시세 (SajuSise) — 사주·운세 서비스 일별 가격·혜택·제공 범위 비교 정적 사이트 + 읽기 전용 MCP 서버 (외부 의존성 0)",
+  "engines": {
+    "node": ">=18"
+  },
+  "scripts": {
+    "build": "node scripts/build.mjs",
+    "snapshot": "node scripts/snapshot-update.mjs",
+    "snapshot:dry": "node scripts/snapshot-update.mjs --dry-run",
+    "test": "node --test test/*.test.mjs",
+    "serve": "node scripts/serve.mjs",
+    "screenshot": "node scripts/screenshot.mjs",
+    "mcp": "node mcp/server.mjs",
+    "mcp:http": "node mcp/server.mjs --http --port 8787",
+    "worker:build": "node scripts/build-worker.mjs",
+    "verify:remote": "node verify-local/verify-remote-mcp.mjs"
+  }
+}

@@ -1,0 +1,21 @@
+# dependencies / local environment
+node_modules/
+.env
+.env.*
+!.env.example
+
+# 로컬 검증 산출물·스크린샷·임시 파일 (공개 저장소에 넣지 않는다)
+verify-local/
+downloads/
+browser/
+tmp/
+reports/
+*.zip
+*.log
+
+# 빌드 산출물 (node scripts/build.mjs / GitHub Actions 에서 재생성)
+public/
+
+# OS
+.DS_Store
+Thumbs.db

@@ -1,0 +1,28 @@
+{
+  "schema_version": "1.0",
+  "date_kst": "2026-12-21",
+  "generated_at": "2026-12-21T07:00:00+09:00",
+  "data_version": "2026-12-21.1",
+  "note": "사주 종류 표준 분류. 각 서비스의 지원 여부·무료 여부·최저 실결제가는 data/services.json 의 categories 매트릭스에 기록한다. 확인되지 않은 셀은 미지원이 아니라 '미확인(수집 예정)'이다.",
+  "categories": [
+    { "id": "newyear", "name": "신년운세", "full_name": "신년운세 (2027 정미년)", "description": "2027년 신년 운세 리포트", "order": 1 },
+    { "id": "tojeong", "name": "토정비결", "full_name": "토정비결·신토정비결", "description": "토정비결 계열 연간 풀이", "order": 2 },
+    { "id": "lifetime", "name": "종합·평생사주", "full_name": "종합·평생사주 (전통사주·정통사주)", "description": "평생 사주·정통 사주 리포트", "order": 3 },
+    { "id": "money", "name": "재물운", "full_name": "재물운", "description": "재물·금전운 리포트", "order": 4 },
+    { "id": "love", "name": "연애·재회", "full_name": "연애·재회운", "description": "연애·재회운 리포트", "order": 5 },
+    { "id": "couple", "name": "궁합·결혼", "full_name": "궁합·결혼운", "description": "궁합·결혼운 리포트", "order": 6 },
+    { "id": "career", "name": "직업·사업", "full_name": "직업·취업·사업운", "description": "직업·취업·사업운 리포트", "order": 7 },
+    { "id": "study", "name": "학업·시험", "full_name": "학업·시험운", "description": "학업·시험운 리포트", "order": 8 },
+    { "id": "today", "name": "오늘의 운세", "full_name": "오늘의 운세", "description": "일간 운세", "order": 9 },
+    { "id": "week_month", "name": "주간·월간", "full_name": "주간·월간·달력", "description": "주간·월간·달력형 운세", "order": 10 },
+    { "id": "health", "name": "건강운", "full_name": "건강운", "description": "건강운", "order": 11 },
+    { "id": "face_palm", "name": "관상·손금", "full_name": "관상·손금", "description": "관상·손금 풀이", "order": 12 },
+    { "id": "tarot", "name": "타로", "full_name": "타로", "description": "타로 리딩", "order": 13 },
+    { "id": "ziwei_qimen", "name": "자미두수·주역", "full_name": "자미두수·기문둔갑·주역", "description": "자미두수·기문둔갑·주역 계열", "order": 14 },
+    { "id": "dream", "name": "꿈해몽", "full_name": "꿈해몽", "description": "꿈해몽", "order": 15 },
+    { "id": "phone_consult", "name": "전화·상담", "full_name": "전화·채팅·1:1 상담", "description": "상담사 연결 상담", "order": 16 },
+    { "id": "manseryeok", "name": "만세력", "full_name": "만세력·사주 명식", "description": "만세력·사주 원국 명식", "order": 17 },
+    { "id": "taekil", "name": "택일", "full_name": "택일", "description": "택일", "order": 18 },
+    { "id": "naming", "name": "작명·개명", "full_name": "작명·개명", "description": "작명·개명", "order": 19 }
+  ]
+}

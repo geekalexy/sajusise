@@ -1,0 +1,589 @@
+{
+  "schema_version": "1.0",
+  "date_kst": "2026-12-21",
+  "generated_at": "2026-12-21T07:00:00+09:00",
+  "data_version": "2026-12-21.1",
+  "source_policy": "2026-12-21 웹에서 공개 확인된 사실만 기록한다. 확인되지 않은 가격·분량·환불 조건은 null 로 두고 화면에서 '수집 예정' 또는 '—'로 표시한다. 추정값·예시값을 사실처럼 쓰지 않는다.",
+  "confidence_legend": {
+    "A": "2026-12-21 공식 페이지·공식 스토어 직접 열어 확인",
+    "B": "2026-12-21 검색 결과로 확인한 공식 페이지/스토어 공개 목록(스니펫 기준)",
+    "C": "제3자 비교 사이트 인용(공식 재확인 필요) — 최저가 계산에서 제외",
+    "D": "미확인 — 수집 예정"
+  },
+  "category_matrix_note": "categories 객체에 없는 카테고리는 '미지원'이 아니라 '지원 여부 미확인(수집 예정)'이다. 최저가 계산은 confidence A·B 이면서 availability가 available 인 유료 상품만 사용한다.",
+  "services": [
+    {
+      "id": "jeomsin",
+      "name": "점신",
+      "operator": "테크랩스㈜",
+      "type": "A",
+      "type_label": "종합 운세 앱",
+      "related_party": false,
+      "related_party_note": null,
+      "website_url": "https://apps.apple.com/kr/app/2027점신-신년-관상-사주-타로-궁합-상담-만세력/id960571015",
+      "source_urls": [
+        "https://apps.apple.com/kr/app/2027점신-신년-관상-사주-타로-궁합-상담-만세력/id960571015"
+      ],
+      "confidence": "B",
+      "last_verified_at": "2026-12-21T07:00:00+09:00",
+      "summary": "2027 신년·관상·사주·타로·궁합·상담·만세력. 무료+인앱. 첫 전화 상담 3분 무료, 사전 결제 최대 25% 할인.",
+      "time_unknown_supported": null,
+      "benefits": {
+        "free_scope": {
+          "free_today_fortune": null,
+          "free_manseyeok": null,
+          "free_preview_scope": null,
+          "free_questions_per_day": null,
+          "signup_bonus": null,
+          "free_other": ["첫 전화 상담 3분 무료 (B)"]
+        },
+        "first_purchase": {
+          "welcome_coupon_krw": null,
+          "welcome_discount_pct": 25,
+          "first_charge_bonus": null,
+          "conditions": "사전 결제 최대 25% 할인 (B)"
+        },
+        "events": { "attendance": null, "lucky_pouch": null, "attendance_reward": null, "referral": null, "gift": null, "promo_room": null },
+        "subscription": {
+          "subscription_available": null,
+          "subscription_price_krw": null,
+          "auto_renew": null,
+          "ad_free_option_krw": 2900,
+          "ad_free_option_note": "광고 제거(행운패스) 1개월 2,900원·3개월 7,500원 (B, App Store KR)"
+        },
+        "report_format": { "pages": null, "chapters": null, "chapters_summary": null, "char_count": null, "char_count_summary": null, "pdf_save": null, "reread_period_days": null, "expiry_days": null, "audio": null, "note": null },
+        "support": { "one_on_one_question": null, "followup_chat": null, "phone_consult": true, "cs_hours": null },
+        "refund": { "policy_url": null, "refund_before_generation": null, "refund_after_generation": null, "subscription_cancel": null, "summary": null }
+      },
+      "categories": {
+        "newyear": { "supported": true, "free": null, "min_final_price_krw": null, "product_id": null, "note": "2027 신년 메뉴 확인 (B) — 가격 수집 예정", "confidence": "B" },
+        "face_palm": { "supported": true, "free": null, "min_final_price_krw": null, "product_id": null, "note": "관상 메뉴 확인 (B) — 가격 수집 예정", "confidence": "B" },
+        "lifetime": { "supported": true, "free": null, "min_final_price_krw": null, "product_id": null, "note": "사주 메뉴 확인 (B) — 가격 수집 예정", "confidence": "B" },
+        "tarot": { "supported": true, "free": null, "min_final_price_krw": null, "product_id": null, "note": "타로 메뉴 확인 (B) — 가격 수집 예정", "confidence": "B" },
+        "couple": { "supported": true, "free": null, "min_final_price_krw": null, "product_id": null, "note": "궁합 메뉴 확인 (B) — 가격 수집 예정", "confidence": "B" },
+        "phone_consult": { "supported": true, "free": null, "min_final_price_krw": null, "product_id": null, "note": "상담 메뉴 확인 (B) — 첫 전화 상담 3분 무료, 분당 요금 수집 예정", "confidence": "B" },
+        "manseryeok": { "supported": true, "free": null, "min_final_price_krw": null, "product_id": null, "note": "만세력 메뉴 확인 (B) — 가격 수집 예정", "confidence": "B" }
+      },
+      "notes": [
+        "앱스토어 공개 IAP: 광고 제거 1개월 2,900원·3개월 7,500원, 소원카드 1개 4,400원·2개 9,900원·5개 22,000원·10+1개 44,000원 (B, App Store KR)",
+        "첫 전화 상담 3분 무료, 사전 결제 최대 25% 할인, 행운패스(광고 제거) (B)",
+        "상담 분당·상품별 실결제가, 무료 범위, 환불 수집 예정"
+      ]
+    },
+    {
+      "id": "forceteller",
+      "name": "포스텔러",
+      "operator": "UN7QI3 Inc.",
+      "type": "A",
+      "type_label": "종합 운세 앱",
+      "related_party": false,
+      "related_party_note": null,
+      "website_url": "https://play.google.com/store/apps/details?id=com.un7qi3.forceteller",
+      "source_urls": [
+        "https://apps.apple.com/us/app/id1262949138",
+        "https://play.google.com/store/apps/details?id=com.un7qi3.forceteller",
+        "https://sajupick.app/saju-services/forceteller"
+      ],
+      "confidence": "B",
+      "last_verified_at": "2026-12-21T07:00:00+09:00",
+      "summary": "2027 신년·토정비결·정통사주·타로·점성술·주역·자미두수. 무료+인앱. 공식 소개 '200쪽 이상 상세 풀이', 6,000건 이상 무료/유료, 46개 주제.",
+      "time_unknown_supported": null,
+      "benefits": {
+        "free_scope": {
+          "free_today_fortune": null,
+          "free_manseyeok": null,
+          "free_preview_scope": null,
+          "free_questions_per_day": null,
+          "signup_bonus": null,
+          "free_other": null
+        },
+        "first_purchase": { "welcome_coupon_krw": null, "welcome_discount_pct": null, "first_charge_bonus": null, "conditions": null },
+        "events": { "attendance": null, "lucky_pouch": null, "attendance_reward": null, "referral": null, "gift": null, "promo_room": null },
+        "subscription": { "subscription_available": null, "subscription_price_krw": null, "auto_renew": null, "ad_free_option_krw": null },
+        "report_format": { "pages": null, "chapters": null, "chapters_summary": null, "char_count": null, "char_count_summary": null, "pdf_save": null, "reread_period_days": null, "expiry_days": null, "audio": null, "note": "공식 소개 기준 '200쪽 이상 상세 풀이', 46개 주제 (B)" },
+        "support": { "one_on_one_question": null, "followup_chat": null, "phone_consult": null, "cs_hours": null },
+        "refund": { "policy_url": null, "refund_before_generation": null, "refund_after_generation": null, "subscription_cancel": null, "summary": null }
+      },
+      "categories": {
+        "newyear": { "supported": true, "free": null, "min_final_price_krw": null, "product_id": null, "note": "2027 신년 메뉴 확인 (B) — 가격 수집 예정", "confidence": "B" },
+        "tojeong": { "supported": true, "free": null, "min_final_price_krw": null, "product_id": null, "note": "토정비결 메뉴 확인 (B) — 가격 수집 예정", "confidence": "B" },
+        "lifetime": { "supported": true, "free": null, "min_final_price_krw": null, "product_id": null, "note": "정통사주 메뉴 확인 (B) — 가격 수집 예정", "confidence": "B" },
+        "tarot": { "supported": true, "free": null, "min_final_price_krw": null, "product_id": null, "note": "타로 메뉴 확인 (B) — 가격 수집 예정", "confidence": "B" },
+        "ziwei_qimen": { "supported": true, "free": null, "min_final_price_krw": null, "product_id": null, "note": "자미두수·주역·점성술 메뉴 확인 (B) — 가격 수집 예정", "confidence": "B" }
+      },
+      "notes": [
+        "해외 앱스토어 IAP: 200포스 $1.99–7,200포스 $70.99 (B, App Store US)",
+        "국내가(제3자 인용): 200포스 3,300원·500포스 7,700원 (C, 사주픽 2026-11-04) — 공식 재확인 필요",
+        "국내 코인(포스/복채) 충전 단가·상품별 소모 코인, 첫 결제 혜택 수집 예정"
+      ]
+    },
+    {
+      "id": "hellobot",
+      "name": "헬로우봇",
+      "operator": "㈜뉴럴아케이드",
+      "type": "A",
+      "type_label": "종합 운세 앱",
+      "related_party": false,
+      "related_party_note": null,
+      "website_url": "https://hellobot.co/store/free",
+      "source_urls": [
+        "https://apps.apple.com/kr/app/id1294957719",
+        "https://hellobot.co/store/free"
+      ],
+      "confidence": "B",
+      "last_verified_at": "2026-12-21T07:00:00+09:00",
+      "summary": "200개 이상 사주·타로 평생 무료, 콘텐츠 12,366건. 하트(코인) 충전·멤버십 26,000원/월.",
+      "time_unknown_supported": null,
+      "benefits": {
+        "free_scope": {
+          "free_today_fortune": null,
+          "free_manseyeok": null,
+          "free_preview_scope": null,
+          "free_questions_per_day": null,
+          "signup_bonus": null,
+          "free_other": ["200개 이상 사주·타로 평생 무료 (B)", "콘텐츠 12,366건 (B)"]
+        },
+        "first_purchase": {
+          "welcome_coupon_krw": null,
+          "welcome_discount_pct": null,
+          "first_charge_bonus": "하트 구매 10% 페이백 (B)",
+          "conditions": null
+        },
+        "events": { "attendance": null, "lucky_pouch": null, "attendance_reward": null, "referral": null, "gift": null, "promo_room": null },
+        "subscription": { "subscription_available": true, "subscription_price_krw": 26000, "auto_renew": true, "ad_free_option_krw": null },
+        "report_format": { "pages": null, "chapters": null, "chapters_summary": null, "char_count": null, "char_count_summary": null, "pdf_save": null, "reread_period_days": null, "expiry_days": null, "audio": null, "note": null },
+        "support": { "one_on_one_question": null, "followup_chat": null, "phone_consult": null, "cs_hours": null },
+        "refund": { "policy_url": null, "refund_before_generation": null, "refund_after_generation": null, "subscription_cancel": null, "summary": null }
+      },
+      "categories": {
+        "lifetime": { "supported": true, "free": true, "min_final_price_krw": 0, "product_id": null, "note": "200개 이상 사주 콘텐츠 평생 무료 (B)", "confidence": "B" },
+        "tarot": { "supported": true, "free": true, "min_final_price_krw": 0, "product_id": null, "note": "타로 콘텐츠 평생 무료 (B)", "confidence": "B" }
+      },
+      "notes": [
+        "하트 IAP: 12개 3,300·25개 6,500·50개 11,000·75개 14,000·100개 17,000·150개 24,000·200개 31,900원 (B, App Store KR)",
+        "멤버십 26,000원/월(자동갱신) (B, App Store KR)",
+        "유료 스킬별 하트 소모, 무료 스킬 범위 수집 예정"
+      ]
+    },
+
+    {
+      "id": "sajugate",
+      "name": "사주게이트",
+      "operator": "포필러스디",
+      "type": "B",
+      "type_label": "AI 사주·리포트 웹",
+      "related_party": false,
+      "related_party_note": null,
+      "website_url": "https://www.sajugate.com/shop/",
+      "source_urls": ["https://www.sajugate.com/shop/"],
+      "confidence": "B",
+      "last_verified_at": "2026-12-21T07:00:00+09:00",
+      "summary": "만세력PRO 기간 이용권·토큰제(사주풀이AI·타로점AI). 토큰·이용권에 표시가 대비 할인가를 표시(예: 토큰 4개 4,400→2,200원, 만세력PRO 30일 33,000→11,000원).",
+      "time_unknown_supported": null,
+      "benefits": {
+        "free_scope": { "free_today_fortune": null, "free_manseyeok": null, "free_preview_scope": null, "free_questions_per_day": null, "signup_bonus": null, "free_other": null },
+        "first_purchase": { "welcome_coupon_krw": null, "welcome_discount_pct": null, "first_charge_bonus": null, "conditions": null },
+        "events": { "attendance": null, "lucky_pouch": null, "attendance_reward": null, "referral": null, "gift": null, "promo_room": null },
+        "subscription": { "subscription_available": null, "subscription_price_krw": null, "auto_renew": null, "ad_free_option_krw": null },
+        "report_format": { "pages": null, "chapters": null, "chapters_summary": null, "char_count": null, "char_count_summary": null, "pdf_save": null, "reread_period_days": null, "expiry_days": null, "audio": null, "note": null },
+        "support": { "one_on_one_question": null, "followup_chat": null, "phone_consult": null, "cs_hours": null },
+        "refund": { "policy_url": null, "refund_before_generation": null, "refund_after_generation": null, "subscription_cancel": null, "summary": null }
+      },
+      "categories": {
+        "manseryeok": { "supported": true, "free": null, "min_final_price_krw": 3300, "product_id": "sajugate_manseyeokpro_1d", "note": "만세력PRO 1일 3,300원(정가 5,500원) (B)", "confidence": "B" },
+        "lifetime": { "supported": true, "free": null, "min_final_price_krw": null, "product_id": null, "note": "사주풀이AI — 토큰제, 회당 토큰 소모량 미공개 (B)", "confidence": "B" },
+        "tarot": { "supported": true, "free": null, "min_final_price_krw": null, "product_id": null, "note": "타로점AI — 토큰제, 회당 토큰 소모량 미공개 (B)", "confidence": "B" }
+      },
+      "notes": [
+        "토큰 4개 4,400→2,200·10개 11,000→5,500·20개 22,000→9,900원 (B, sajugate.com/shop)",
+        "만세력PRO 1일 5,500→3,300·7일 16,500→7,700·30일 33,000→11,000·60일 55,000→19,800원 (B)",
+        "사주풀이AI·타로점AI 토큰제 (B)",
+        "토큰 소모량(회당), 프로모 기간 수집 예정"
+      ]
+    },
+    {
+      "id": "mitjul",
+      "name": "밑줄사주",
+      "operator": "텔로머레이스",
+      "type": "B",
+      "type_label": "AI 사주·리포트 웹",
+      "related_party": false,
+      "related_party_note": null,
+      "website_url": "https://mitjulsaju.com/compare",
+      "source_urls": ["https://mitjulsaju.com/compare"],
+      "confidence": "B",
+      "last_verified_at": "2026-12-21T07:00:00+09:00",
+      "summary": "무료 결과(8자·밑줄 풀이 3대목·2027 미리보기·카드 2장, 가입 없음). 유료 '팔자 한 권' 14,900원(8부 15장·PDF·질문 1회). 입력값 서버 미저장.",
+      "time_unknown_supported": null,
+      "benefits": {
+        "free_scope": {
+          "free_today_fortune": null,
+          "free_manseyeok": null,
+          "free_preview_scope": "무료 결과: 8자·밑줄 풀이 3대목·2027 미리보기·카드 2장 (가입 없음) (B)",
+          "free_questions_per_day": null,
+          "signup_bonus": null,
+          "free_other": ["2027 미리보기 (B)", "카드 2장 (B)"]
+        },
+        "first_purchase": { "welcome_coupon_krw": null, "welcome_discount_pct": null, "first_charge_bonus": null, "conditions": null },
+        "events": { "attendance": null, "lucky_pouch": null, "attendance_reward": null, "referral": null, "gift": null, "promo_room": null },
+        "subscription": { "subscription_available": null, "subscription_price_krw": null, "auto_renew": null, "ad_free_option_krw": null },
+        "report_format": {
+          "pages": null, "chapters": 15, "chapters_summary": "8부 15장", "char_count": null, "char_count_summary": null,
+          "pdf_save": true, "reread_period_days": null, "expiry_days": null, "audio": null,
+          "note": "5년 점수표·부적 12장 포함 (B)"
+        },
+        "support": { "one_on_one_question": 1, "followup_chat": null, "phone_consult": null, "cs_hours": null },
+        "refund": { "policy_url": null, "refund_before_generation": null, "refund_after_generation": null, "subscription_cancel": null, "summary": null }
+      },
+      "categories": {
+        "lifetime": { "supported": true, "free": null, "min_final_price_krw": 14900, "product_id": "mitjul_palja_one_book", "note": "팔자 한 권(8부 15장·5년 점수표·부적 12장·PDF·질문 1회)", "confidence": "B" },
+        "newyear": { "supported": true, "free": true, "min_final_price_krw": null, "product_id": null, "note": "무료 결과에 2027 미리보기 포함 (B)", "confidence": "B" }
+      },
+      "notes": [
+        "입력값 서버 미저장 (B)",
+        "계산 기준 공개 (B)",
+        "환불 규정·재열람 기간 수집 예정"
+      ]
+    },
+    {
+      "id": "myeongmun",
+      "name": "명문사주",
+      "operator": null,
+      "type": "B",
+      "type_label": "AI 사주·리포트 웹",
+      "related_party": false,
+      "related_party_note": null,
+      "website_url": "https://myeongmunsaju.com/pricing",
+      "source_urls": ["https://myeongmunsaju.com/pricing"],
+      "confidence": "B",
+      "last_verified_at": "2026-12-21T07:00:00+09:00",
+      "summary": "가격표 공개: 오늘 하루 990원(3장·약 3,000자)부터 평생 사주 정본 29,000원(30장·약 50,300자), 전권 49,000원(정가 63,900원). 생년월일 서버 미저장·30일 파기.",
+      "time_unknown_supported": null,
+      "benefits": {
+        "free_scope": { "free_today_fortune": null, "free_manseyeok": null, "free_preview_scope": null, "free_questions_per_day": null, "signup_bonus": null, "free_other": null },
+        "first_purchase": { "welcome_coupon_krw": null, "welcome_discount_pct": null, "first_charge_bonus": null, "conditions": "2027 달력 첫 결제 990원 (B)" },
+        "events": { "attendance": null, "lucky_pouch": null, "attendance_reward": null, "referral": null, "gift": null, "promo_room": null },
+        "subscription": { "subscription_available": null, "subscription_price_krw": null, "auto_renew": null, "ad_free_option_krw": null },
+        "report_format": {
+          "pages": null, "chapters": null, "chapters_summary": "3~30장(상품별)", "char_count": null, "char_count_summary": "약 3,000~50,300자(상품별)",
+          "pdf_save": null, "reread_period_days": null, "expiry_days": null, "audio": null,
+          "per_product": {
+            "오늘 하루 정밀": "3장·약 3,000자",
+            "2027 달력": "14장·약 4,320자",
+            "2027 신년운세": "21장·약 23,700자",
+            "평생 사주 정본": "30장·약 50,300자"
+          },
+          "note": "분량 미공개 상품(서른 날·연애 심층·결혼운·재물운·적성·기질 심화·전권)의 자수는 수집 예정"
+        },
+        "support": { "one_on_one_question": null, "followup_chat": null, "phone_consult": null, "cs_hours": null },
+        "refund": { "policy_url": null, "refund_before_generation": null, "refund_after_generation": null, "subscription_cancel": null, "summary": null }
+      },
+      "categories": {
+        "today": { "supported": true, "free": null, "min_final_price_krw": 990, "product_id": "myeongmun_today_990", "note": "오늘 하루 정밀 3장·약 3,000자", "confidence": "B" },
+        "week_month": { "supported": true, "free": null, "min_final_price_krw": 990, "product_id": "myeongmun_calendar_2027", "note": "2027 달력 첫 결제 990원(14장) · 서른 날 4,900원", "confidence": "B" },
+        "newyear": { "supported": true, "free": null, "min_final_price_krw": 15900, "product_id": "myeongmun_newyear_2027", "note": "2027 신년운세 21장·약 23,700자", "confidence": "B" },
+        "lifetime": { "supported": true, "free": null, "min_final_price_krw": 29000, "product_id": "myeongmun_lifetime", "note": "평생 사주 정본 30장·약 50,300자 · 기질 심화 9,900원", "confidence": "B" },
+        "love": { "supported": true, "free": null, "min_final_price_krw": 19000, "product_id": "myeongmun_love", "note": "연애 심층 19,000원 — 분량 미공개", "confidence": "B" },
+        "couple": { "supported": true, "free": null, "min_final_price_krw": 15900, "product_id": "myeongmun_marriage", "note": "결혼운 15,900원 — 분량 미공개", "confidence": "B" },
+        "money": { "supported": true, "free": null, "min_final_price_krw": 15900, "product_id": "myeongmun_money", "note": "재물운 15,900원 — 분량 미공개", "confidence": "B" },
+        "career": { "supported": true, "free": null, "min_final_price_krw": 15900, "product_id": "myeongmun_aptitude", "note": "적성 15,900원 — 분량 미공개", "confidence": "B" }
+      },
+      "notes": [
+        "전권 49,000원(정가 63,900원) (B)",
+        "생년월일 서버 미저장·30일 파기 (B)",
+        "환불 기준·재열람 화면 수집 예정"
+      ]
+    },
+    {
+      "id": "chunmun",
+      "name": "천문사주",
+      "operator": null,
+      "type": "B",
+      "type_label": "AI 사주·리포트 웹",
+      "related_party": false,
+      "related_party_note": null,
+      "website_url": "https://www.chunmunsaju.com/",
+      "source_urls": ["https://www.chunmunsaju.com/"],
+      "confidence": "B",
+      "last_verified_at": "2026-12-21T07:00:00+09:00",
+      "summary": "정통사주 39,000→22,900원, 2027 신년 45,000→29,900원, 재물·사업·연애·궁합·학업 35,000→19,900원.",
+      "time_unknown_supported": null,
+      "benefits": {
+        "free_scope": { "free_today_fortune": null, "free_manseyeok": null, "free_preview_scope": null, "free_questions_per_day": null, "signup_bonus": null, "free_other": null },
+        "first_purchase": { "welcome_coupon_krw": null, "welcome_discount_pct": null, "first_charge_bonus": null, "conditions": null },
+        "events": { "attendance": null, "lucky_pouch": null, "attendance_reward": null, "referral": null, "gift": null, "promo_room": null },
+        "subscription": { "subscription_available": null, "subscription_price_krw": null, "auto_renew": null, "ad_free_option_krw": null },
+        "report_format": { "pages": null, "chapters": null, "chapters_summary": null, "char_count": null, "char_count_summary": null, "pdf_save": null, "reread_period_days": null, "expiry_days": null, "audio": null, "note": null },
+        "support": { "one_on_one_question": null, "followup_chat": null, "phone_consult": null, "cs_hours": null },
+        "refund": { "policy_url": null, "refund_before_generation": null, "refund_after_generation": null, "subscription_cancel": null, "summary": null }
+      },
+      "categories": {
+        "lifetime": { "supported": true, "free": null, "min_final_price_krw": 22900, "product_id": "chunmun_traditional", "note": "정통사주 39,000→22,900원", "confidence": "B" },
+        "newyear": { "supported": true, "free": null, "min_final_price_krw": 29900, "product_id": "chunmun_newyear_2027", "note": "2027 신년 45,000→29,900원", "confidence": "B" },
+        "money": { "supported": true, "free": null, "min_final_price_krw": 19900, "product_id": "chunmun_money", "note": "재물 35,000→19,900원", "confidence": "B" },
+        "career": { "supported": true, "free": null, "min_final_price_krw": 19900, "product_id": "chunmun_business", "note": "사업 35,000→19,900원", "confidence": "B" },
+        "love": { "supported": true, "free": null, "min_final_price_krw": 19900, "product_id": "chunmun_love", "note": "연애 35,000→19,900원", "confidence": "B" },
+        "couple": { "supported": true, "free": null, "min_final_price_krw": 19900, "product_id": "chunmun_couple", "note": "궁합 35,000→19,900원", "confidence": "B" },
+        "study": { "supported": true, "free": null, "min_final_price_krw": 19900, "product_id": "chunmun_study", "note": "학업 35,000→19,900원", "confidence": "B" }
+      },
+      "notes": [
+        "정통사주 39,000→22,900원, 2027 신년 45,000→29,900원, 재물·사업·연애·궁합·학업 35,000→19,900원 (B, chunmunsaju.com)",
+        "분량·자수·환불 수집 예정"
+      ]
+    },
+    {
+      "id": "chosun",
+      "name": "조선사주",
+      "operator": null,
+      "type": "B",
+      "type_label": "AI 사주·리포트 웹",
+      "related_party": false,
+      "related_party_note": null,
+      "website_url": "https://chosunsaju.com/saju/traditional",
+      "source_urls": ["https://chosunsaju.com/saju/traditional"],
+      "confidence": "B",
+      "last_verified_at": "2026-12-21T07:00:00+09:00",
+      "summary": "2027 신년 115,000→37,900원(67% 할인), 액땜 신년·평생 정통사주 37,900원, 설화 신년 27,900원, 취업공략 19,900원, 수능사주 65,000원.",
+      "time_unknown_supported": null,
+      "benefits": {
+        "free_scope": { "free_today_fortune": null, "free_manseyeok": null, "free_preview_scope": null, "free_questions_per_day": null, "signup_bonus": null, "free_other": null },
+        "first_purchase": { "welcome_coupon_krw": null, "welcome_discount_pct": null, "first_charge_bonus": null, "conditions": null },
+        "events": { "attendance": null, "lucky_pouch": null, "attendance_reward": null, "referral": null, "gift": null, "promo_room": null },
+        "subscription": { "subscription_available": null, "subscription_price_krw": null, "auto_renew": null, "ad_free_option_krw": null },
+        "report_format": { "pages": null, "chapters": null, "chapters_summary": null, "char_count": null, "char_count_summary": null, "pdf_save": null, "reread_period_days": null, "expiry_days": null, "audio": null, "note": null },
+        "support": { "one_on_one_question": null, "followup_chat": null, "phone_consult": null, "cs_hours": null },
+        "refund": { "policy_url": null, "refund_before_generation": null, "refund_after_generation": null, "subscription_cancel": null, "summary": null }
+      },
+      "categories": {
+        "newyear": { "supported": true, "free": null, "min_final_price_krw": 27900, "product_id": "chosun_seolhwa_newyear", "note": "설화 신년 27,900원 · 2027 신년 37,900원(정가 115,000원) · 액땜 신년 37,900원", "confidence": "B" },
+        "lifetime": { "supported": true, "free": null, "min_final_price_krw": 37900, "product_id": "chosun_traditional_lifetime", "note": "평생 정통사주 37,900원", "confidence": "B" },
+        "career": { "supported": true, "free": null, "min_final_price_krw": 19900, "product_id": "chosun_job_guide", "note": "취업공략 19,900원", "confidence": "B" },
+        "study": { "supported": true, "free": null, "min_final_price_krw": 65000, "product_id": "chosun_csat", "note": "수능사주 65,000원", "confidence": "B" }
+      },
+      "notes": [
+        "2027 신년 115,000→37,900원(67% 할인) (B, chosunsaju.com)",
+        "액땜 신년 37,900·평생 정통사주 37,900·설화 신년 27,900·취업공략 19,900·수능사주 65,000원 (B)",
+        "분량·환불 수집 예정"
+      ]
+    },
+
+    {
+      "id": "chunmyung",
+      "name": "천명",
+      "operator": "천명앤컴퍼니 (통신판매중개)",
+      "type": "C",
+      "type_label": "전화·상담 중개",
+      "related_party": false,
+      "related_party_note": null,
+      "website_url": "https://chunmyung.com/tellers/2631",
+      "source_urls": [
+        "https://apps.apple.com/kr/app/id1523393136",
+        "https://chunmyung.com/tellers/2631"
+      ],
+      "confidence": "B",
+      "last_verified_at": "2026-12-21T07:00:00+09:00",
+      "summary": "전화·채팅·방문 상담 중개. '10,000원부터', 최초 결제 외 추가 상담료 없음. 70만 고객·25만 후기.",
+      "time_unknown_supported": null,
+      "benefits": {
+        "free_scope": { "free_today_fortune": null, "free_manseyeok": null, "free_preview_scope": null, "free_questions_per_day": null, "signup_bonus": null, "free_other": null },
+        "first_purchase": { "welcome_coupon_krw": null, "welcome_discount_pct": null, "first_charge_bonus": null, "conditions": "최초 결제 외 추가 상담료 없음 (B)" },
+        "events": { "attendance": null, "lucky_pouch": null, "attendance_reward": null, "referral": null, "gift": null, "promo_room": null },
+        "subscription": { "subscription_available": null, "subscription_price_krw": null, "auto_renew": null, "ad_free_option_krw": null },
+        "report_format": { "pages": null, "chapters": null, "chapters_summary": null, "char_count": null, "char_count_summary": null, "pdf_save": null, "reread_period_days": null, "expiry_days": null, "audio": null, "note": null },
+        "support": { "one_on_one_question": null, "followup_chat": null, "phone_consult": true, "cs_hours": null },
+        "refund": { "policy_url": null, "refund_before_generation": null, "refund_after_generation": null, "subscription_cancel": null, "summary": null }
+      },
+      "categories": {
+        "phone_consult": { "supported": true, "free": null, "min_final_price_krw": 10000, "product_id": "chunmyung_consult_min", "note": "전화·채팅·방문 상담, '10,000원부터' — 상담사별 요금 상이 (B)", "confidence": "B" }
+      },
+      "notes": [
+        "전화·채팅·방문 상담, '10,000원부터' (B, App Store KR)",
+        "촛불 IAP: 3개 2,100·10개 3,600·22개 7,100·46개 14,300·142개 42,900·244개 71,500원 (B, App Store KR)",
+        "상담사 페이지 예: 30,000원(40% 할인 18,000원) (B, chunmyung.com/tellers/2631)",
+        "70만 고객·25만 후기 (B)",
+        "상담사별 요금 분포, 무료 범위 수집 예정"
+      ]
+    },
+    {
+      "id": "sajucheongung",
+      "name": "사주천궁",
+      "operator": "㈜멘토뱅크",
+      "type": "C",
+      "type_label": "전화·상담 중개",
+      "related_party": false,
+      "related_party_note": null,
+      "website_url": "https://play.google.com/store/apps/details?id=kr.co.mentorbank.www.n46saju",
+      "source_urls": [
+        "https://play.google.com/store/apps/details?id=kr.co.mentorbank.www.n46saju",
+        "https://korean-fortune.com/s/saju-cheongung/"
+      ],
+      "confidence": "B",
+      "last_verified_at": "2026-12-21T07:00:00+09:00",
+      "summary": "060·선불 전화 상담, 10만+ 다운로드. 나눔상담 30초 400–600원. 첫 결제 3,000원→3만 코인(10배). 무료 띠별 운세·꿈해몽.",
+      "time_unknown_supported": null,
+      "benefits": {
+        "free_scope": {
+          "free_today_fortune": null,
+          "free_manseyeok": null,
+          "free_preview_scope": null,
+          "free_questions_per_day": null,
+          "signup_bonus": null,
+          "free_other": ["무료 띠별 운세 (B)", "무료 꿈해몽 (B)"]
+        },
+        "first_purchase": {
+          "welcome_coupon_krw": null,
+          "welcome_discount_pct": null,
+          "first_charge_bonus": "첫 결제 3,000원→3만 코인(10배), 앱 첫 결제 2만원→5만 코인(2.5배) (B)",
+          "conditions": "결제액 6–12% 코인 증정 (B)"
+        },
+        "events": { "attendance": null, "lucky_pouch": null, "attendance_reward": null, "referral": null, "gift": null, "promo_room": null },
+        "subscription": { "subscription_available": null, "subscription_price_krw": null, "auto_renew": null, "ad_free_option_krw": null },
+        "report_format": { "pages": null, "chapters": null, "chapters_summary": null, "char_count": null, "char_count_summary": null, "pdf_save": null, "reread_period_days": null, "expiry_days": null, "audio": null, "note": null },
+        "support": { "one_on_one_question": null, "followup_chat": null, "phone_consult": true, "cs_hours": null },
+        "refund": { "policy_url": null, "refund_before_generation": null, "refund_after_generation": null, "subscription_cancel": null, "summary": null }
+      },
+      "categories": {
+        "phone_consult": { "supported": true, "free": null, "min_final_price_krw": 400, "product_id": "sajucheongung_nanum_30s", "note": "나눔상담 30초 400–600원 (B) · 선불 30초 1,200원·060 30초 1,300원 (C)", "confidence": "B" },
+        "today": { "supported": true, "free": true, "min_final_price_krw": 0, "product_id": null, "note": "무료 띠별 운세 (B)", "confidence": "B" },
+        "dream": { "supported": true, "free": true, "min_final_price_krw": 0, "product_id": null, "note": "무료 꿈해몽 (B)", "confidence": "B" }
+      },
+      "notes": [
+        "060·선불 전화 상담, 10만+ 다운로드 (B, Google Play)",
+        "나눔상담 30초 400–600원 (B, Google Play)",
+        "선불 30초 1,200원·060 30초 1,300원 (C, Ask 운세 2026-11-13) — 공식 재확인 필요",
+        "분당 요금 공식 재확인, 무료 범위 수집 예정"
+      ]
+    },
+
+    {
+      "id": "shinhanlife",
+      "name": "신한라이프 운세/사주",
+      "operator": "신한라이프 (계산 화면 제휴사 ㈜고든)",
+      "type": "D",
+      "type_label": "무료(포털·금융)",
+      "related_party": false,
+      "related_party_note": null,
+      "website_url": null,
+      "source_urls": [
+        "https://dream-routine.tistory.com/13",
+        "https://sigmajin.com/2027년-신년운세-무료-사이트/"
+      ],
+      "confidence": "B",
+      "last_verified_at": "2026-12-21T07:00:00+09:00",
+      "summary": "웹 '혜택>생활서비스>운세/사주'에서 로그인·회원가입 없이 100% 무료. 2027 신토정비결·건강운·부자되기·평생운세·오늘의 운세·주간·타로·궁합. 시진 선택 필수('모름' 없음).",
+      "time_unknown_supported": false,
+      "benefits": {
+        "free_scope": {
+          "free_today_fortune": true,
+          "free_manseyeok": true,
+          "free_preview_scope": "전체 무료 (로그인·회원가입 없음) (B)",
+          "free_questions_per_day": null,
+          "signup_bonus": null,
+          "free_other": [
+            "2027 신토정비결 (B)",
+            "건강운 (B)",
+            "부자되기 (B)",
+            "평생운세 (B)",
+            "오늘의 운세 (B)",
+            "주간 운세 (B)",
+            "타로 (B)",
+            "궁합 (B)",
+            "사주 명식·대운·총론·재물·직장/사업·가정/건강·이성/대인·월별 세운 (B)"
+          ]
+        },
+        "first_purchase": { "welcome_coupon_krw": null, "welcome_discount_pct": null, "first_charge_bonus": null, "conditions": null },
+        "events": { "attendance": null, "lucky_pouch": null, "attendance_reward": null, "referral": null, "gift": null, "promo_room": null },
+        "subscription": { "subscription_available": null, "subscription_price_krw": null, "auto_renew": null, "ad_free_option_krw": null },
+        "report_format": { "pages": null, "chapters": null, "chapters_summary": null, "char_count": null, "char_count_summary": null, "pdf_save": null, "reread_period_days": null, "expiry_days": null, "audio": null, "note": "결과: 사주 명식·대운·총론·재물·직장/사업·가정/건강·이성/대인·월별 세운 (B)" },
+        "support": { "one_on_one_question": null, "followup_chat": null, "phone_consult": false, "cs_hours": null },
+        "refund": { "policy_url": null, "refund_before_generation": null, "refund_after_generation": null, "subscription_cancel": null, "summary": null }
+      },
+      "categories": {
+        "tojeong": { "supported": true, "free": true, "min_final_price_krw": 0, "product_id": "shinhanlife_free_2027", "note": "2027 신토정비결 웹 무료 (B)", "confidence": "B" },
+        "health": { "supported": true, "free": true, "min_final_price_krw": 0, "product_id": "shinhanlife_free_2027", "note": "건강운 무료 (B)", "confidence": "B" },
+        "money": { "supported": true, "free": true, "min_final_price_krw": 0, "product_id": "shinhanlife_free_2027", "note": "부자되기 무료 (B)", "confidence": "B" },
+        "lifetime": { "supported": true, "free": true, "min_final_price_krw": 0, "product_id": "shinhanlife_free_2027", "note": "평생운세 무료 (B)", "confidence": "B" },
+        "today": { "supported": true, "free": true, "min_final_price_krw": 0, "product_id": "shinhanlife_free_2027", "note": "오늘의 운세 무료 (B)", "confidence": "B" },
+        "week_month": { "supported": true, "free": true, "min_final_price_krw": 0, "product_id": "shinhanlife_free_2027", "note": "주간·월별 세운 무료 (B)", "confidence": "B" },
+        "tarot": { "supported": true, "free": true, "min_final_price_krw": 0, "product_id": "shinhanlife_free_2027", "note": "타로 무료 (B)", "confidence": "B" },
+        "couple": { "supported": true, "free": true, "min_final_price_krw": 0, "product_id": "shinhanlife_free_2027", "note": "궁합 무료 (B)", "confidence": "B" },
+        "manseryeok": { "supported": true, "free": true, "min_final_price_krw": 0, "product_id": "shinhanlife_free_2027", "note": "사주 명식·대운 결과 포함 무료 (B)", "confidence": "B" }
+      },
+      "notes": [
+        "웹 '혜택>생활서비스>운세/사주', 로그인·회원가입 없이 100% 무료 (B, dream-routine.tistory.com·sigmajin.com 2027년 신년운세 무료 사이트 정리)",
+        "계산 화면 제휴사 ㈜고든 (B)",
+        "시진 선택 필수('모름' 없음) (B)",
+        "앱 '신한 SOL라이프'는 로그인 조건 (B)",
+        "2027년판 갱신일, 화면 변경 감지 수집 예정"
+      ]
+    },
+
+    {
+      "id": "wunari",
+      "name": "운나리",
+      "operator": "마이크루 (MYCREW)",
+      "type": "E",
+      "type_label": "자사(동일 기준 편입)",
+      "related_party": true,
+      "related_party_note": "운영사 마이크루의 자사 서비스. 다른 서비스와 동일한 등록 기준·표시 형식으로 편입하며 상단 고정·점수 조작·별도 강조 없음. 연애·학업은 '판매 준비중'으로 그대로 표기.",
+      "website_url": "https://wunari.mycrew.run/",
+      "source_urls": ["https://wunari.mycrew.run/"],
+      "confidence": "A",
+      "last_verified_at": "2026-12-21T07:00:00+09:00",
+      "summary": "무료 오늘의 운세·3D 정원. 유료 리포트 7종(신년·전통·궁합·재물·직업·연애·학업) 전 상품 첫 장 무료. 공개 복주머니 2027-01-31까지 500장.",
+      "time_unknown_supported": null,
+      "benefits": {
+        "free_scope": {
+          "free_today_fortune": true,
+          "free_manseyeok": null,
+          "free_preview_scope": "첫 장 무료(유료 전 상품) (A)",
+          "free_questions_per_day": null,
+          "signup_bonus": null,
+          "free_other": ["오늘의 운세 (A)", "3D 정원 (A)"]
+        },
+        "first_purchase": { "welcome_coupon_krw": null, "welcome_discount_pct": null, "first_charge_bonus": null, "conditions": null },
+        "events": {
+          "attendance": null,
+          "lucky_pouch": "공개 복주머니: 2027-01-31까지 500장 (A)",
+          "attendance_reward": null,
+          "referral": null,
+          "gift": null,
+          "promo_room": null
+        },
+        "subscription": { "subscription_available": null, "subscription_price_krw": null, "auto_renew": null, "ad_free_option_krw": null },
+        "report_format": {
+          "pages": null, "chapters": null, "chapters_summary": "7~15장(상품별)", "char_count": null, "char_count_summary": null,
+          "pdf_save": null, "reread_period_days": null, "expiry_days": null, "audio": null,
+          "per_product": {
+            "2027 신년운세": "7장·12개월",
+            "전통 종합 사주": "15장",
+            "궁합": "12장",
+            "재물": "8장",
+            "직업": "12장",
+            "연애": "8장 (판매 준비중)",
+            "학업": "11장 (판매 준비중)"
+          },
+          "note": "전 상품 첫 장 무료 (A)"
+        },
+        "support": { "one_on_one_question": null, "followup_chat": null, "phone_consult": null, "cs_hours": null },
+        "refund": { "policy_url": null, "refund_before_generation": null, "refund_after_generation": null, "subscription_cancel": null, "summary": null }
+      },
+      "categories": {
+        "newyear": { "supported": true, "free": false, "min_final_price_krw": 12900, "product_id": "wunari_newyear_2027", "note": "7장·12개월, 18,000→12,900원, 첫 장 무료 (A)", "confidence": "A" },
+        "lifetime": { "supported": true, "free": false, "min_final_price_krw": 19900, "product_id": "wunari_traditional", "note": "전통 종합 사주 15장, 29,000→19,900원, 첫 장 무료 (A)", "confidence": "A" },
+        "couple": { "supported": true, "free": false, "min_final_price_krw": 8900, "product_id": "wunari_couple", "note": "12장, 12,000→8,900원, 첫 장 무료 (A)", "confidence": "A" },
+        "money": { "supported": true, "free": false, "min_final_price_krw": 8900, "product_id": "wunari_money", "note": "8장, 12,000→8,900원, 첫 장 무료 (A)", "confidence": "A" },
+        "career": { "supported": true, "free": false, "min_final_price_krw": 8900, "product_id": "wunari_career", "note": "12장, 12,000→8,900원, 첫 장 무료 (A)", "confidence": "A" },
+        "love": { "supported": true, "free": false, "min_final_price_krw": 8900, "product_id": "wunari_love", "note": "판매 준비중 · 8장, 12,000→8,900원, 첫 장 무료 (A)", "confidence": "A", "availability": "preparing" },
+        "study": { "supported": true, "free": false, "min_final_price_krw": 8900, "product_id": "wunari_study", "note": "판매 준비중 · 11장, 12,000→8,900원, 첫 장 무료 (A)", "confidence": "A", "availability": "preparing" },
+        "today": { "supported": true, "free": true, "min_final_price_krw": 0, "product_id": null, "note": "오늘의 운세 무료 (A)", "confidence": "A" }
+      },
+      "notes": [
+        "전 상품 첫 장 무료 (A)",
+        "공개 복주머니 2027-01-31까지 500장 (A)",
+        "연애·학업은 판매 준비중 (A) — 가격은 공개 표시 기준이며 현재 구매 불가",
+        "자수, 환불 규정, 재열람 기간 수집 예정"
+      ]
+    }
+  ]
+}

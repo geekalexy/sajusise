@@ -1,0 +1,232 @@
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>사주시세 — 사주·운세 가격·혜택 일별 시세표 ({{AS_OF_DATE}})</title>
+  <meta name="description" content="국내 사주·운세 12곳의 2027 신년운세·전통사주·재물·연애·궁합·직업·학업 가격과 무료 범위·분량·환불·이벤트를 같은 기준으로 비교하는 중립 시세표. 확인되지 않은 값은 수집 예정으로 투명 표기. 무료 원국 계산기 포함(서버 전송 0건).">
+  <link rel="canonical" href="{{SITE_URL}}/">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="사주시세">
+  <meta property="og:title" content="사주시세 — 사주·운세 가격·혜택 일별 시세표">
+  <meta property="og:description" content="{{AS_OF_DATE}} 기준 국내 사주·운세 12곳의 표시가·실결제가·혜택·제공 범위를 같은 형식으로 비교하는 중립 시세표.">
+  <meta property="og:url" content="{{SITE_URL}}/">
+  <meta property="og:locale" content="ko_KR">
+  <meta name="twitter:card" content="summary">
+  <meta name="theme-color" content="#0f172a">
+  <link rel="stylesheet" href="./assets/styles.css">
+  <link rel="alternate" type="text/plain" href="./llms.txt" title="llms.txt">
+  {{JSON_LD}}
+</head>
+<body data-tab="prices">
+  <a class="skip-link" href="#main">본문으로 건너뛰기</a>
+
+  <header class="site-header">
+    <div class="header-inner">
+      <div class="brand-block">
+        <a class="brand" href="./" aria-label="사주시세 홈">
+          <span class="brand-mark" aria-hidden="true"><i></i><i></i><i></i></span>
+          <span class="brand-name">사주시세</span>
+        </a>
+        <p class="brand-tagline">사주·운세 가격·혜택 비교 시세표</p>
+      </div>
+      <div class="header-meta" aria-label="데이터 기준일">
+        <span class="asof-label">기준일</span>
+        <time class="asof-date" datetime="{{AS_OF_DATE}}">{{AS_OF_DATE}}</time>
+        <span class="asof-time">{{GENERATED_TIME}}</span>
+        <span class="version-chip" title="데이터 버전">v{{DATA_VERSION}}</span>
+      </div>
+    </div>
+  </header>
+
+  <main id="main">
+    <section class="summary" aria-label="오늘의 시세 요약">
+      <div class="summary-grid">
+        {{SUMMARY_CARDS}}
+      </div>
+      <p class="summary-note">
+        가격은 확인 시점 기준 스냅샷이며 변동될 수 있습니다. 최저가 기준: <strong>A·B 등급 · 판매 중(available) · 무료 제외 · 즉시 적용 할인만 반영</strong> (C·D 등급과 판매 준비중 상품은 제외).
+      </p>
+    </section>
+
+    <nav class="tabs" role="tablist" aria-label="사주시세 기능">
+      <button class="tab" id="tab-prices" type="button" role="tab" aria-controls="panel-prices" aria-selected="true" data-tab="prices">
+        <span class="tab-num" aria-hidden="true">1</span><span class="tab-full">일별 시세표</span><span class="tab-short">시세표</span>
+      </button>
+      <button class="tab" id="tab-benefits" type="button" role="tab" aria-controls="panel-benefits" aria-selected="false" tabindex="-1" data-tab="benefits">
+        <span class="tab-num" aria-hidden="true">2</span><span class="tab-full">혜택 비교</span><span class="tab-short">혜택 비교</span>
+      </button>
+      <button class="tab" id="tab-categories" type="button" role="tab" aria-controls="panel-categories" aria-selected="false" tabindex="-1" data-tab="categories">
+        <span class="tab-num" aria-hidden="true">3</span><span class="tab-full">사주 종류</span><span class="tab-short">사주 종류</span>
+      </button>
+      <button class="tab" id="tab-chart" type="button" role="tab" aria-controls="panel-chart" aria-selected="false" tabindex="-1" data-tab="chart">
+        <span class="tab-num" aria-hidden="true">4</span><span class="tab-full">내 원국 무료</span><span class="tab-short">내 원국</span>
+      </button>
+    </nav>
+
+    <!-- ① 일별 시세표 -->
+    <section id="panel-prices" class="panel" role="tabpanel" aria-labelledby="tab-prices">
+      <h2 class="panel-title">① 일별 시세표 <small>표시가 → 실결제가, 전일 대비, 출처·신뢰 등급</small></h2>
+      <div class="filter-bar" role="group" aria-label="시세표 필터">
+        <label class="field"><span>카테고리</span>
+          <select id="price-category" aria-label="카테고리 필터"></select>
+        </label>
+        <label class="field"><span>타입</span>
+          <select id="price-type" aria-label="타입 필터">
+            <option value="all">전체 타입</option>
+            <option value="A">A · 종합앱</option>
+            <option value="B">B · AI·리포트</option>
+            <option value="C">C · 상담</option>
+            <option value="D">D · 무료(포털·금융)</option>
+            <option value="E">E · 자사(운나리)</option>
+          </select>
+        </label>
+        <label class="field"><span>가격대</span>
+          <select id="price-band" aria-label="가격대 필터">
+            <option value="all">전체 가격대</option>
+            <option value="under_10000">1만원 이하</option>
+            <option value="10000_20000">1만~2만원</option>
+            <option value="20000_40000">2만~4만원</option>
+            <option value="over_40000">4만원 이상</option>
+          </select>
+        </label>
+        <label class="field"><span>정렬</span>
+          <select id="price-sort" aria-label="정렬">
+            <option value="final_asc">실결제가 낮은순</option>
+            <option value="list_asc">표시가 낮은순</option>
+            <option value="name_asc">서비스명순</option>
+          </select>
+        </label>
+      </div>
+      <p class="result-count" id="price-count" aria-live="polite"></p>
+      <div id="price-table-wrap" class="table-wrap table-wrap--price" aria-live="polite"></div>
+      <p class="table-help">행을 누르면 상세 시트(표시가·할인·확인 시각·출처·혜택 요약)가 열립니다. 표는 가로로 스크롤되며 첫 열(서비스)이 고정됩니다. <span class="badge badge-new">신규</span>는 첫 스냅샷이라 전일 비교가 없다는 뜻입니다.</p>
+    </section>
+
+    <!-- ② 혜택 비교 -->
+    <section id="panel-benefits" class="panel" role="tabpanel" aria-labelledby="tab-benefits" hidden>
+      <h2 class="panel-title">② 혜택 비교 <small>점수·별점 없이 확인된 사실만 같은 기준으로</small></h2>
+      <div class="benefit-controls">
+        <p class="control-label">비교할 서비스 <small>최대 3곳</small></p>
+        <div id="benefit-chips" class="chip-row" role="group" aria-label="비교할 서비스 선택"></div>
+        <p class="hint" id="benefit-hint">확인되지 않은 항목은 <span class="pending">수집 예정</span>으로 표시합니다. 추정값을 사실처럼 쓰지 않습니다.</p>
+      </div>
+      <div id="benefit-compare" class="table-wrap table-wrap--compare" aria-live="polite"></div>
+      <h3 class="section-heading">서비스 상세 <small>12곳 · 가격·혜택·출처 한눈에</small></h3>
+      <div id="service-list" class="service-list"></div>
+    </section>
+
+    <!-- ③ 사주 종류 -->
+    <section id="panel-categories" class="panel" role="tabpanel" aria-labelledby="tab-categories" hidden>
+      <h2 class="panel-title">③ 사주 종류 <small>서비스 × 카테고리 매트릭스 (지원·무료·최저 실결제가)</small></h2>
+      <div class="filter-bar filter-bar--cat" role="group" aria-label="매트릭스 필터">
+        <label class="field"><span>타입</span>
+          <select id="cat-type" aria-label="타입 필터">
+            <option value="all">전체 타입</option>
+            <option value="A">A · 종합앱</option>
+            <option value="B">B · AI·리포트</option>
+            <option value="C">C · 상담</option>
+            <option value="D">D · 무료(포털·금융)</option>
+            <option value="E">E · 자사(운나리)</option>
+          </select>
+        </label>
+        <label class="field"><span>가격대</span>
+          <select id="cat-band" aria-label="가격대 필터">
+            <option value="all">전체 가격대</option>
+            <option value="under_10000">1만원 이하</option>
+            <option value="10000_20000">1만~2만원</option>
+            <option value="20000_40000">2만~4만원</option>
+            <option value="over_40000">4만원 이상</option>
+          </select>
+        </label>
+        <label class="check-field check-field--box cat-free-toggle"><input type="checkbox" id="cat-free-only"><span>무료만 보기</span></label>
+      </div>
+      <p class="control-label">카테고리 선택 <small>다중 선택 가능</small></p>
+      <div id="cat-chips" class="chip-row" role="group" aria-label="카테고리 선택"></div>
+      <p class="result-count" id="cat-count" aria-live="polite"></p>
+      <div id="cat-matrix" class="table-wrap table-wrap--matrix" aria-live="polite"></div>
+      <p class="table-help">— 는 미지원이 아니라 <strong>지원 여부 미확인(수집 예정)</strong>입니다. 셀의 가격은 확인된 최저 실결제가이며, <span class="mx-conf">C</span> 는 제3자 인용(재확인 필요)으로 최저가 계산에서 제외됩니다. 행을 누르면 서비스 상세가 열립니다.</p>
+    </section>
+
+    <!-- ④ 내 원국 무료 확인 -->
+    <section id="panel-chart" class="panel" role="tabpanel" aria-labelledby="tab-chart" hidden>
+      <h2 class="panel-title">④ 나의 원국 무료 확인 <small>브라우저 내 100% 로컬 계산 · 무저장</small></h2>
+      <div class="privacy-banner" role="note">
+        <strong>서버 전송 0건 · 저장 없음</strong>
+        <p>입력한 생년월일·시간은 이 브라우저 안에서만 계산됩니다. 서버로 보내지 않고, 어디에도 저장하지 않으며(localStorage 저장 옵션 기본 OFF), 분석 이벤트에도 포함하지 않습니다.</p>
+      </div>
+
+      <form id="chart-form" class="chart-form" novalidate autocomplete="off">
+        <fieldset class="field-group">
+          <legend>달력</legend>
+          <label class="radio"><input type="radio" name="calendar" value="solar" checked><span>양력</span></label>
+          <label class="radio"><input type="radio" name="calendar" value="lunar"><span>음력</span></label>
+        </fieldset>
+
+        <div class="form-row">
+          <label class="field field-grow"><span>생년월일</span>
+            <input type="date" id="birth-date" name="birth_date" min="1900-01-01" max="2050-12-31" required>
+          </label>
+          <label class="field" id="lunar-leap-field" hidden><span>음력 구분</span>
+            <select id="lunar-leap" name="lunar_leap">
+              <option value="flat">평달</option>
+              <option value="leap">윤달</option>
+            </select>
+          </label>
+        </div>
+
+        <div class="form-row">
+          <label class="field field-grow"><span>출생 시각 (KST)</span>
+            <input type="time" id="birth-time" name="birth_time" step="60">
+          </label>
+          <label class="check-field check-field--box"><input type="checkbox" id="time-unknown"><span>시간 모름</span></label>
+        </div>
+
+        <details class="advanced">
+          <summary>계산 옵션 (진태양시·야자시)</summary>
+          <div class="advanced-body">
+            <label class="check-field check-field--box"><input type="checkbox" id="true-solar"><span>진태양시 보정 (출생지 경도 기준)</span></label>
+            <label class="field"><span>출생지 경도 (동경 °)</span>
+              <input type="number" id="longitude" value="127.0" min="124" max="132" step="0.1" inputmode="decimal" disabled>
+            </label>
+            <label class="check-field check-field--box"><input type="checkbox" id="late-jasi" checked><span>야자시 적용 (23:00 이후는 다음 날 일주로 계산)</span></label>
+          </div>
+        </details>
+
+        <p class="form-error" id="chart-error" role="alert" hidden></p>
+
+        <div class="form-actions">
+          <button type="submit" class="btn-primary" id="chart-submit">무료로 내 원국 보기</button>
+          <button type="button" class="btn-ghost" id="chart-reset">초기화</button>
+        </div>
+      </form>
+
+      <div id="chart-result" class="chart-result" aria-live="polite"></div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="footer-inner">
+      <p class="footer-relations">
+        <strong>운영: 마이크루(대표 남영우)</strong> · 운나리와 같은 회사이나 동일 기준으로 일반 항목 1곳만 편입, 상단 고정·점수 조작 없음.
+        <a href="./about/relations.html">관계사 고지 전문 →</a>
+      </p>
+      <p class="footer-disclaimer">사주는 전통 해석 기반 참고 정보이며 의료·법률·투자 판단을 대신하지 않습니다. 이 사이트는 특정 서비스를 추천하지 않으며 별점·적중률·순위를 제공하지 않습니다. 가격은 확인 시점 기준이며 변동될 수 있으므로 최종 결제 전 각 서비스 공식 페이지를 확인하세요.</p>
+      <p class="footer-meta">
+        데이터 기준 {{AS_OF_DATE}} {{GENERATED_TIME}} · data_version {{DATA_VERSION}} ·
+        <a href="./llms.txt">llms.txt</a> ·
+        <a href="./llms-full.txt">llms-full.txt</a> ·
+        <a href="./api/v1/prices/today.json">JSON API</a> ·
+        <a href="./.well-known/mcp.json">MCP 카드</a>
+      </p>
+      <p class="footer-copy">© 2026 사주시세 (SajuSise) · 마이크루 · 데이터 라이선스 CC BY 4.0 (사실 데이터)</p>
+    </div>
+  </footer>
+
+  <button class="floating-cta" id="floating-cta" type="button">내 원국 무료로 보기</button>
+  <div id="sheet-root"></div>
+  <div id="toast" class="toast" role="status" aria-live="polite"></div>
+
+  <script type="module" src="./assets/app.js"></script>
+</body>
+</html>
