@@ -890,8 +890,9 @@ function qPageHtml(cat) {
     .filter((it) => (it.category || []).includes(cat.id) && isEligible(it))
     .sort(byFinalAsc);
   const cheapest = catItems[0] || null;
+  const relatedIds = new Set(services.filter((s) => s.related_party).map((s) => s.id));
   const rows = catItems.map((it) => `        <tr>
-          <td>${escapeHtml(it.service_name)}</td>
+          <td>${escapeHtml(it.service_name)}${relatedIds.has(it.service_id) ? ' <span class="badge badge-rel">관계사</span>' : ''}</td>
           <td>${escapeHtml(it.product_name)}</td>
           <td>${fmtWon(it.final_price_krw)}</td>
           <td><span class="badge badge-${it.confidence.toLowerCase()}">${it.confidence}</span></td>
@@ -951,7 +952,7 @@ function qPageHtml(cat) {
     .map((s) => {
       const c = s.categories[cat.id];
       return `        <tr>
-          <td>${escapeHtml(s.name)}</td>
+          <td>${escapeHtml(s.name)}${s.related_party ? ' <span class="badge badge-rel">관계사</span>' : ''}</td>
           <td>${c.supported ? '지원' : '미지원'}</td>
           <td>${c.free === true ? '무료' : c.free === false ? '유료' : '미확인'}</td>
           <td>${escapeHtml(c.note || '—')}</td>
@@ -993,6 +994,9 @@ ${supportRows}
   <meta property="og:image" content="${SITE_URL}/assets/og-image.png">
   <meta property="og:locale" content="ko_KR">
   <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="${escapeHtml(cat.name)} 가격 비교 — 사주시세">
+  <meta name="twitter:description" content="${escapeHtml(cat.name)} 가격을 ${DATE_KST} 기준으로 비교한 중립 시세표.">
+  <meta name="twitter:image" content="${SITE_URL}/assets/og-image.png">
   <meta name="theme-color" content="#0f172a">
   <link rel="icon" href="/favicon.svg" type="image/svg+xml">
   <link rel="stylesheet" href="/assets/styles.css">
@@ -1042,8 +1046,8 @@ for (const slug of Q_SLUGS) {
 }
 writeFile('q/index.html', `<!doctype html>
 <html lang="ko">
-<head><meta charset="utf-8"><meta name="robots" content="noindex"><title>질의별 가격 비교 — 사주시세</title>
-<link rel="canonical" href="${SITE_URL}/q/"><link rel="stylesheet" href="/assets/styles.css"></head>
+<head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="robots" content="noindex"><title>질의별 가격 비교 — 사주시세</title>
+<link rel="icon" href="/favicon.svg" type="image/svg+xml"><link rel="canonical" href="${SITE_URL}/q/"><link rel="stylesheet" href="/assets/styles.css"></head>
 <body data-tab="prices"><main id="main" class="about-main"><h1 class="about-title">질의별 가격 비교</h1><ul>
 ${Q_SLUGS.map((s) => { const c = categoriesFile.categories.find((x) => x.id === s); return `  <li><a href="/q/${s}.html">${escapeHtml(c.name)} 가격 비교</a></li>`; }).join('\n')}
 </ul><p><a href="/">사주시세 홈 →</a></p></main></body></html>
@@ -1058,6 +1062,7 @@ const notFoundHtml = `<!doctype html>
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="robots" content="noindex">
   <title>페이지를 찾을 수 없습니다 — 사주시세</title>
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml">
   <link rel="stylesheet" href="/assets/styles.css">
 </head>
 <body data-tab="prices">
