@@ -853,9 +853,14 @@ function jsonLdGraph() {
   };
 }
 
+function jsonLdScript(obj) {
+  // </script> 조기 종료·HTML 파서 혼동 방지: < 를 \u003c 로 이스케이프
+  return JSON.stringify(obj, null, 2).replace(/</g, '\\u003c');
+}
+
 // 4-9. HTML 페이지 생성
 const indexTemplate = readFileSync(join(SRC_DIR, 'index.html'), 'utf8');
-const jsonLd = `<script type="application/ld+json">\n${JSON.stringify(jsonLdGraph(), null, 2)}\n</script>`;
+const jsonLd = `<script type="application/ld+json">\n${jsonLdScript(jsonLdGraph())}\n</script>`;
 const indexHtml = indexTemplate
   .replaceAll('{{SITE_URL}}', SITE_URL)
   .replaceAll('{{DATA_VERSION}}', priceFile.data_version)
@@ -988,16 +993,20 @@ ${supportRows}
   <meta property="og:description" content="${escapeHtml(cat.name)} 가격을 ${DATE_KST} 기준으로 비교한 중립 시세표.">
   <meta property="og:url" content="${SITE_URL}/q/${cat.id}.html">
   <meta property="og:image" content="${SITE_URL}/assets/og-image.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="${escapeHtml(cat.name)} 가격 비교 — 사주시세">
   <meta property="og:locale" content="ko_KR">
   <meta name="twitter:card" content="summary_large_image">
   <meta name="twitter:title" content="${escapeHtml(cat.name)} 가격 비교 — 사주시세">
   <meta name="twitter:description" content="${escapeHtml(cat.name)} 가격을 ${DATE_KST} 기준으로 비교한 중립 시세표.">
   <meta name="twitter:image" content="${SITE_URL}/assets/og-image.png">
+  <meta name="twitter:image:alt" content="${escapeHtml(cat.name)} 가격 비교 — 사주시세">
   <meta name="theme-color" content="#0f172a">
   <link rel="icon" href="/favicon.svg" type="image/svg+xml">
   <link rel="stylesheet" href="/assets/styles.css">
   <script type="application/ld+json">
-${JSON.stringify(ld, null, 2)}
+${jsonLdScript(ld)}
   </script>
 </head>
 <body data-tab="prices">
@@ -1050,9 +1059,20 @@ for (const slug of Q_SLUGS) {
 }
 writeFile('q/index.html', `<!doctype html>
 <html lang="ko">
-<head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="robots" content="noindex"><title>질의별 가격 비교 — 사주시세</title>
-<link rel="icon" href="/favicon.svg" type="image/svg+xml"><link rel="canonical" href="${SITE_URL}/q/"><link rel="stylesheet" href="/assets/styles.css"></head>
-<body data-tab="prices"><main id="main" class="about-main"><h1 class="about-title">질의별 가격 비교</h1><ul>
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="robots" content="noindex">
+  <meta name="description" content="사주시세 질의별 가격 비교 목차 — 16개 카테고리별 최저 실결제가 페이지로 이동합니다.">
+  <meta name="theme-color" content="#0f172a">
+  <title>질의별 가격 비교 — 사주시세</title>
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+  <link rel="canonical" href="${SITE_URL}/q/">
+  <link rel="stylesheet" href="/assets/styles.css">
+</head>
+<body data-tab="prices"><main id="main" class="about-main"><h1 class="about-title">질의별 가격 비교</h1>
+<p class="sub">카테고리별 최저 실결제가를 같은 기준(A·B 등급 · 판매 중 상품 · 무료 제외)으로 정리한 페이지입니다. 최신 기준일은 각 페이지 상단에 표시됩니다.</p>
+<ul>
 ${Q_SLUGS.map((s) => { const c = categoriesFile.categories.find((x) => x.id === s); return `  <li><a href="/q/${s}.html">${escapeHtml(c.name)} 가격 비교</a></li>`; }).join('\n')}
 </ul><p><a href="/">사주시세 홈 →</a></p></main></body></html>
 `);
@@ -1063,8 +1083,9 @@ const notFoundHtml = `<!doctype html>
 <html lang="ko">
 <head>
   <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <meta name="robots" content="noindex">
+  <meta name="theme-color" content="#0f172a">
   <title>페이지를 찾을 수 없습니다 — 사주시세</title>
   <link rel="icon" href="/favicon.svg" type="image/svg+xml">
   <link rel="stylesheet" href="/assets/styles.css">
@@ -1072,7 +1093,13 @@ const notFoundHtml = `<!doctype html>
 <body data-tab="prices">
   <main id="main" class="about-main">
     <h1 class="about-title">페이지를 찾을 수 없습니다</h1>
-    <p>주소가 바뀌었거나 없는 페이지입니다.</p>
+    <p>주소가 바뀌었거나 없는 페이지입니다. 아래에서 찾으실 수 있어요.</p>
+    <ul>
+      <li><a href="/">사주시세 홈 — 전체 가격 시세표</a></li>
+      <li><a href="/q/">질의별 가격 비교 목차 (16개 카테고리)</a></li>
+      <li><a href="/about/relations">관계사 고지</a></li>
+      <li><a href="/llms.txt">llms.txt</a></li>
+    </ul>
     <p><a href="/">사주시세 홈으로 →</a></p>
   </main>
 </body>

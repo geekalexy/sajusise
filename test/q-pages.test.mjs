@@ -46,3 +46,22 @@ test('build: /q 16페이지·h1·FAQ·404·sitemap 산출물', () => {
   assert.ok(!sitemap.includes('llms.txt'));
   assert.ok(sitemap.includes('/about/relations<'));
 });
+
+test('P1/P2 follow-ups: q index/404 메타, og dims, JSON-LD 이스케이프, faq-item 스타일', () => {
+  const qidx = readFileSync(join(PUB, 'q', 'index.html'), 'utf8');
+  assert.ok(qidx.includes('name="viewport"'), 'q index viewport');
+  assert.ok(qidx.includes('name="description"'), 'q index description');
+  assert.ok(qidx.includes('favicon.svg'), 'q index favicon');
+  const nf = readFileSync(join(PUB, '404.html'), 'utf8');
+  assert.ok(nf.includes('/q/'), '404 안내 링크');
+  assert.ok(nf.includes('/about/relations'), '404 relations 링크');
+  const q = readFileSync(join(PUB, 'q', 'newyear.html'), 'utf8');
+  assert.ok(q.includes('og:image:width') && q.includes('og:image:height') && q.includes('og:image:alt'));
+  assert.ok(q.includes('twitter:image:alt'));
+  const home = readFileSync(join(PUB, 'index.html'), 'utf8');
+  const m = home.match(/<script type="application\/ld\+json">([\s\S]*?)<\/script>/);
+  assert.ok(m[1].includes('\\u003c') || !m[1].includes('<'), 'JSON-LD < escaped');
+  assert.doesNotThrow(() => JSON.parse(m[1]));
+  const css = readFileSync(join(PUB, 'assets', 'styles.css'), 'utf8');
+  assert.ok(css.includes('.faq-item'), 'faq-item style');
+});
