@@ -40,7 +40,7 @@ const browser = await chromium.launch({ headless: true, args: ['--no-sandbox', '
 
 try {
   // ── 0. 정적 파일 HTTP 확인 ──
-  for (const path of ['/', '/llms.txt', '/llms-full.txt', '/.well-known/mcp.json', '/api/v1/prices/today.json', '/api/v1/benefits.json', '/api/v1/categories.json', '/api/v1/meta.json', '/robots.txt', '/sitemap.xml', '/about/relations.html']) {
+  for (const path of ['/', '/llms.txt', '/llms-full.txt', '/.well-known/mcp.json', '/api/v1/prices/today.json', '/api/v1/benefits.json', '/api/v1/categories.json', '/api/v1/meta.json', '/robots.txt', '/sitemap.xml', '/about/relations']) {
     const res = await fetch(base + path);
     check(res.status === 200, `GET ${path} → ${res.status}`);
   }
@@ -74,8 +74,8 @@ try {
   check((await page.locator('#card-free').innerText()).includes('신한라이프'), '요약 카드: 무료 범위 최강 신한라이프');
   check((await page.locator('#card-services').innerText()).includes('12'), '요약 카드: 등록 서비스 12곳');
   const footerText = await page.locator('.site-footer').innerText();
-  check(footerText.includes('운영: 마이크루(대표 남영우)') && footerText.includes('운나리와 같은 회사이나 동일 기준으로 일반 항목 1곳만 편입'), '푸터 관계사 투명 고지');
-  check(await page.locator('.site-footer a[href="./about/relations.html"]').count() === 1, '푸터 relations 링크');
+  check(footerText.includes('마이크루 대표 남영우') && footerText.includes('관계사 고지 전문'), '푸터 관계사 고지 링크');
+  check(await page.locator('.site-footer a[href="./about/relations"]').count() === 1, '푸터 relations 링크');
 
   // JSON-LD
   const ldTypes = await page.evaluate(() => {

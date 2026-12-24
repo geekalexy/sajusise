@@ -277,9 +277,18 @@ rmSync(PUBLIC_DIR, { recursive: true, force: true });
 mkdirSync(PUBLIC_DIR, { recursive: true });
 
 // 4-1. 정적 자산 복사
-for (const f of ['styles.css', 'app.js', 'saju-engine.js', 'lunar-data.js', 'solar-terms-data.js']) {
+for (const f of ['styles.css', 'app.js', 'saju-engine.js', 'lunar-data.js', 'solar-terms-data.js', 'og-image.png']) {
   cpSync(join(SRC_DIR, f), join(PUBLIC_DIR, 'assets', f), { recursive: true });
 }
+
+// 4-1b. favicon (SVG) — /favicon.ico 가 홈 HTML을 반환하던 문제 대응
+writeFile('favicon.svg', `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64">
+  <rect width="64" height="64" rx="14" fill="#0f172a"/>
+  <rect x="16" y="36" width="8" height="12" rx="2" fill="#e2e8f0" opacity="0.75"/>
+  <rect x="28" y="28" width="8" height="20" rx="2" fill="#e2e8f0" opacity="0.9"/>
+  <rect x="40" y="18" width="8" height="30" rx="2" fill="#ffffff"/>
+</svg>
+`);
 
 // 4-2. API JSON
 const priceToday = envelope({
@@ -438,6 +447,7 @@ const llmsLines = [
   '',
   '## 머신 판독용 문서·데이터',
   `- [전체 요약](${SITE_URL}/llms-full.txt): 12곳 가격·혜택·카테고리·FAQ·API·MCP 전문`,
+  `- 질의별 가격 비교 페이지 16개: ${SITE_URL}/q/{slug}.html (예: ${SITE_URL}/q/newyear.html)`,
   `- [오늘의 시세 JSON](${SITE_URL}/api/v1/prices/today.json)`,
   `- [혜택 비교 JSON](${SITE_URL}/api/v1/benefits.json)`,
   `- [사주 종류 매트릭스 JSON](${SITE_URL}/api/v1/categories.json)`,
@@ -456,7 +466,7 @@ const llmsLines = [
   '',
   '## 사람용 사이트',
   `- ${SITE_URL}/ — ① 일별 시세표 ② 혜택 비교 ③ 사주 종류 ④ 내 원국 무료 확인(브라우저 내 계산·서버 전송 0건)`,
-  `- ${SITE_URL}/about/relations.html — 운영 주체·관계사 고지`,
+  `- ${SITE_URL}/about/relations — 운영 주체·관계사 고지`,
   '',
   '## 표기 규칙',
   '- confidence: A=공식 페이지 직접 확인 · B=공식 스토어·페이지 공개 목록 · C=제3자 인용(최저가 제외) · D=미확인',
@@ -551,6 +561,7 @@ full.push(`- ${SITE_URL}/api/v1/meta.json — 데이터 버전·요약·엔드�
 full.push(`- ${SITE_URL}/api/v1/services.json — 서비스 기본 정보·혜택·카테고리 매트릭스`);
 full.push(`- ${SITE_URL}/api/v1/prices/today.json — 최신(${DATE_KST}) 일별 시세표`);
 full.push(`- ${SITE_URL}/api/v1/prices/history/{service_id}.json — 서비스별 일별 이력`);
+full.push(`- 질의별 가격 비교 페이지: ${categoriesFile.categories.filter((c) => c.order >= 1 && c.order <= 16).map((c) => `${SITE_URL}/q/${c.id}.html`).join(' · ')}`);
 full.push(`- ${SITE_URL}/api/v1/prices/${DATE_KST.slice(0, 7)}.json — 월별 스냅샷`);
 full.push(`- ${SITE_URL}/api/v1/benefits.json — 혜택 비교(7축)`);
 full.push(`- ${SITE_URL}/api/v1/categories.json — 카테고리 매트릭스`);
@@ -577,7 +588,7 @@ for (const f of faqs) {
 }
 full.push('## 9. 면책·고지');
 full.push(`- ${SITE_DISCLAIMER}`);
-full.push(`- 운영: 마이크루(대표 남영우) · 관계사 고지: ${SITE_URL}/about/relations.html`);
+full.push(`- 운영: 마이크루(대표 남영우) · 관계사 고지: ${SITE_URL}/about/relations`);
 full.push('- 가격 오류 제보·정정: 접수 후 24시간 내 재확인 목표. 정정 시 변경 로그에 기록합니다.');
 full.push(`- 인용 시 기준일(${DATE_KST})과 출처(사주시세 ${SITE_URL})를 함께 표기해 주세요.`);
 full.push('');
@@ -607,10 +618,6 @@ function buildFaqs(sum, svcs) {
     {
       q: '가격 데이터는 얼마나 믿을 수 있나요?',
       a: 'A는 공식 페이지 직접 확인, B는 공식 스토어·페이지 공개 목록, C는 제3자 인용이며 C·D 등급은 최저가 계산과 가격 필터에서 제외합니다. 확인되지 않은 값은 추측하지 않고 null("수집 예정")로 표시합니다. 가격은 스냅샷이며 변동될 수 있으므로 최종 결제 전 공식 페이지를 확인하세요.',
-    },
-    {
-      q: '운나리의 운영사와 어떤 관계인가요?',
-      a: '사주시세는 마이크루(대표 남영우)가 운영하며 운나리 운영사와 같은 회사입니다. 운나리는 다른 서비스와 동일한 등록 기준과 표시 형식으로 비교되는 1개 항목이며, 상단 고정·강조 배지·점수 조작이 없습니다. 연애·학업은 판매 준비중으로 그대로 표기합니다.',
     },
     {
       q: '가격은 어떻게 갱신되나요?',
@@ -718,7 +725,7 @@ writeFile('robots.txt', [
   '',
 ].join('\n'));
 
-const sitemapUrls = ['/', '/about/relations.html', '/llms.txt', '/llms-full.txt', '/.well-known/mcp.json', '/api/v1/meta.json', '/api/v1/prices/today.json', '/api/v1/benefits.json', '/api/v1/categories.json', '/api/v1/services.json'];
+const sitemapUrls = ['/', '/about/relations', ...categoriesFile.categories.filter((c) => c.order >= 1 && c.order <= 16).map((c) => `/q/${c.id}.html`)];
 writeFile('sitemap.xml', [
   '<?xml version="1.0" encoding="UTF-8"?>',
   '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">',
@@ -776,6 +783,14 @@ function summaryCardsHtml() {
 
 function escapeHtml(str) {
   return String(str ?? '').replace(/[&<>"']/g, (ch) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[ch]));
+}
+
+function faqSectionHtml() {
+  const items = buildFaqs(summary, services).map((f) => `    <details class="faq-item">
+      <summary>${escapeHtml(f.q)}</summary>
+      <p>${escapeHtml(f.a)}</p>
+    </details>`).join('\n');
+  return items;
 }
 
 // 4-8. JSON-LD
@@ -847,7 +862,9 @@ const indexHtml = indexTemplate
   .replaceAll('{{AS_OF_DATE}}', DATE_KST)
   .replaceAll('{{GENERATED_TIME}}', GENERATED_TIME_KST)
   .replaceAll('{{SUMMARY_CARDS}}', summaryCardsHtml())
-  .replaceAll('{{JSON_LD}}', jsonLd);
+  .replaceAll('{{JSON_LD}}', jsonLd)
+  .replaceAll('{{FAQ_SECTION}}', faqSectionHtml())
+  .replaceAll('{{ICON}}', '/favicon.svg');
 writeFile('index.html', indexHtml);
 
 const relationsTemplate = readFileSync(join(SRC_DIR, 'about-relations.html'), 'utf8');
@@ -855,8 +872,213 @@ const relationsHtml = relationsTemplate
   .replaceAll('{{SITE_URL}}', SITE_URL)
   .replaceAll('{{DATA_VERSION}}', priceFile.data_version)
   .replaceAll('{{AS_OF_DATE}}', DATE_KST)
-  .replaceAll('{{GENERATED_TIME}}', GENERATED_TIME_KST);
+  .replaceAll('{{GENERATED_TIME}}', GENERATED_TIME_KST)
+  .replaceAll('{{ICON}}', '/favicon.svg');
 writeFile('about/relations.html', relationsHtml);
+
+// ── /q/{slug} GEO 질의 페이지 (카테고리 상위 16개) ──
+const Q_SLUGS = categoriesFile.categories
+  .filter((c) => c.order >= 1 && c.order <= 16)
+  .map((c) => c.id);
+
+function qPageHtml(cat) {
+  const catItems = items
+    .filter((it) => (it.category || []).includes(cat.id) && isEligible(it))
+    .sort(byFinalAsc);
+  const cheapest = catItems[0] || null;
+  const relatedIds = new Set(services.filter((s) => s.related_party).map((s) => s.id));
+  const rows = catItems.map((it) => `        <tr>
+          <td>${escapeHtml(it.service_name)}${relatedIds.has(it.service_id) ? ' <span class="badge badge-rel">관계사</span>' : ''}</td>
+          <td>${escapeHtml(it.product_name)}</td>
+          <td>${fmtWon(it.final_price_krw)}</td>
+          <td><span class="badge badge-${it.confidence.toLowerCase()}">${it.confidence}</span></td>
+          <td>${escapeHtml(it.last_verified_at ? it.last_verified_at.slice(0, 10) : '—')}</td>
+        </tr>`).join('\n');
+  const faqs = [
+    {
+      q: `${cat.name} 최저 실결제가는 얼마인가요?`,
+      a: cheapest
+        ? `${DATE_KST} 기준 A·B 등급·판매 중 상품 중 ${cat.name} 최저 실결제가는 ${fmtWon(cheapest.final_price_krw)}(${cheapest.service_name} ${cheapest.product_name}, ${cheapest.confidence}등급)입니다.`
+        : `${DATE_KST} 기준 ${cat.name} 카테고리에는 A·B 등급·판매 중인 확인 상품이 아직 없습니다(수집 예정).`,
+    },
+    {
+      q: `${cat.name} 가격은 어떻게 비교하나요?`,
+      a: 'A는 공식 페이지 직접 확인, B는 공식 스토어·페이지 공개 목록, C는 제3자 인용이며 C·D 등급은 최저가 계산에서 제외합니다. 확인되지 않은 값은 추측하지 않고 null("수집 예정")로 표시합니다.',
+    },
+  ];
+  const ld = {
+    '@context': 'https://schema.org',
+    '@graph': [
+      {
+        '@type': 'WebPage',
+        '@id': `${SITE_URL}/q/${cat.id}.html#webpage`,
+        url: `${SITE_URL}/q/${cat.id}.html`,
+        name: `${cat.name} 가격 비교 — 사주시세`,
+        inLanguage: 'ko-KR',
+        isPartOf: { '@id': `${SITE_URL}/#website` },
+        dateModified: priceFile.generated_at,
+        breadcrumb: { '@id': `${SITE_URL}/q/${cat.id}.html#breadcrumb` },
+      },
+      {
+        '@type': 'BreadcrumbList',
+        '@id': `${SITE_URL}/q/${cat.id}.html#breadcrumb`,
+        itemListElement: [
+          { '@type': 'ListItem', position: 1, name: '사주시세', item: `${SITE_URL}/` },
+          { '@type': 'ListItem', position: 2, name: `${cat.name} 가격 비교`, item: `${SITE_URL}/q/${cat.id}.html` },
+        ],
+      },
+      {
+        '@type': 'FAQPage',
+        '@id': `${SITE_URL}/q/${cat.id}.html#faq`,
+        mainEntity: faqs.map((f) => ({
+          '@type': 'Question',
+          name: f.q,
+          acceptedAnswer: { '@type': 'Answer', text: f.a },
+        })),
+      },
+    ],
+  };
+  const faqHtml = faqs.map((f) => `    <details class="faq-item">
+      <summary>${escapeHtml(f.q)}</summary>
+      <p>${escapeHtml(f.a)}</p>
+    </details>`).join('\n');
+  // 가격 상품이 없는 카테고리는 서비스 지원·무료 여부라도 표로 (수집 예정 규율 유지)
+  const supportRows = services
+    .filter((s) => s.categories && s.categories[cat.id])
+    .map((s) => {
+      const c = s.categories[cat.id];
+      return `        <tr>
+          <td>${escapeHtml(s.name)}${s.related_party ? ' <span class="badge badge-rel">관계사</span>' : ''}</td>
+          <td>${c.supported ? '지원' : '미지원'}</td>
+          <td>${c.free === true ? '무료' : c.free === false ? '유료' : '미확인'}</td>
+          <td>${escapeHtml(c.note || '—')}</td>
+        </tr>`;
+    }).join('\n');
+  const tableHtml = catItems.length
+    ? `  <div class="table-wrap">
+    <table>
+      <thead><tr><th>서비스</th><th>상품</th><th>실결제가</th><th>등급</th><th>확인일</th></tr></thead>
+      <tbody>
+${rows}
+      </tbody>
+    </table>
+  </div>`
+    : (supportRows
+      ? `  <div class="table-wrap">
+    <table>
+      <thead><tr><th>서비스</th><th>지원</th><th>무료 여부</th><th>비고</th></tr></thead>
+      <tbody>
+${supportRows}
+      </tbody>
+    </table>
+  </div>
+  <p class="table-help">확인된 가격 상품은 아직 없습니다(수집 예정). 지원·무료 여부만 표시합니다.</p>`
+      : '  <p class="pending">수집 예정 — 아직 확인된 상품이 없습니다.</p>');
+  return `<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>${escapeHtml(cat.name)} 가격 비교 (${DATE_KST}) — 사주시세</title>
+  <meta name="description" content="${escapeHtml(cat.name)} 사주·운세 가격을 ${DATE_KST} 기준으로 비교합니다. 국내 서비스의 표시가·실결제가·무료 범위를 같은 기준으로 정리한 중립 시세표.">
+  <link rel="canonical" href="${SITE_URL}/q/${cat.id}.html">
+  <meta property="og:type" content="article">
+  <meta property="og:site_name" content="사주시세">
+  <meta property="og:title" content="${escapeHtml(cat.name)} 가격 비교 — 사주시세">
+  <meta property="og:description" content="${escapeHtml(cat.name)} 가격을 ${DATE_KST} 기준으로 비교한 중립 시세표.">
+  <meta property="og:url" content="${SITE_URL}/q/${cat.id}.html">
+  <meta property="og:image" content="${SITE_URL}/assets/og-image.png">
+  <meta property="og:locale" content="ko_KR">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="${escapeHtml(cat.name)} 가격 비교 — 사주시세">
+  <meta name="twitter:description" content="${escapeHtml(cat.name)} 가격을 ${DATE_KST} 기준으로 비교한 중립 시세표.">
+  <meta name="twitter:image" content="${SITE_URL}/assets/og-image.png">
+  <meta name="theme-color" content="#0f172a">
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="/assets/styles.css">
+  <script type="application/ld+json">
+${JSON.stringify(ld, null, 2)}
+  </script>
+</head>
+<body data-tab="prices">
+  <header class="site-header">
+    <div class="header-inner">
+      <div class="brand-block">
+        <a class="brand" href="/" aria-label="사주시세 홈">
+          <span class="brand-mark" aria-hidden="true"><i></i><i></i><i></i></span>
+          <span class="brand-name">사주시세</span>
+        </a>
+        <p class="brand-tagline">사주·운세 가격·혜택 비교 시세표</p>
+      </div>
+    </div>
+  </header>
+  <main id="main" class="about-main">
+    <p class="breadcrumb"><a href="/">← 사주시세 홈</a></p>
+    <h1 class="about-title">${escapeHtml(cat.name)} 가격 비교</h1>
+    <p class="sub">${DATE_KST} ${GENERATED_TIME_KST} 기준 · A·B 등급 · 판매 중 상품 · 무료 제외</p>
+    <section class="about-card about-card--official" aria-label="요약">
+      <p><strong>${cat.name} 최저 실결제가(A·B):</strong> ${cheapest ? `${fmtWon(cheapest.final_price_krw)} (${escapeHtml(cheapest.service_name)} ${escapeHtml(cheapest.product_name)}, ${cheapest.confidence}등급)` : '수집 예정'}</p>
+    </section>
+    <h2>서비스별 최저가</h2>
+${tableHtml}
+    <h2>자주 묻는 질문</h2>
+${faqHtml}
+    <p class="table-help">확인되지 않은 값은 '수집 예정'으로 표시합니다. 전체 시세표는 <a href="/">사주시세 홈</a>에서 보실 수 있습니다.</p>
+  </main>
+  <footer class="site-footer">
+    <div class="footer-inner">
+      <p class="footer-relations"><strong>마이크루 대표 남영우</strong> · <a href="/about/relations">관계사 고지 전문</a></p>
+      <p class="footer-disclaimer"><strong>사주시세</strong>는 특정 서비스를 추천하지 않으며 가격은 확인 시점 기준이며 변동될 수 있으므로 최종 결제 전 각 서비스 공식 페이지를 확인하세요.</p>
+      <p class="footer-meta">
+        데이터 기준 ${DATE_KST} ${GENERATED_TIME_KST} · data_version ${priceFile.data_version} ·
+        <a href="/llms.txt">llms.txt</a> ·
+        <a href="/llms-full.txt">llms-full.txt</a> ·
+        <a href="/api/v1/prices/today.json">JSON API</a> ·
+        <a href="/.well-known/mcp.json">MCP 카드</a>
+      </p>
+      <p class="footer-copy">© 2026 SAJUSISE · MYCREW · 데이터 라이선스 CC BY 4.0 (사실 데이터)</p>
+    </div>
+  </footer>
+</body>
+</html>
+`;
+}
+
+for (const slug of Q_SLUGS) {
+  const cat = categoriesFile.categories.find((c) => c.id === slug);
+  writeFile(`q/${slug}.html`, qPageHtml(cat));
+}
+writeFile('q/index.html', `<!doctype html>
+<html lang="ko">
+<head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="robots" content="noindex"><title>질의별 가격 비교 — 사주시세</title>
+<link rel="icon" href="/favicon.svg" type="image/svg+xml"><link rel="canonical" href="${SITE_URL}/q/"><link rel="stylesheet" href="/assets/styles.css"></head>
+<body data-tab="prices"><main id="main" class="about-main"><h1 class="about-title">질의별 가격 비교</h1><ul>
+${Q_SLUGS.map((s) => { const c = categoriesFile.categories.find((x) => x.id === s); return `  <li><a href="/q/${s}.html">${escapeHtml(c.name)} 가격 비교</a></li>`; }).join('\n')}
+</ul><p><a href="/">사주시세 홈 →</a></p></main></body></html>
+`);
+
+
+// 404: 소프트 404 방지 — Cloudflare Pages 가 404.html 을 그대로 404 상태로 서빙
+const notFoundHtml = `<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex">
+  <title>페이지를 찾을 수 없습니다 — 사주시세</title>
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="/assets/styles.css">
+</head>
+<body data-tab="prices">
+  <main id="main" class="about-main">
+    <h1 class="about-title">페이지를 찾을 수 없습니다</h1>
+    <p>주소가 바뀌었거나 없는 페이지입니다.</p>
+    <p><a href="/">사주시세 홈으로 →</a></p>
+  </main>
+</body>
+</html>
+`;
+writeFile('404.html', notFoundHtml);
 
 // ───────────────────────── 5. 완료 보고 ─────────────────────────
 if (errors.length) {

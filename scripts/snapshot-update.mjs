@@ -26,7 +26,7 @@ const DATA_DIR = process.env.SAJUSISE_DATA_DIR ? resolve(process.env.SAJUSISE_DA
 const PRICES_DIR = join(DATA_DIR, 'prices');
 const REPORTS_DIR = join(ROOT, 'reports');
 
-export const USER_AGENT = 'SajuSiseSnapshotBot/1.0 (+https://sajusise.pages.dev/about/relations.html)';
+export const USER_AGENT = 'SajuSiseSnapshotBot/1.0 (+https://sajusise.pages.dev/about/relations)';
 export const GUARD_MAX_CHANGE_PCT = 50;
 const FETCH_TIMEOUT_MS = 20_000;
 const DEFAULT_DELAY_MS = Number(process.env.SNAPSHOT_REQUEST_DELAY_MS ?? 1100);
