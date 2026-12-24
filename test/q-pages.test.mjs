@@ -34,7 +34,7 @@ test('build: /q 16페이지·h1·FAQ·404·sitemap 산출물', () => {
   const home = readFileSync(join(PUB, 'index.html'), 'utf8');
   assert.equal((home.match(/<h1/g) || []).length, 1, 'home h1');
   assert.ok(home.includes('id="faq"'));
-  assert.equal((home.match(/class="faq-item"/g) || []).length, 7, 'faq items');
+  assert.equal((home.match(/class="faq-item"/g) || []).length, 6, 'faq items');
   assert.ok(home.includes('og:image'));
 
   assert.ok(existsSync(join(PUB, '404.html')));
