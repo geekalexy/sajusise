@@ -1031,8 +1031,16 @@ ${faqHtml}
   </main>
   <footer class="site-footer">
     <div class="footer-inner">
-      <p class="footer-relations"><strong>운영: 마이크루(대표 남영우)</strong> · <a href="/about/relations">관계사 고지 전문 →</a></p>
-      <p class="footer-disclaimer">${SITE_DISCLAIMER}</p>
+      <p class="footer-relations"><strong>마이크루 대표 남영우</strong> · <a href="/about/relations">관계사 고지 전문</a></p>
+      <p class="footer-disclaimer"><strong>사주시세</strong>는 특정 서비스를 추천하지 않으며 가격은 확인 시점 기준이며 변동될 수 있으므로 최종 결제 전 각 서비스 공식 페이지를 확인하세요.</p>
+      <p class="footer-meta">
+        데이터 기준 ${DATE_KST} ${GENERATED_TIME_KST} · data_version ${priceFile.data_version} ·
+        <a href="/llms.txt">llms.txt</a> ·
+        <a href="/llms-full.txt">llms-full.txt</a> ·
+        <a href="/api/v1/prices/today.json">JSON API</a> ·
+        <a href="/.well-known/mcp.json">MCP 카드</a>
+      </p>
+      <p class="footer-copy">© 2026 SAJUSISE · MYCREW · 데이터 라이선스 CC BY 4.0 (사실 데이터)</p>
     </div>
   </footer>
 </body>
