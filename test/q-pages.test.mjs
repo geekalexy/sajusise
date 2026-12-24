@@ -65,3 +65,22 @@ test('P1/P2 follow-ups: q index/404 메타, og dims, JSON-LD 이스케이프, fa
   const css = readFileSync(join(PUB, 'assets', 'styles.css'), 'utf8');
   assert.ok(css.includes('.faq-item'), 'faq-item style');
 });
+
+test('relations·404 메타 보강 + /q 16페이지 전수 OG/Twitter', () => {
+  const rel = readFileSync(join(PUB, 'about', 'relations.html'), 'utf8');
+  assert.ok(rel.includes('og:title') && rel.includes('og:image'));
+  assert.ok(rel.includes('twitter:card'));
+  const rl = rel.match(/<script type="application\/ld\+json">([\s\S]*?)<\/script>/);
+  assert.ok(rl, 'relations JSON-LD');
+  const rld = JSON.parse(rl[1]);
+  const types = rld['@graph'].map((x) => x['@type']);
+  assert.ok(types.includes('AboutPage') && types.includes('BreadcrumbList'));
+  const nf = readFileSync(join(PUB, '404.html'), 'utf8');
+  assert.ok(nf.includes('name="description"'));
+  const cats = JSON.parse(readFileSync(join(ROOT, 'data', 'categories.json'), 'utf8')).categories
+    .filter((c) => c.order >= 1 && c.order <= 16);
+  for (const c of cats) {
+    const h = readFileSync(join(PUB, 'q', `${c.id}.html`), 'utf8');
+    assert.ok(h.includes('og:image') && h.includes('twitter:image:alt'), `${c.id} meta`);
+  }
+});

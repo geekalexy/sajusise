@@ -873,7 +873,31 @@ const indexHtml = indexTemplate
 writeFile('index.html', indexHtml);
 
 const relationsTemplate = readFileSync(join(SRC_DIR, 'about-relations.html'), 'utf8');
+const relationsLd = {
+  '@context': 'https://schema.org',
+  '@graph': [
+    {
+      '@type': 'AboutPage',
+      '@id': `${SITE_URL}/about/relations#page`,
+      url: `${SITE_URL}/about/relations`,
+      name: '운영 주체와 관계사 고지 — 사주시세',
+      inLanguage: 'ko',
+      isPartOf: { '@type': 'WebSite', '@id': `${SITE_URL}/#website`, name: '사주시세' },
+      about: { '@id': `${SITE_URL}/#organization` },
+      dateModified: priceFile.generated_at,
+    },
+    {
+      '@type': 'BreadcrumbList',
+      '@id': `${SITE_URL}/about/relations#breadcrumb`,
+      itemListElement: [
+        { '@type': 'ListItem', position: 1, name: '사주시세', item: `${SITE_URL}/` },
+        { '@type': 'ListItem', position: 2, name: '운영 주체와 관계사 고지', item: `${SITE_URL}/about/relations` },
+      ],
+    },
+  ],
+};
 const relationsHtml = relationsTemplate
+  .replaceAll('{{JSON_LD}}', jsonLdScript(relationsLd))
   .replaceAll('{{SITE_URL}}', SITE_URL)
   .replaceAll('{{DATA_VERSION}}', priceFile.data_version)
   .replaceAll('{{AS_OF_DATE}}', DATE_KST)
@@ -1085,6 +1109,7 @@ const notFoundHtml = `<!doctype html>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <meta name="robots" content="noindex">
+  <meta name="description" content="요청하신 페이지를 찾을 수 없습니다. 사주시세 홈과 질의별 가격 비교 목차로 이동하세요.">
   <meta name="theme-color" content="#0f172a">
   <title>페이지를 찾을 수 없습니다 — 사주시세</title>
   <link rel="icon" href="/favicon.svg" type="image/svg+xml">
