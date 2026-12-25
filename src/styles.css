@@ -374,14 +374,9 @@ main { max-width: 1120px; margin: 0 auto; padding: 14px 12px 20px; }
 .modal-actions .btn-primary { min-height: 46px; font-size: 13.5px; }
 .modal-actions .btn-ghost { min-height: 46px; }
 .modal-actions .btn-go { flex: 1 1 100%; display: inline-flex; align-items: center; justify-content: center; text-decoration: none; }
-/* 모바일: 원문 출처 링크는 숨기고, 시트 하단의 서비스 바로가기 버튼으로 안내 */
-@media (max-width: 759px) {
-  .sheet .src-row { display: none; }
-  .modal-actions .btn-go { order: -1; }
-}
-@media (min-width: 760px) {
-  .modal-actions .btn-go { flex: 1 1 auto; }
-}
+/* 시트 상단 CTA — 서비스 바로가기 버튼(공식 페이지가 확인된 서비스만) */
+.sheet-cta { margin: 12px 0 2px; }
+.sheet-cta .btn-go { display: inline-flex; align-items: center; justify-content: center; width: 100%; min-height: 46px; font-size: 14px; text-decoration: none; }
 .notes-list { margin: 0; padding-left: 17px; font-size: 12px; color: var(--ink-2); line-height: 1.6; }
 .raw-benefits { font-size: 12px; line-height: 1.55; background: #f8fafc; border: 1px solid var(--line); border-radius: 9px; padding: 8px 9px; color: var(--ink-2); white-space: pre-wrap; word-break: break-word; }
 

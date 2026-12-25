@@ -457,15 +457,11 @@ function renderServiceList() {
   $$('[data-open-service]', list).forEach((btn) => btn.addEventListener('click', () => openServiceModal(btn.dataset.openService)));
 }
 
-function serviceGoUrl(svc) {
-  if (!svc) return '';
-  if (svc.website_url) return svc.website_url;
-  return (svc.source_urls || [])[0] || '';
-}
+// 서비스 공식 페이지(website_url)가 확인된 경우에만 바로가기 버튼을 보여 준다.
+// website_url 이 없으면 출처 글(블로그 등)을 서비스 페이지처럼 안내하지 않는다.
 function serviceGoBtn(svc) {
-  const u = serviceGoUrl(svc);
-  if (!u) return '';
-  return `<a class="btn-primary btn-go" href="${esc(u)}" target="_blank" rel="noopener noreferrer" data-action="go-service">${esc(svc.name)} 바로가기 ↗</a>`;
+  if (!svc || !svc.website_url) return '';
+  return `<a class="btn-primary btn-go" href="${esc(svc.website_url)}" target="_blank" rel="noopener noreferrer" data-action="go-service">${esc(svc.name)} 바로가기 ↗</a>`;
 }
 
 function openProductSheet(productId) {
@@ -494,6 +490,7 @@ function openProductSheet(productId) {
     </div>
     <p class="sheet-price">${fmtWon(it.final_price_krw)}${it.discount_pct != null ? `<small>${it.discount_pct}% 할인</small>` : ''}<small>실결제가</small></p>
     <dl class="price-breakdown">${breakdown}</dl>
+    ${serviceGoBtn(svc) ? `<div class="sheet-cta">${serviceGoBtn(svc)}</div>` : ''}
     ${it.note ? `<p class="sheet-note">${esc(it.note)}</p>` : ''}
     <div class="sheet-section">
       <h3>확인·출처</h3>
@@ -509,7 +506,6 @@ function openProductSheet(productId) {
       <div class="mini-grid">${benefitRows}</div>
     </div>
     <div class="modal-actions">
-      ${serviceGoBtn(svc)}
       <button type="button" class="btn-ghost" data-action="add-benefit" data-service="${esc(it.service_id)}">혜택 비교에 추가</button>
       <button type="button" class="btn-ghost" data-action="close">닫기</button>
     </div>`;
@@ -549,6 +545,7 @@ function openServiceModal(serviceId) {
     </div>
     ${s.related_party && s.related_party_note ? `<p class="sheet-note">${esc(s.related_party_note)}</p>` : ''}
     <p class="sheet-note">${esc(s.summary)}</p>
+    ${serviceGoBtn(s) ? `<div class="sheet-cta">${serviceGoBtn(s)}</div>` : ''}
     <div class="sheet-section">
       <h3>혜택 7축 — 같은 기준 비교</h3>
       <div class="mini-grid">${rows}</div>
@@ -569,7 +566,6 @@ function openServiceModal(serviceId) {
       </ul>
     </div>
     <div class="modal-actions">
-      ${serviceGoBtn(s)}
       <button type="button" class="btn-ghost" data-action="add-benefit" data-service="${esc(s.id)}">혜택 비교에 추가</button>
       <button type="button" class="btn-ghost" data-action="close">닫기</button>
     </div>`;
