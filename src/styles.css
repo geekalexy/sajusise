@@ -537,13 +537,13 @@ body[data-tab="chart"] .floating-cta { display: none !important; }
 .dist-title { margin: 0; font-size: 14px; font-weight: 800; letter-spacing: 0.01em; color: var(--ink); }
 .dist-badge { flex-shrink: 0; font-size: 12px; font-weight: 700; color: #1d4ed8; background: #eaf1ff; border: 1px solid #cbdcfb; border-radius: 8px; padding: 3px 8px; }
 .dist-bar { position: relative; height: 26px; margin: 26px 0 4px; }
-.dist-segs { position: absolute; inset: 8px 0; display: flex; gap: 3px; border-radius: 999px; overflow: hidden; }
+.dist-segs { position: absolute; inset: 8px 0; display: flex; gap: 3px; border-radius: 999px; overflow: hidden; z-index: 1; }
 .dist-seg { display: block; height: 100%; border-radius: 999px; }
 .dist-seg:nth-child(1) { background: linear-gradient(90deg, #0b7f74, #0e8f9e); }
 .dist-seg:nth-child(2) { background: linear-gradient(90deg, #0e8f9e, #1478c4); }
 .dist-seg:nth-child(3) { background: linear-gradient(90deg, #1478c4, #1d4ed8); }
 .dist-seg:nth-child(4) { background: linear-gradient(90deg, #1d4ed8, #1638a8); }
-.dist-pin { position: absolute; top: 0; bottom: 0; width: 0; }
+.dist-pin { position: absolute; top: 0; bottom: 0; width: 0; z-index: 2; }
 .dist-pin::before {
   content: ""; position: absolute; left: -5px; top: 3px; width: 10px; height: 20px; border-radius: 5px;
   background: #fff; border: 2px solid #0b7f74; box-shadow: 0 2px 6px rgba(15, 23, 42, 0.18);

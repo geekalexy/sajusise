@@ -802,7 +802,11 @@ function priceDistHtml() {
     { label: '2만~4만원', lo: 20000, hi: 40000 },
     { label: '4만원 이상', lo: 40000, hi: Infinity },
   ].map((b) => ({ ...b, n: el.filter((i) => i.final_price_krw >= b.lo && i.final_price_krw < b.hi).length }));
-  const top = bands.reduce((a, b) => (b.n > a.n ? b : a), bands[0]);
+  const topN = Math.max(...bands.map((b) => b.n));
+  const tops = bands.filter((b) => b.n === topN);
+  const topText = tops.length > 1
+    ? `${tops.map((b) => b.label).join('·')} 각 ${topN}개(공동)`
+    : `${tops[0].label} (${topN}개)`;
   // 막대는 구간별 상품 수(flex) 기준이므로 핀도 상품 수 누적 위치로 (가격 선형 아님)
   const n = el.length;
   const less = el.filter((i) => i.final_price_krw < st.median).length;
@@ -825,7 +829,7 @@ function priceDistHtml() {
       <div class="dist-scale"><span>${fmtWon(st.min)}</span><span>${fmtWon(st.max)}</span></div>
       <ul class="dist-facts">
         <li>최저가 ${fmtWon(st.min)} ~ 최고가 ${fmtWon(st.max)}</li>
-        <li>상품이 가장 많은 가격대: ${escapeHtml(top.label)} (${top.n}개)</li>
+        <li>상품이 가장 많은 가격대: ${escapeHtml(topText)}</li>
       </ul>
     </aside>`;
 }
