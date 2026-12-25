@@ -84,3 +84,36 @@ test('relations·404 메타 보강 + /q 16페이지 전수 OG/Twitter', () => {
     assert.ok(h.includes('og:image') && h.includes('twitter:image:alt'), `${c.id} meta`);
   }
 });
+
+test('롱테일 Q&A 페이지 50개: h1·canonical·JSON-LD·사이트맵·내부링크', () => {
+  const lt = JSON.parse(readFileSync(join(ROOT, 'data', 'longtail.json'), 'utf8')).pages;
+  assert.ok(lt.length >= 50, `longtail count ${lt.length}`);
+  const sm = readFileSync(join(PUB, 'sitemap.xml'), 'utf8');
+  const idx = readFileSync(join(PUB, 'q', 'index.html'), 'utf8');
+  const cats = JSON.parse(readFileSync(join(ROOT, 'data', 'categories.json'), 'utf8')).categories;
+  const catIds = new Set(cats.map((c) => c.id));
+  const slugs = new Set();
+  for (const p of lt) {
+    assert.ok(!slugs.has(p.slug), `duplicate slug ${p.slug}`);
+    slugs.add(p.slug);
+    assert.ok(catIds.has(p.category), `bad category ${p.category}`);
+    const f = join(PUB, 'q', `${p.slug}.html`);
+    assert.ok(existsSync(f), `missing ${p.slug}`);
+    const h = readFileSync(f, 'utf8');
+    assert.equal((h.match(/<h1/g) || []).length, 1, `${p.slug} h1`);
+    assert.ok(h.includes(`<link rel="canonical" href="https://sajusise.pages.dev/q/${p.slug}.html">`), `${p.slug} canonical`);
+    assert.ok(h.includes('"@type": "FAQPage"') && h.includes('"@type": "BreadcrumbList"') && h.includes('"@type": "WebPage"'), `${p.slug} ld`);
+    assert.ok(h.includes('og:image') && h.includes('twitter:image:alt'), `${p.slug} meta`);
+    assert.ok(h.includes(`/q/${p.category}.html`), `${p.slug} 내부링크`);
+    assert.ok(h.includes('관계사 고지 전문'), `${p.slug} footer`);
+    // 운나리는 표에 다른 서비스와 같은 형식으로만 등장(관계사 배지), 별도 강조 문구 없음
+    if (h.includes('운나리')) assert.ok(h.includes('badge-rel'), `${p.slug} 운나리 등장 시 관계사 배지`);
+    assert.ok(!h.includes('운나리와 같은 회사'), `${p.slug} 관계사 문구 없음`);
+    assert.ok(sm.includes(`<loc>https://sajusise.pages.dev/q/${p.slug}.html</loc>`), `${p.slug} sitemap`);
+    assert.ok(idx.includes(`/q/${p.slug}.html`), `${p.slug} index link`);
+    const ld = JSON.parse(h.match(/<script type="application\/ld\+json">([\s\S]*?)<\/script>/)[1]);
+    assert.ok(ld['@graph']);
+  }
+  // 16 카테고리 slug와 겹치지 않음
+  for (const c of cats.filter((c) => c.order >= 1 && c.order <= 16)) assert.ok(!slugs.has(c.id));
+});
