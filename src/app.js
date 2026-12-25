@@ -457,6 +457,17 @@ function renderServiceList() {
   $$('[data-open-service]', list).forEach((btn) => btn.addEventListener('click', () => openServiceModal(btn.dataset.openService)));
 }
 
+function serviceGoUrl(svc) {
+  if (!svc) return '';
+  if (svc.website_url) return svc.website_url;
+  return (svc.source_urls || [])[0] || '';
+}
+function serviceGoBtn(svc) {
+  const u = serviceGoUrl(svc);
+  if (!u) return '';
+  return `<a class="btn-primary btn-go" href="${esc(u)}" target="_blank" rel="noopener noreferrer" data-action="go-service">${esc(svc.name)} 바로가기 ↗</a>`;
+}
+
 function openProductSheet(productId) {
   const it = state.prices.items.find((x) => x.product_id === productId);
   if (!it) return;
@@ -489,7 +500,7 @@ function openProductSheet(productId) {
       <ul class="kv">
         <li><span class="k">신뢰 등급</span><span class="v">${esc(it.confidence)} — ${esc(CONFIDENCE_DESC[it.confidence] || '')}</span></li>
         <li><span class="k">최종 확인</span><span class="v">${esc(it.last_verified_at)}</span></li>
-        <li><span class="k">출처</span><span class="v"><a href="${esc(it.source_url)}" target="_blank" rel="noopener noreferrer">${esc(it.source_url)} ↗</a> (${esc(SOURCE_TYPE_LABELS[it.source_type] || it.source_type)})</span></li>
+        <li class="src-row"><span class="k">출처</span><span class="v"><a class="source-link" href="${esc(it.source_url)}" target="_blank" rel="noopener noreferrer">${esc(it.source_url)} ↗</a> (${esc(SOURCE_TYPE_LABELS[it.source_type] || it.source_type)})</span></li>
         ${it.category?.length ? `<li><span class="k">분류</span><span class="v">${it.category.map((c) => esc(catName(c))).join(', ')}</span></li>` : '<li><span class="k">분류</span><span class="v">앱 부가 상품 (사주 리포트 아님)</span></li>'}
       </ul>
     </div>
@@ -498,7 +509,8 @@ function openProductSheet(productId) {
       <div class="mini-grid">${benefitRows}</div>
     </div>
     <div class="modal-actions">
-      <button type="button" class="btn-primary" data-action="add-benefit" data-service="${esc(it.service_id)}">혜택 비교에 추가</button>
+      ${serviceGoBtn(svc)}
+      <button type="button" class="btn-ghost" data-action="add-benefit" data-service="${esc(it.service_id)}">혜택 비교에 추가</button>
       <button type="button" class="btn-ghost" data-action="close">닫기</button>
     </div>`;
   openSheet(html, (sheet, close) => {
@@ -553,11 +565,12 @@ function openServiceModal(serviceId) {
       <h3>출처</h3>
       <ul class="kv">
         <li><span class="k">최종 확인</span><span class="v">${esc(s.last_verified_at)}</span></li>
-        <li><span class="k">출처 링크</span><span class="v">${(s.source_urls || []).map((u) => `<a href="${esc(u)}" target="_blank" rel="noopener noreferrer">${esc(u)} ↗</a>`).join('<br>')}</span></li>
+        <li class="src-row"><span class="k">출처 링크</span><span class="v">${(s.source_urls || []).map((u) => `<a class="source-link" href="${esc(u)}" target="_blank" rel="noopener noreferrer">${esc(u)} ↗</a>`).join('<br>')}</span></li>
       </ul>
     </div>
     <div class="modal-actions">
-      <button type="button" class="btn-primary" data-action="add-benefit" data-service="${esc(s.id)}">혜택 비교에 추가</button>
+      ${serviceGoBtn(s)}
+      <button type="button" class="btn-ghost" data-action="add-benefit" data-service="${esc(s.id)}">혜택 비교에 추가</button>
       <button type="button" class="btn-ghost" data-action="close">닫기</button>
     </div>`;
   openSheet(html, (sheet, close) => {
