@@ -788,7 +788,7 @@ function heroStatsHtml() {
 }
 
 function heroSubText() {
-  return `국내 ${services.length}곳 ${items.length}개 상품의 가격과 무료 범위를 매일 같은 기준으로 비교합니다. 특정 서비스를 추천하지 않습니다.`;
+  return `국내 ${services.length}곳 ${items.length}개 상품의 가격과 무료 범위를 매일 같은 기준으로 비교합니다.<br>특정 서비스를 추천하지 않습니다.`;
 }
 
 // 히어로 오른쪽: 전체 상품 가격 분포(A·B 등급·판매 중) — 구간별 상품 수 막대 + 중앙값 핀
