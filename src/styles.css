@@ -450,3 +450,12 @@ body[data-tab="chart"] .floating-cta { display: none !important; }
 @media (prefers-reduced-motion: reduce) {
   * { animation: none !important; transition: none !important; scroll-behavior: auto !important; }
 }
+
+/* FAQ (홈 #faq · /q/* 공통) */
+.faq-item { border: 1px solid var(--line, #e2e8f0); border-radius: 10px; background: #fff; padding: 0; margin: 0 0 8px; }
+.faq-item > summary { cursor: pointer; list-style: none; padding: 12px 14px; font-size: 13.5px; font-weight: 600; color: var(--ink, #0f172a); line-height: 1.5; word-break: keep-all; }
+.faq-item > summary::-webkit-details-marker { display: none; }
+.faq-item > summary::after { content: '+'; float: right; font-weight: 400; color: #64748b; }
+.faq-item[open] > summary::after { content: '−'; }
+.faq-item > p { margin: 0; padding: 0 14px 12px; font-size: 12.5px; line-height: 1.65; color: var(--ink-2, #334155); word-break: keep-all; }
+.faq-item > summary:focus-visible { outline: 2px solid #2563eb; outline-offset: 2px; border-radius: 10px; }
