@@ -1,0 +1,68 @@
+name: indexnow
+
+# 배포 후 sitemap.xml URL을 IndexNow(Bing 등)에 제출한다.
+# - INDEXNOW_KEY: 저장소 Settings → Secrets and variables → Actions 에 등록(값은 저장소에 커밋하지 않음).
+# - 수동 실행: Actions → indexnow → Run workflow
+on:
+  workflow_dispatch:
+    inputs:
+      limit:
+        description: '제출할 최대 URL 수 (0 = 전체)'
+        type: string
+        required: false
+        default: '0'
+  workflow_run:
+    workflows: ['daily-snapshot']
+    types: [completed]
+    branches: [main]
+
+permissions:
+  contents: read
+
+concurrency:
+  group: indexnow
+  cancel-in-progress: false
+
+jobs:
+  submit:
+    if: github.event_name == 'workflow_dispatch' || github.event.workflow_run.conclusion == 'success'
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    env:
+      TZ: Asia/Seoul
+      SITE_URL: https://sajusise.com
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+
+      - name: Check INDEXNOW_KEY secret
+        id: key
+        run: |
+          if [ -z "${{ secrets.INDEXNOW_KEY }}" ]; then
+            echo "INDEXNOW_KEY secret 이 없어 제출을 건너뜁니다."
+            echo "has_key=false" >> "$GITHUB_OUTPUT"
+          else
+            echo "has_key=true" >> "$GITHUB_OUTPUT"
+          fi
+
+      - name: Build (키 파일 생성 포함)
+        if: steps.key.outputs.has_key == 'true'
+        env:
+          INDEXNOW_KEY: ${{ secrets.INDEXNOW_KEY }}
+        run: node scripts/build.mjs
+
+      - name: Submit URLs to IndexNow
+        if: steps.key.outputs.has_key == 'true'
+        env:
+          INDEXNOW_KEY: ${{ secrets.INDEXNOW_KEY }}
+        run: |
+          if [ "${{ github.event.inputs.limit }}" != "" ] && [ "${{ github.event.inputs.limit }}" != "0" ]; then
+            node scripts/indexnow-submit.mjs --limit "${{ github.event.inputs.limit }}"
+          else
+            node scripts/indexnow-submit.mjs
+          fi
