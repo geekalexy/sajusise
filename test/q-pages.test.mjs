@@ -221,3 +221,54 @@ test('랜딩 확장(PR A): 히어로·빠른 이동·상황별 카드·기준 dl
   const app = readFileSync(join(PUB, 'assets', 'app.js'), 'utf8');
   assert.ok(app.includes('bindQuickLinks'), 'quick link handler');
 });
+
+test('PR B: /q/* kind별 차별화 — 고르는 기준·관련 질문·AggregateOffer·동기화', () => {
+  const lt = JSON.parse(readFileSync(join(ROOT, 'data', 'longtail.json'), 'utf8')).pages;
+  const kinds = new Set(lt.map((p) => p.kind));
+  assert.deepEqual([...kinds].sort(), ['free', 'price', 'recommend', 'season', 'type']);
+  for (const p of lt) {
+    const h = readFileSync(join(PUB, 'q', `${p.slug}.html`), 'utf8');
+    assert.ok(h.includes('class="criteria-list"'), `${p.slug} criteria`);
+    assert.ok((h.match(/class="criteria-list"[\s\S]*?<\/ol>/)[0].match(/<li>/g) || []).length === 3, `${p.slug} 3 criteria`);
+    assert.ok(h.includes('class="related-list"'), `${p.slug} related`);
+    const rel = h.match(/class="related-list"[\s\S]*?<\/ul>/)[0];
+    const relLinks = rel.match(/href="\/q\/[^"]+\.html"/g) || [];
+    assert.equal(relLinks.length, 3, `${p.slug} 3 related links`);
+    for (const l of relLinks) {
+      const slug = l.match(/\/q\/(.+)\.html/)[1];
+      assert.ok(existsSync(join(PUB, 'q', `${slug}.html`)), `${p.slug} related target ${slug}`);
+    }
+    const ld = JSON.parse(h.match(/<script type="application\/ld\+json">([\s\S]*?)<\/script>/)[1]);
+    const agg = ld['@graph'].find((g) => g['@type'] === 'AggregateOffer');
+    if (agg) {
+      assert.ok(agg.lowPrice <= agg.highPrice && agg.offerCount >= 1, `${p.slug} aggregate range`);
+      assert.equal(agg.priceCurrency, 'KRW');
+    }
+    // 순서: 직답 → 고르는 기준 → 표 → FAQ → 관련 질문
+    assert.ok(h.indexOf('class="answer-box"') < h.indexOf('class="criteria-list"'), `${p.slug} order 1`);
+    if (h.includes('<table')) {
+      assert.ok(h.indexOf('class="criteria-list"') < h.indexOf('<table'), `${p.slug} order 2`);
+      assert.ok(h.indexOf('<table') < h.indexOf('class="related-list"'), `${p.slug} order 3`);
+    }
+  }
+  // kind별 기준 문구가 서로 다름
+  const texts = new Set();
+  for (const k of kinds) {
+    const p = lt.find((x) => x.kind === k);
+    const h = readFileSync(join(PUB, 'q', `${p.slug}.html`), 'utf8');
+    texts.add(h.match(/class="criteria-list"[\s\S]*?<\/ol>/)[0]);
+  }
+  assert.equal(texts.size, 5, 'kind별 기준 상이');
+
+  // 4채널 동기화: 홈 직답 ↔ JSON API ↔ llms.txt ↔ llms-full
+  const api = JSON.parse(readFileSync(join(PUB, 'api', 'v1', 'prices', 'today.json'), 'utf8'));
+  const st = api.summary.eligible_price_stats;
+  assert.ok(st && st.count === 60 && st.median_krw === 15900, 'api stats');
+  const home = readFileSync(join(PUB, 'index.html'), 'utf8');
+  const llms = readFileSync(join(PUB, 'llms.txt'), 'utf8');
+  const full = readFileSync(join(PUB, 'llms-full.txt'), 'utf8');
+  assert.ok(home.includes('중앙값은 15,900원') && home.includes('400원~71,500원'), 'home stats');
+  assert.ok(llms.includes('중앙값 15,900원') && llms.includes('400원~71,500원'), 'llms stats');
+  assert.ok(full.includes('중앙값 15,900원'), 'llms-full stats');
+  assert.ok(llms.split('\n').length <= 50, 'llms <= 50 lines');
+});
