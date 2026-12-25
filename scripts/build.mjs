@@ -283,14 +283,10 @@ for (const f of ['styles.css', 'app.js', 'saju-engine.js', 'lunar-data.js', 'sol
   cpSync(join(SRC_DIR, f), join(PUBLIC_DIR, 'assets', f), { recursive: true });
 }
 
-// 4-1b. favicon (SVG) — /favicon.ico 가 홈 HTML을 반환하던 문제 대응
-writeFile('favicon.svg', `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64">
-  <rect width="64" height="64" rx="14" fill="#0f172a"/>
-  <rect x="16" y="36" width="8" height="12" rx="2" fill="#e2e8f0" opacity="0.75"/>
-  <rect x="28" y="28" width="8" height="20" rx="2" fill="#e2e8f0" opacity="0.9"/>
-  <rect x="40" y="18" width="8" height="30" rx="2" fill="#ffffff"/>
-</svg>
-`);
+// 4-1b. 브랜드 심볼·파비콘 에셋 (src/ 원본 → public/)
+for (const f of ['logo-symbol.png', 'logo-symbol.svg', 'favicon.svg', 'favicon-32x32.png', 'apple-touch-icon.png']) {
+  cpSync(join(SRC_DIR, f), join(PUBLIC_DIR, f === 'logo-symbol.png' || f === 'logo-symbol.svg' ? join('assets', f) : f), { recursive: true });
+}
 
 // 4-2. API JSON
 const priceToday = envelope({
@@ -872,7 +868,7 @@ const indexHtml = indexTemplate
   .replaceAll('{{SUMMARY_CARDS}}', summaryCardsHtml())
   .replaceAll('{{JSON_LD}}', jsonLd)
   .replaceAll('{{FAQ_SECTION}}', faqSectionHtml())
-  .replaceAll('{{ICON}}', '/favicon.svg');
+;
 writeFile('index.html', indexHtml);
 
 const relationsTemplate = readFileSync(join(SRC_DIR, 'about-relations.html'), 'utf8');
@@ -905,7 +901,7 @@ const relationsHtml = relationsTemplate
   .replaceAll('{{DATA_VERSION}}', priceFile.data_version)
   .replaceAll('{{AS_OF_DATE}}', DATE_KST)
   .replaceAll('{{GENERATED_TIME}}', GENERATED_TIME_KST)
-  .replaceAll('{{ICON}}', '/favicon.svg');
+;
 writeFile('about/relations.html', relationsHtml);
 
 // ── /q/{slug} GEO 질의 페이지 (카테고리 상위 16개) ──
@@ -1029,8 +1025,10 @@ ${supportRows}
   <meta name="twitter:description" content="${escapeHtml(cat.name)} 가격을 ${DATE_KST} 기준으로 비교한 중립 시세표.">
   <meta name="twitter:image" content="${SITE_URL}/assets/og-image.png">
   <meta name="twitter:image:alt" content="${escapeHtml(cat.name)} 가격 비교 — 사주시세">
-  <meta name="theme-color" content="#0f172a">
+  <meta name="theme-color" content="#e5f9f4">
   <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+  <link rel="icon" href="/favicon-32x32.png" type="image/png" sizes="32x32">
+  <link rel="apple-touch-icon" href="/apple-touch-icon.png">
   <link rel="stylesheet" href="/assets/styles.css">
   <script type="application/ld+json">
 ${jsonLdScript(ld)}
@@ -1041,7 +1039,7 @@ ${jsonLdScript(ld)}
     <div class="header-inner">
       <div class="brand-block">
         <a class="brand" href="/" aria-label="사주시세 홈">
-          <span class="brand-mark" aria-hidden="true"><i></i><i></i><i></i></span>
+          <span class="brand-mark" aria-hidden="true"><img class="brand-logo" src="/assets/logo-symbol.svg" alt="" width="34" height="34"></span>
           <span class="brand-name">사주시세</span>
         </a>
         <p class="brand-tagline">사주·운세 가격·혜택 비교 시세표</p>
@@ -1181,8 +1179,10 @@ function longtailPageHtml(pg) {
   <meta name="twitter:description" content="${escapeHtml(pg.intro)}">
   <meta name="twitter:image" content="${SITE_URL}/assets/og-image.png">
   <meta name="twitter:image:alt" content="${escapeHtml(pg.h1)} — 사주시세">
-  <meta name="theme-color" content="#0f172a">
+  <meta name="theme-color" content="#e5f9f4">
   <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+  <link rel="icon" href="/favicon-32x32.png" type="image/png" sizes="32x32">
+  <link rel="apple-touch-icon" href="/apple-touch-icon.png">
   <link rel="stylesheet" href="/assets/styles.css">
   <script type="application/ld+json">
 ${jsonLdScript(ld)}
@@ -1193,7 +1193,7 @@ ${jsonLdScript(ld)}
     <div class="header-inner">
       <div class="brand-block">
         <a class="brand" href="/" aria-label="사주시세 홈">
-          <span class="brand-mark" aria-hidden="true"><i></i><i></i><i></i></span>
+          <span class="brand-mark" aria-hidden="true"><img class="brand-logo" src="/assets/logo-symbol.svg" alt="" width="34" height="34"></span>
           <span class="brand-name">사주시세</span>
         </a>
         <p class="brand-tagline">사주·운세 가격·혜택 비교 시세표</p>
@@ -1242,9 +1242,11 @@ writeFile('q/index.html', `<!doctype html>
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <meta name="robots" content="noindex">
   <meta name="description" content="사주시세 질의별 가격 비교 목차 — 카테고리별 가격 비교와 롱테일 질문별 페이지로 이동합니다.">
-  <meta name="theme-color" content="#0f172a">
+  <meta name="theme-color" content="#e5f9f4">
   <title>질의별 가격 비교 — 사주시세</title>
   <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+  <link rel="icon" href="/favicon-32x32.png" type="image/png" sizes="32x32">
+  <link rel="apple-touch-icon" href="/apple-touch-icon.png">
   <link rel="canonical" href="${SITE_URL}/q/">
   <link rel="stylesheet" href="/assets/styles.css">
 </head>
@@ -1269,9 +1271,11 @@ const notFoundHtml = `<!doctype html>
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <meta name="robots" content="noindex">
   <meta name="description" content="요청하신 페이지를 찾을 수 없습니다. 사주시세 홈과 질의별 가격 비교 목차로 이동하세요.">
-  <meta name="theme-color" content="#0f172a">
+  <meta name="theme-color" content="#e5f9f4">
   <title>페이지를 찾을 수 없습니다 — 사주시세</title>
   <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+  <link rel="icon" href="/favicon-32x32.png" type="image/png" sizes="32x32">
+  <link rel="apple-touch-icon" href="/apple-touch-icon.png">
   <link rel="stylesheet" href="/assets/styles.css">
 </head>
 <body data-tab="prices">
