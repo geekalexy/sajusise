@@ -52,7 +52,7 @@ function inBand(price, band, isFree = false) {
   if (band === 'under_10000') return price <= 10000;
   if (band === '10000_20000') return price > 10000 && price <= 20000;
   if (band === '20000_40000') return price > 20000 && price <= 40000;
-  if (band === 'over_40000') return price > 40000;
+  if (band === 'over_40000') return price >= 40000;
   return true;
 }
 let toastTimer = null;
