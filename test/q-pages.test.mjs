@@ -146,3 +146,43 @@ test('브랜드 심볼·파비콘 에셋과 헤더 민트 테마 반영', () => 
   const css = readFileSync(join(PUB, 'assets', 'styles.css'), 'utf8');
   assert.ok(css.includes('rgba(229, 249, 244, 0.82)') && css.includes('backdrop-filter: blur(8px)'), 'header mint glass');
 });
+
+test('UI/UX·GEO: 직답 요약 블록·시맨틱 표·대비 토큰·금지 색상 제거', () => {
+  const home = readFileSync(join(PUB, 'index.html'), 'utf8');
+  assert.ok(home.includes('class="answer-box"'), 'home answer box');
+  assert.ok(home.includes('중앙값'), 'home answer has median');
+  assert.ok(home.indexOf('class="answer-box"') < home.indexOf('class="summary"'), 'answer box above summary');
+  const hld = JSON.parse(home.match(/<script type="application\/ld\+json">([\s\S]*?)<\/script>/)[1]);
+  const ds = hld['@graph'].find((x) => x['@type'] === 'Dataset');
+  assert.ok(ds.abstract && ds.abstract.includes('중앙값'), 'dataset abstract mirrors answer box');
+
+  const cats = JSON.parse(readFileSync(join(ROOT, 'data', 'categories.json'), 'utf8')).categories
+    .filter((c) => c.order >= 1 && c.order <= 16);
+  for (const c of cats) {
+    const h = readFileSync(join(PUB, 'q', `${c.id}.html`), 'utf8');
+    assert.ok(h.includes('class="answer-box"'), `${c.id} answer box`);
+    assert.ok(h.includes('<caption>'), `${c.id} table caption`);
+    assert.ok(h.includes('<th scope="col">'), `${c.id} th scope`);
+    const ld = JSON.parse(h.match(/<script type="application\/ld\+json">([\s\S]*?)<\/script>/)[1]);
+    const wp = ld['@graph'].find((x) => x['@type'] === 'WebPage');
+    assert.ok(wp.description && wp.description.includes(`${c.name} 가격 비교`), `${c.id} ld description`);
+  }
+  const lt = JSON.parse(readFileSync(join(ROOT, 'data', 'longtail.json'), 'utf8')).pages;
+  for (const p of lt.slice(0, 5)) {
+    const h = readFileSync(join(PUB, 'q', `${p.slug}.html`), 'utf8');
+    assert.ok(h.includes('class="answer-box"'), `${p.slug} answer box`);
+  }
+
+  const css = readFileSync(join(PUB, 'assets', 'styles.css'), 'utf8');
+  assert.ok(!/#ffedd5|#fef3c7|#92400e|#9a3412|#78350f|#7a5200/i.test(css), '금지 살구·밤색 제거');
+  assert.ok(css.includes('--accent: #0f766e') && css.includes('--bg: #eef8f5'), '민트·제이드 토큰');
+  assert.ok(css.includes('line-height: 1.65'), '본문 행간 1.65');
+  assert.ok(css.includes('font-variant-numeric: tabular-nums'), '가격 tabular-nums');
+  assert.ok(css.includes('.answer-box'), 'answer box style');
+  assert.ok(css.includes('max-width: 65ch'), '65ch 본문 폭');
+  assert.ok(!/font-size: (8\.5|9|9\.5|10|10\.5|11|11\.5)px/.test(css), '최소 12px');
+  assert.ok(css.includes('.table-wrap--price th, .table-wrap--price td') && css.includes('@media (max-width: 479px)'), '390px 압축');
+  assert.ok(css.includes('height: 48px') && css.includes('padding: 12px 10px'), '표 여백·행높이');
+  const app = readFileSync(join(PUB, 'assets', 'app.js'), 'utf8');
+  assert.ok((app.match(/<caption>/g) || []).length >= 3, 'app tables caption');
+});

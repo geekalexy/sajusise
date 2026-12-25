@@ -755,33 +755,67 @@ writeFile('_headers', [
 
 // 4-7. 요약 카드 HTML (빌드 시 데이터에서 생성 → 단일 소스)
 function summaryCardsHtml() {
-  const ln = summary.lowest_newyear_ab;
-  const lr = summary.lowest_report_ab;
   const fl = summary.free_scope_leader;
   const leaderShort = fl.service_name.replace(/\s*운세\/사주$/, '');
+  const st = priceStats(items.filter(isEligible));
   return `
-    <article class="summary-card summary-card--hero" id="card-lowest">
-      <p class="card-eyebrow">2027 신년운세 최저 실결제가 <span class="badge badge-${ln.confidence.toLowerCase()}">${ln.confidence}</span></p>
-      <p class="card-value">${ln.final_price_krw.toLocaleString('ko-KR')}<span class="unit">원</span></p>
-      <p class="card-sub">${escapeHtml(ln.service_name)} · 표시가 ${fmtWon(ln.list_price_krw)} (${ln.discount_pct}% 할인)</p>
-      <p class="card-foot">A·B 등급 · 판매 중 상품 기준 · 유료 리포트 최저 ${fmtWon(lr.final_price_krw)}(${escapeHtml(lr.service_name)})</p>
+    <article class="summary-card summary-card--hero" id="card-range">
+      <p class="card-eyebrow">실결제가 중앙값 <span class="badge badge-a">A·B 등급</span></p>
+      <p class="card-value">${st ? st.median.toLocaleString('ko-KR') : '—'}<span class="unit">원</span></p>
+      <p class="card-sub">${st ? `판매 중 상품 ${st.count}개 · 범위 ${fmtWon(st.min)}~${fmtWon(st.max)}` : '가격 상품 수집 전'}</p>
+      <p class="card-foot">표시가에서 즉시 할인만 뺀 실결제가 기준 · 무료 제외 · 특정 서비스 순위를 매기지 않습니다</p>
     </article>
     <article class="summary-card" id="card-free">
-      <p class="card-eyebrow">무료 범위 최강</p>
+      <p class="card-eyebrow">무료 범위가 가장 넓은 곳</p>
       <p class="card-value card-value--name">${escapeHtml(leaderShort)}</p>
-      <p class="card-sub">운세/사주 · 로그인·회원가입 없이 ${fl.free_category_count}개 카테고리 무료 <span class="badge badge-${fl.confidence.toLowerCase()}">${fl.confidence}</span></p>
-      <p class="card-foot">2027 신토정비결·오늘의 운세·평생운세 등</p>
+      <p class="card-sub">로그인 없이 ${fl.free_category_count}개 카테고리 무료 <span class="badge badge-${fl.confidence.toLowerCase()}">${fl.confidence}</span></p>
+      <p class="card-foot">신토정비결·오늘의 운세·평생운세 등</p>
     </article>
     <article class="summary-card" id="card-services">
       <p class="card-eyebrow">등록 서비스</p>
       <p class="card-value">${summary.service_count}<span class="unit">곳</span></p>
-      <p class="card-sub">종합앱 ${typeCounts.A || 0} · AI·리포트 ${typeCounts.B || 0} · 상담 ${typeCounts.C || 0} · 무료 ${typeCounts.D || 0} · 자사 ${typeCounts.E || 0}</p>
+      <p class="card-sub">종합앱 ${typeCounts.A || 0} · AI 리포트 ${typeCounts.B || 0} · 상담 ${typeCounts.C || 0} · 무료 ${typeCounts.D || 0} · 자사 ${typeCounts.E || 0}</p>
       <p class="card-foot">가격 상품 ${summary.item_count}개 · ${escapeHtml(SNAPSHOT_NOTE)}</p>
     </article>`;
 }
 
 function escapeHtml(str) {
   return String(str ?? '').replace(/[&<>"']/g, (ch) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[ch]));
+}
+
+// ── GEO 직답 요약 헬퍼 (수치·기준일·비교 수를 화면·JSON-LD 공통 문장으로) ──
+function medianKrw(nums) {
+  if (!nums.length) return null;
+  const a = [...nums].sort((x, y) => x - y);
+  const m = Math.floor(a.length / 2);
+  return a.length % 2 ? a[m] : Math.round((a[m - 1] + a[m]) / 2);
+}
+function priceStats(list) {
+  const prices = list.filter((it) => typeof it.final_price_krw === 'number').map((it) => it.final_price_krw);
+  if (!prices.length) return null;
+  return { count: list.length, median: medianKrw(prices), min: Math.min(...prices), max: Math.max(...prices) };
+}
+function homeAnswerHtml() {
+  const eligible = items.filter(isEligible);
+  const st = priceStats(eligible);
+  const freeServices = services.filter((s) => Object.values(s.categories || {}).some((c) => c.free === true)).length;
+  const head = `${DATE_KST} 기준 국내 사주·운세 서비스 ${services.length}곳의 가격 상품 ${items.length}개를 비교했습니다.`;
+  const body = st
+    ? `A·B 등급·판매 중 상품 ${st.count}개의 실결제가(표시가에서 즉시 할인만 반영) 중앙값은 ${fmtWon(st.median)}, 범위는 ${fmtWon(st.min)}~${fmtWon(st.max)}이며, 무료로 일부 범위를 보여 주는 서비스는 ${freeServices}곳입니다.`
+    : `A·B 등급·판매 중 상품의 가격은 아직 수집 예정입니다. 무료로 일부 범위를 보여 주는 서비스는 ${freeServices}곳입니다.`;
+  return `<section class="answer-box" aria-label="직답 요약">\n      <p><strong>${escapeHtml(head)}</strong> ${escapeHtml(body)}</p>\n      <p class="answer-meta">최저가 기준: A·B 등급 · 판매 중 · 무료 제외 · 기준일 ${DATE_KST}</p>\n    </section>`;
+}
+function catAnswerHtml(cat, catItems) {
+  const st = priceStats(catItems);
+  const freeSvcs = services.filter((s) => s.categories && s.categories[cat.id] && s.categories[cat.id].free === true).length;
+  const head = `${DATE_KST} 기준 ${cat.name} 가격 비교입니다.`;
+  const body = st
+    ? `A·B 등급·판매 중 상품 ${st.count}개의 실결제가 중앙값은 ${fmtWon(st.median)}, 범위는 ${fmtWon(st.min)}~${fmtWon(st.max)}이고, 최저가는 ${fmtWon(st.min)}(${escapeHtml(catItems[0].service_name)} ${escapeHtml(catItems[0].product_name)}, ${catItems[0].confidence}등급)입니다. 무료로 지원한다고 확인된 서비스는 ${freeSvcs}곳입니다.`
+    : `아직 확인된 가격 상품이 없습니다(수집 예정). 무료로 지원한다고 확인된 서비스는 ${freeSvcs}곳입니다.`;
+  return `<section class="answer-box" aria-label="직답 요약">\n      <p><strong>${escapeHtml(head)}</strong> ${escapeHtml(body)}</p>\n      <p class="answer-meta">실결제가 = 표시가에서 즉시 적용 할인 반영 · A·B 등급 · 판매 중 · 무료 제외 · 기준일 ${DATE_KST}</p>\n    </section>`;
+}
+function answerTextOf(html) {
+  return html.replace(/<[^>]+>/g, ' ').replace(/\s+/g, ' ').trim();
 }
 
 function faqSectionHtml() {
@@ -820,6 +854,7 @@ function jsonLdGraph() {
         '@type': 'Dataset',
         '@id': `${SITE_URL}/#dataset`,
         name: `사주시세 일별 가격 스냅샷 (${DATE_KST})`,
+        abstract: answerTextOf(homeAnswerHtml()),
         description: `국내 사주·운세 서비스 ${services.length}곳의 표시가·실결제가·혜택·제공 범위 스냅샷. 확인되지 않은 값은 null(수집 예정). 최저가 비교는 A·B 등급·판매 중 상품만 사용.`,
         url: `${SITE_URL}/`,
         temporalCoverage: DATE_KST,
@@ -866,6 +901,7 @@ const indexHtml = indexTemplate
   .replaceAll('{{AS_OF_DATE}}', DATE_KST)
   .replaceAll('{{GENERATED_TIME}}', GENERATED_TIME_KST)
   .replaceAll('{{SUMMARY_CARDS}}', summaryCardsHtml())
+  .replaceAll('{{ANSWER_BOX}}', homeAnswerHtml())
   .replaceAll('{{JSON_LD}}', jsonLd)
   .replaceAll('{{FAQ_SECTION}}', faqSectionHtml())
 ;
@@ -942,6 +978,7 @@ function qPageHtml(cat) {
         '@id': `${SITE_URL}/q/${cat.id}.html#webpage`,
         url: `${SITE_URL}/q/${cat.id}.html`,
         name: `${cat.name} 가격 비교 — 사주시세`,
+        description: answerTextOf(catAnswerHtml(cat, catItems)),
         inLanguage: 'ko-KR',
         isPartOf: { '@id': `${SITE_URL}/#website` },
         dateModified: priceFile.generated_at,
@@ -985,7 +1022,8 @@ function qPageHtml(cat) {
   const tableHtml = catItems.length
     ? `  <div class="table-wrap">
     <table>
-      <thead><tr><th>서비스</th><th>상품</th><th>실결제가</th><th>등급</th><th>확인일</th></tr></thead>
+      <caption>${escapeHtml(cat.name)} 서비스별 실결제가 (${DATE_KST} 기준)</caption>
+      <thead><tr><th scope="col">서비스</th><th scope="col">상품</th><th scope="col">실결제가</th><th scope="col">등급</th><th scope="col">확인일</th></tr></thead>
       <tbody>
 ${rows}
       </tbody>
@@ -994,7 +1032,8 @@ ${rows}
     : (supportRows
       ? `  <div class="table-wrap">
     <table>
-      <thead><tr><th>서비스</th><th>지원</th><th>무료 여부</th><th>비고</th></tr></thead>
+      <caption>${escapeHtml(cat.name)} 지원·무료 여부</caption>
+      <thead><tr><th scope="col">서비스</th><th scope="col">지원</th><th scope="col">무료 여부</th><th scope="col">비고</th></tr></thead>
       <tbody>
 ${supportRows}
       </tbody>
@@ -1049,10 +1088,7 @@ ${jsonLdScript(ld)}
   <main id="main" class="about-main">
     <p class="breadcrumb"><a href="/">← 사주시세 홈</a></p>
     <h1 class="about-title">${escapeHtml(cat.name)} 가격 비교</h1>
-    <p class="sub">${DATE_KST} ${GENERATED_TIME_KST} 기준 · A·B 등급 · 판매 중 상품 · 무료 제외</p>
-    <section class="about-card about-card--official" aria-label="요약">
-      <p><strong>${cat.name} 최저 실결제가(A·B):</strong> ${cheapest ? `${fmtWon(cheapest.final_price_krw)} (${escapeHtml(cheapest.service_name)} ${escapeHtml(cheapest.product_name)}, ${cheapest.confidence}등급)` : '수집 예정'}</p>
-    </section>
+${catAnswerHtml(cat, catItems)}
     <h2>서비스별 최저가</h2>
 ${tableHtml}
     <h2>자주 묻는 질문</h2>
@@ -1098,7 +1134,7 @@ function longtailPageHtml(pg) {
           <td>${escapeHtml(it.last_verified_at ? it.last_verified_at.slice(0, 10) : '—')}</td>
         </tr>`).join('\n');
   const tableHtml = catItems.length
-    ? `  <div class="table-wrap">\n    <table>\n      <thead><tr><th>서비스</th><th>상품</th><th>실결제가</th><th>등급</th><th>확인일</th></tr></thead>\n      <tbody>\n${rows}\n      </tbody>\n    </table>\n  </div>`
+    ? `  <div class="table-wrap">\n    <table>\n      <caption>${escapeHtml(cat.name)} 서비스별 실결제가 (${DATE_KST} 기준)</caption>\n      <thead><tr><th scope="col">서비스</th><th scope="col">상품</th><th scope="col">실결제가</th><th scope="col">등급</th><th scope="col">확인일</th></tr></thead>\n      <tbody>\n${rows}\n      </tbody>\n    </table>\n  </div>`
     : '  <p class="pending">수집 예정 — 아직 확인된 가격 상품이 없습니다.</p>';
   const faqs = [
     {
@@ -1126,7 +1162,7 @@ function longtailPageHtml(pg) {
         '@id': `${SITE_URL}/q/${pg.slug}.html#webpage`,
         url: `${SITE_URL}/q/${pg.slug}.html`,
         name: `${pg.h1} — 사주시세`,
-        description: pg.intro,
+        description: answerTextOf(catAnswerHtml(cat, catItems)),
         inLanguage: 'ko-KR',
         isPartOf: { '@id': `${SITE_URL}/#website` },
         dateModified: priceFile.generated_at,
@@ -1203,11 +1239,8 @@ ${jsonLdScript(ld)}
   <main id="main" class="about-main">
     <p class="breadcrumb"><a href="/">← 사주시세 홈</a> · <a href="/q/">질의별 가격 비교</a> · <a href="/q/${cat.id}.html">${escapeHtml(cat.name)} 가격 비교</a></p>
     <h1 class="about-title">${escapeHtml(pg.h1)}</h1>
-    <p class="sub">${DATE_KST} ${GENERATED_TIME_KST} 기준 · A·B 등급 · 판매 중 상품 · 무료 제외</p>
+${catAnswerHtml(cat, catItems)}
     <p class="sub">${escapeHtml(pg.intro)}</p>
-    <section class="about-card about-card--official" aria-label="요약">
-      <p><strong>${escapeHtml(cat.name)} 최저 실결제가(A·B):</strong> ${cheapest ? `${fmtWon(cheapest.final_price_krw)} (${escapeHtml(cheapest.service_name)} ${escapeHtml(cheapest.product_name)}, ${cheapest.confidence}등급)` : '수집 예정'}</p>
-    </section>
     <h2>${escapeHtml(cat.name)} 서비스별 최저가</h2>
 ${tableHtml}
     <h2>자주 묻는 질문</h2>
