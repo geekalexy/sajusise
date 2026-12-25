@@ -857,6 +857,59 @@ ${list.map((c) => `        <li><strong>${escapeHtml(c.t)}</strong> — ${escapeH
       </ol>
     </section>`;
 }
+// ── PR B 강화: 상황별 선택 가이드(직답 1~2문장 + 체크리스트 3~4항목) · 무료 만세력 입구 ──
+function qGuideHtml(pg, cat, catItems) {
+  const st = priceStats(catItems);
+  const freeSvcs = services.filter((s) => s.categories && s.categories[cat.id] && s.categories[cat.id].free === true).length;
+  const isManse = pg.category === 'manseryeok' || /만세력|manseryeok/.test(pg.slug);
+  let title, answer, checks;
+  if (pg.kind === 'free') {
+    title = '무료 입문 가이드';
+    answer = `무료로 먼저 볼 수 있는 범위는 ${freeSvcs ? `${freeSvcs}곳` : '아직 확인 전'}이며, 무료 결과는 보통 요약이고 유료는 분량·해석이 더해집니다. 무료로 충분한지 본 뒤 유료를 고르세요.`;
+    checks = ['무료로 볼 수 있는 사주 종류가 내가 원하는 항목인지 확인', '로그인·가입 없이 되는지 확인', '무료 결과가 요약인지 풀이 문장이 있는지 확인', '유료로 넘어갈 때 1회 결제인지 구독인지 확인'];
+  } else if (pg.kind === 'season') {
+    title = '2027 신년 가성비 가이드';
+    answer = st ? `2027 신년운세 A·B 등급·판매 중 상품 ${st.count}개 실결제가 중앙값은 ${fmtWon(st.median)}, 최저는 ${fmtWon(st.min)}입니다. 할인 기간과 1회 결제 여부를 함께 보세요.` : '2027 신년운세 확인 상품은 아직 수집 전입니다.';
+    checks = ['2027년 상품인지(이전 연도 상품이 섞이지 않았는지) 확인', '표시가보다 즉시 할인 반영 실결제가로 비교', '신년 시즌 할인 마감일 확인', '무료 신년운세가 있는 곳이면 먼저 비교'];
+  } else if (pg.category === 'couple' || pg.category === 'love') {
+    title = '궁합·연애 상세 풀이 고르는 법';
+    answer = st ? `궁합·연애 카테고리 확인 상품 ${st.count}개, 중앙값 ${fmtWon(st.median)}, 범위 ${fmtWon(st.min)}~${fmtWon(st.max)}입니다. 상담형과 리포트형을 나눠 보세요.` : '궁합·연애 카테고리 확인 상품은 아직 수집 전입니다.';
+    checks = ['두 사람 정보가 필요한지(궁합) 한 사람이면 되는지(연애운) 확인', '리포트형인지 상담형인지 확인', '분량(쪽·문항 수)이 적혀 있는지 확인', '1회 결제인지 구독인지 확인'];
+  } else if (/subscription|구독/.test(pg.slug + pg.h1)) {
+    const ot = priceStats(items.filter((it) => it.price_type === 'one_time' && it.final_price_krw > 0 && isEligible(it)));
+    title = '구독 없이 1회 결제로 고르는 법';
+    answer = ot ? `1회 결제 상품 ${ot.count}개, 중앙값 ${fmtWon(ot.median)}, 최저 ${fmtWon(ot.min)}입니다. 구독형은 빼고 셌습니다.` : '1회 결제 상품은 아직 수집 전입니다.';
+    checks = ['결제 방식이 1회 결제인지 구독(월정액)인지 확인', '구독 상품은 최저가 비교에서 제외', '첫 구매 한정 할인은 반복 구매 시 가격이 달라짐', '환불·재열람 조건 확인'];
+  } else if (pg.kind === 'price') {
+    title = '가성비 고르는 법';
+    answer = st ? `A·B 등급·판매 중 상품 ${st.count}개의 실결제가 중앙값은 ${fmtWon(st.median)}, 범위는 ${fmtWon(st.min)}~${fmtWon(st.max)}입니다. 표시가가 아니라 실결제가로 비교하세요.` : '확인된 가격 상품은 아직 수집 전입니다.';
+    checks = ['실결제가(즉시 할인 반영)로 비교', 'A·B 등급·판매 중 상품만 최저가에 포함', '1회 결제·구독·상담 형태 구분', '첫 구매 한정·코인 결제는 최저가에서 제외됨'];
+  } else if (pg.kind === 'type') {
+    title = '내게 맞는 사주 종류 고르는 법';
+    answer = '사주·만세력·토정비결·자미두수는 계산 방식과 결과의 성격이 달라서, 무엇을 알고 싶은지에 따라 고르면 됩니다.';
+    checks = ['무엇을 알고 싶은지(타고난 성향·올해 운세·관계 등) 먼저 정하기', '결과가 표 중심인지 풀이 문장인지 확인', '상담이 포함인지 확인', '가격 구조(1회·구독) 확인'];
+  } else {
+    title = '상황별 고르는 법';
+    answer = '같은 기준으로 비교한 가격·무료 범위·제공 형태를 나란히 보고, 내 상황에 맞는 항목만 골라 보세요. 특정 서비스를 추천하지 않습니다.';
+    checks = ['무료로 먼저 볼 수 있는지 확인', '가격은 실결제가로 비교', '제공 범위·분량이 적혀 있는지 확인', '1회 결제·구독·상담 형태 확인'];
+  }
+  const guide = `<section class="guide" aria-label="상황별 선택 가이드">
+      <h2>${escapeHtml(title)}</h2>
+      <p class="guide-answer"><strong>${escapeHtml(answer)}</strong></p>
+      <ul class="guide-checks">
+${checks.map((c) => `        <li>${escapeHtml(c)}</li>`).join('\n')}
+      </ul>
+    </section>`;
+  const manse = isManse ? `
+    <section class="manse" aria-label="무료 만세력 입구">
+      <h2>무료 만세력, 브라우저에서 바로 보기</h2>
+      <p class="guide-answer"><strong>사주시세의 무료 원국 계산기(calculate_free_saju_chart)로 생년월일·시간만 넣으면 사주 4기둥·일간·오행 분포를 무료로 볼 수 있고, 입력값은 서버로 보내지 않습니다.</strong></p>
+      <p class="table-help">같은 계산을 MCP 도구 <code>calculate_free_saju_chart</code>로도 쓸 수 있습니다(읽기 전용·무저장).</p>
+      <p><a class="guide-cta" href="/#chart">무료로 내 원국 보기 →</a></p>
+    </section>` : '';
+  return guide + manse;
+}
+
 function qRelatedHtml(pg) {
   const pool = [
     ...LONGTIERS.filter((p) => p.kind === pg.kind && p.slug !== pg.slug).slice(0, 2),
@@ -932,6 +985,26 @@ function situationCardsHtml() {
         <p class="situation-links"><a class="situation-link" href="${c.link}">${escapeHtml(c.label)} →</a>${c.href ? ` <a class="situation-link" href="${c.href}" data-quick="chart">${escapeHtml(c.action)} →</a>` : ''}</p>
       </article>`).join('\n');
 }
+function homeGuideHtml() {
+  const items4 = [
+    { t: '무료로 먼저 볼까', d: '무료로 볼 수 있는 범위가 서비스마다 달라요. 무료 결과가 요약인지 풀이인지, 로그인 없이 되는지 먼저 확인하세요.', href: '/q/free-saju.html' },
+    { t: '2027 신년운세 가성비', d: '표시가가 아니라 즉시 할인을 뺀 실결제가로 비교하고, 할인 마감일과 1회 결제 여부를 함께 보세요.', href: '/q/newyear-2027.html' },
+    { t: '궁합·연애 상세 풀이', d: '두 사람 정보가 필요한지, 리포트형인지 상담형인지, 분량이 적혀 있는지 확인하세요.', href: '/q/couple-price.html' },
+    { t: '구독 없이 1회 결제', d: '구독형은 빼고 1회 결제 상품만 골라 봅니다. 첫 구매 한정 할인은 다음 결제 때 달라져요.', href: '/q/saju-subscription.html' },
+  ];
+  return `<section id="guide" class="panel" aria-labelledby="guide-title">
+      <h2 class="panel-title" id="guide-title">내 상황에 맞게 고르는 법 <small>네 가지 상황별 체크리스트</small></h2>
+      <ul class="home-guide-list">
+${items4.map((x) => `        <li><a href="${x.href}"><strong>${escapeHtml(x.t)}</strong> — ${escapeHtml(x.d)}</a></li>`).join('\n')}
+      </ul>
+      <div class="manse">
+        <h2>무료 만세력, 브라우저에서 바로 보기</h2>
+        <p class="guide-answer"><strong>생년월일·시간만 넣으면 사주 4기둥·일간·오행 분포를 무료로 볼 수 있고, 입력값은 서버로 보내지 않습니다(calculate_free_saju_chart).</strong></p>
+        <p><a class="guide-cta" href="#chart" data-quick="chart">무료로 내 원국 보기 →</a></p>
+      </div>
+    </section>`;
+}
+
 function popularQHtml() {
   const picks = ['newyear', 'tojeong', 'couple', 'love', 'money', 'career', 'saju-price', 'free-saju']
     .map((slug) => {
@@ -1045,6 +1118,7 @@ const indexHtml = indexTemplate
   .replaceAll('{{SUMMARY_CARDS}}', summaryCardsHtml())
   .replaceAll('{{ANSWER_BOX}}', homeAnswerHtml())
   .replaceAll('{{SITUATION_CARDS}}', situationCardsHtml())
+  .replaceAll('{{HOME_GUIDE}}', homeGuideHtml())
   .replaceAll('{{POPULAR_Q}}', popularQHtml())
   .replaceAll('{{BASIS_DL}}', basisDlHtml())
   .replaceAll('{{JSON_LD}}', jsonLd)
@@ -1235,6 +1309,7 @@ ${jsonLdScript(ld)}
     <h1 class="about-title">${escapeHtml(cat.name)} 가격 비교</h1>
 ${catAnswerHtml(cat, catItems)}
 ${qCriteriaHtml({ kind: 'price' })}
+${qGuideHtml({ kind: 'price', category: cat.id, slug: cat.id }, cat, catItems)}
     <h2>서비스별 최저가</h2>
 ${tableHtml}
     <h2>자주 묻는 질문</h2>
@@ -1390,6 +1465,7 @@ ${jsonLdScript(ld)}
     <h1 class="about-title">${escapeHtml(pg.h1)}</h1>
 ${catAnswerHtml(cat, catItems)}
 ${qCriteriaHtml(pg)}
+${qGuideHtml(pg, cat, catItems)}
     <p class="sub">${escapeHtml(pg.intro)}</p>
     <h2>${escapeHtml(cat.name)} 서비스별 최저가</h2>
 ${tableHtml}

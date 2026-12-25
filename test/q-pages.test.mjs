@@ -272,3 +272,30 @@ test('PR B: /q/* kind별 차별화 — 고르는 기준·관련 질문·Aggregat
   assert.ok(full.includes('중앙값 15,900원'), 'llms-full stats');
   assert.ok(llms.split('\n').length <= 50, 'llms <= 50 lines');
 });
+
+test('PR B 강화: 상황별 선택 가이드·체크리스트·무료 만세력 입구', () => {
+  const lt = JSON.parse(readFileSync(join(ROOT, 'data', 'longtail.json'), 'utf8')).pages;
+  for (const p of lt) {
+    const h = readFileSync(join(PUB, 'q', `${p.slug}.html`), 'utf8');
+    assert.ok(h.includes('class="guide"'), `${p.slug} guide`);
+    const checks = h.match(/class="guide-checks"[\s\S]*?<\/ul>/)[0].match(/<li>/g) || [];
+    assert.ok(checks.length >= 3 && checks.length <= 4, `${p.slug} checks ${checks.length}`);
+    assert.ok(h.includes('class="guide-answer"'), `${p.slug} guide answer`);
+  }
+  const manse = readFileSync(join(PUB, 'q', 'free-manseryeok.html'), 'utf8');
+  assert.ok(manse.includes('class="manse"') && manse.includes('calculate_free_saju_chart'), 'manse entry');
+  assert.ok(manse.includes('href="/#chart"'), 'manse link');
+  const sub = readFileSync(join(PUB, 'q', 'saju-subscription.html'), 'utf8');
+  assert.ok(sub.includes('구독 없이 1회 결제로 고르는 법'), 'subscription guide');
+  const ny = readFileSync(join(PUB, 'q', 'newyear-2027.html'), 'utf8');
+  assert.ok(ny.includes('2027 신년 가성비 가이드'), 'season guide');
+  const home = readFileSync(join(PUB, 'index.html'), 'utf8');
+  assert.ok(home.includes('class="home-guide-list"') && home.includes('id="guide"'), 'home guide');
+  assert.ok(home.includes('calculate_free_saju_chart'), 'home manse note');
+  // 중립성: 가이드에 특정 서비스명 없음
+  const svcNames = JSON.parse(readFileSync(join(ROOT, 'data', 'services.json'), 'utf8')).services.map((s) => s.name);
+  const guideBlocks = [home.match(/id="guide"[\s\S]*?<\/section>/)[0], ...lt.slice(0, 10).map((p) => readFileSync(join(PUB, 'q', `${p.slug}.html`), 'utf8').match(/class="guide"[\s\S]*?<\/section>/)[0])];
+  for (const b of guideBlocks) for (const n of svcNames) assert.ok(!b.includes(n), `guide mentions ${n}`);
+  const css = readFileSync(join(PUB, 'assets', 'styles.css'), 'utf8');
+  assert.ok(css.includes('.guide-checks') && css.includes('.home-guide-list'), 'guide styles');
+});
