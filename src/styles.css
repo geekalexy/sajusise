@@ -380,7 +380,7 @@ main { max-width: 1120px; margin: 0 auto; padding: 14px 12px 20px; }
 .site-footer a { color: #1d4ed8; font-weight: 600; }
 .footer-disclaimer { color: #334155; }
 .footer-meta { color: #475569; }
-.footer-copy { color: #5b6b80; margin-bottom: 0 !important; }
+.footer-copy { color: #4a5a70; margin-bottom: 0 !important; }
 
 /* 플로팅 CTA (모바일) */
 .floating-cta {
