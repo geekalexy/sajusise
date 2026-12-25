@@ -1,12 +1,12 @@
 // 사주시세 (SajuSise) — 원격 HTTP MCP (Cloudflare Worker)
 // 무상태(stateless) · 읽기 전용 · 무인증 · 입력값 저장/로깅 없음. 외부 패키지 의존성 0.
 // 전송: Streamable HTTP (JSON-RPC 2.0, POST /mcp JSON 응답). GET /health·GET / 상태 응답.
-// 데이터: https://sajusise.pages.dev/api/v1/*.json (fetch + 엣지 캐시 300s + isolate 메모리 60s).
+// 데이터: https://sajusise.com/api/v1/*.json (fetch + 엣지 캐시 300s + isolate 메모리 60s).
 import { createMcpHandler, dispatchMcpHttp, SERVER_INFO, TOOL_DEFINITIONS } from '../mcp/core.mjs';
 import { createDataLoader } from './data-loader.mjs';
 
-const DEFAULT_SITE_URL = 'https://sajusise.pages.dev';
-const DOCS_URL = 'https://sajusise.pages.dev';
+const DEFAULT_SITE_URL = 'https://sajusise.com';
+const DOCS_URL = 'https://sajusise.com';
 const TRANSPORT = 'cloudflare-worker (stateless streamable-http, JSON response)';
 const MEMORY_TTL_MS = 60 * 1000;
 const STALE_TTL_MS = 6 * 60 * 60 * 1000;

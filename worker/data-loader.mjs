@@ -1,5 +1,5 @@
 // 사주시세 원격 MCP Worker — 데이터 로더
-// https://sajusise.pages.dev/api/v1/*.json 을 fetch(엣지 캐시 TTL 300s + isolate 메모리 60s)로 읽어
+// https://sajusise.com/api/v1/*.json 을 fetch(엣지 캐시 TTL 300s + isolate 메모리 60s)로 읽어
 // mcp/core.mjs 의 loadData() 모델 { services, categories, changelog, priceDates, dates, latestDate } 로 변환한다.
 // 일일 스냅샷이 Pages에 배포되면(meta.json counts.snapshot_dates) 별도 재배포 없이 자동 반영된다.
 
@@ -121,7 +121,7 @@ export function modelFromApi({ meta, services, categories, changelog, today, his
   };
 }
 
-export async function fetchDataModel({ siteUrl = 'https://sajusise.pages.dev', fetchImpl = (...a) => fetch(...a), edgeCache = null, waitUntil = null, ttlSeconds = DEFAULT_TTL_SECONDS } = {}) {
+export async function fetchDataModel({ siteUrl = 'https://sajusise.com', fetchImpl = (...a) => fetch(...a), edgeCache = null, waitUntil = null, ttlSeconds = DEFAULT_TTL_SECONDS } = {}) {
   const base = String(siteUrl).replace(/\/+$/, '') + API_PATH;
   const opts = { fetchImpl, edgeCache, waitUntil, ttlSeconds };
   const [meta, services, categories, changelog, today] = await Promise.all([
@@ -147,7 +147,7 @@ export async function fetchDataModel({ siteUrl = 'https://sajusise.pages.dev', f
 // isolate 메모리 캐시(TTL 60s) + 업스트림 장애 시 최근 성공 데이터 재사용(최대 6시간).
 // memory 객체({ at, data, inflight })를 넘기면 여러 요청/로더 인스턴스가 같은 메모리 캐시를 공유한다.
 export function createDataLoader({
-  siteUrl = 'https://sajusise.pages.dev',
+  siteUrl = 'https://sajusise.com',
   fetchImpl = (...a) => fetch(...a),
   edgeCache = null,
   waitUntil = null,
