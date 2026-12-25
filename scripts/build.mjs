@@ -814,6 +814,75 @@ function catAnswerHtml(cat, catItems) {
     : `아직 확인된 가격 상품이 없습니다(수집 예정). 무료로 지원한다고 확인된 서비스는 ${freeSvcs}곳입니다.`;
   return `<section class="answer-box" aria-label="직답 요약">\n      <p><strong>${escapeHtml(head)}</strong> ${escapeHtml(body)}</p>\n      <p class="answer-meta">실결제가 = 표시가에서 즉시 적용 할인 반영 · A·B 등급 · 판매 중 · 무료 제외 · 기준일 ${DATE_KST}</p>\n    </section>`;
 }
+// ── 랜딩 허브: 상황별 카드·인기 /q/* 링크·기준 투명성 ──
+function catStats(catId) {
+  const list = items.filter((it) => (it.category || []).includes(catId) && isEligible(it)).sort(byFinalAsc);
+  return { list, st: priceStats(list) };
+}
+function situationCardsHtml() {
+  const free = services.filter((s) => Object.values(s.categories || {}).some((c) => c.free === true)).length;
+  const ny = catStats('newyear');
+  const couple = catStats('couple');
+  const oneTime = items.filter((it) => it.price_type === 'one_time' && it.final_price_krw > 0 && isEligible(it));
+  const ot = priceStats(oneTime);
+  const cards = [
+    {
+      q: '처음이라 무료로만',
+      answer: free ? `무료로 일부 범위를 보여 주는 서비스 ${free}곳이 있습니다. 로그인 없이 볼 수 있는 범위는 서비스마다 다릅니다.` : '무료 범위는 아직 확인 전입니다.',
+      link: '/q/free-saju.html',
+      label: '무료 사주 가격 비교',
+      href: '#panel-chart',
+      action: '내 원국 무료로 보기',
+    },
+    {
+      q: '2027 신년운세 가성비',
+      answer: ny.st ? `A·B 등급·판매 중 상품 ${ny.st.count}개, 중앙값 ${fmtWon(ny.st.median)}, 최저 ${fmtWon(ny.st.min)}.` : '신년운세 가격은 아직 수집 전입니다.',
+      link: '/q/newyear.html',
+      label: '신년운세 가격 비교',
+    },
+    {
+      q: '궁합·연애 상세 풀이',
+      answer: couple.st ? `궁합 카테고리 확인 상품 ${couple.st.count}개, 중앙값 ${fmtWon(couple.st.median)}, 범위 ${fmtWon(couple.st.min)}~${fmtWon(couple.st.max)}.` : '궁합 카테고리 가격은 아직 수집 전입니다.',
+      link: '/q/couple.html',
+      label: '궁합 가격 비교',
+    },
+    {
+      q: '구독 없이 1회 결제',
+      answer: ot ? `1회 결제 상품 ${ot.count}개, 중앙값 ${fmtWon(ot.median)}, 최저 ${fmtWon(ot.min)}. 구독형은 제외했습니다.` : '1회 결제 상품은 아직 수집 전입니다.',
+      link: '/q/saju-price.html',
+      label: '사주 사이트 가격 비교',
+    },
+  ];
+  return cards.map((c) => `      <article class="situation-card">
+        <h3 class="situation-q">${escapeHtml(c.q)}</h3>
+        <p class="situation-a">${escapeHtml(c.answer)}</p>
+        <p class="situation-links"><a class="situation-link" href="${c.link}">${escapeHtml(c.label)} →</a>${c.href ? ` <a class="situation-link" href="${c.href}" data-quick="chart">${escapeHtml(c.action)} →</a>` : ''}</p>
+      </article>`).join('\n');
+}
+function popularQHtml() {
+  const picks = ['newyear', 'tojeong', 'couple', 'love', 'money', 'career', 'saju-price', 'free-saju']
+    .map((slug) => {
+      const cat = categoriesFile.categories.find((c) => c.id === slug);
+      const lt = LONGTIERS.find((p) => p.slug === slug);
+      if (cat) return { slug, label: `${cat.name} 가격 비교` };
+      if (lt) return { slug, label: lt.h1 };
+      return null;
+    })
+    .filter(Boolean);
+  return picks.map((x) => `<li><a href="/q/${x.slug}.html">${escapeHtml(x.label)}</a></li>`).join('\n        ');
+}
+function basisDlHtml() {
+  const eligible = items.filter(isEligible);
+  const st = priceStats(eligible);
+  return `<dl class="basis-dl">
+        <dt>기준일</dt><dd>${DATE_KST} ${GENERATED_TIME_KST} 스냅샷 (data_version ${priceFile.data_version})</dd>
+        <dt>비교 범위</dt><dd>국내 사주·운세 서비스 ${services.length}곳 · 가격 상품 ${items.length}개 중 A·B 등급·판매 중 상품 ${st ? st.count : 0}개</dd>
+        <dt>실결제가 산출</dt><dd>표시가에서 즉시 적용 할인만 뺀 값. 쿠폰 조건이 불확실한 값과 제3자 인용(C등급)은 최저가에서 제외합니다.</dd>
+        <dt>제외 기준</dt><dd>C·D 등급, 판매 준비중 상품, 무료 상품, 첫 구매 전용·코인 결제 상품은 최저가 계산에서 뺍니다.</dd>
+        <dt>무료 여부</dt><dd>무료로 일부 범위를 지원한다고 확인된 서비스만 셉니다. 확인 전은 '수집 예정'으로 둡니다.</dd>
+      </dl>`;
+}
+
 function answerTextOf(html) {
   return html.replace(/<[^>]+>/g, ' ').replace(/\s+/g, ' ').trim();
 }
@@ -902,6 +971,9 @@ const indexHtml = indexTemplate
   .replaceAll('{{GENERATED_TIME}}', GENERATED_TIME_KST)
   .replaceAll('{{SUMMARY_CARDS}}', summaryCardsHtml())
   .replaceAll('{{ANSWER_BOX}}', homeAnswerHtml())
+  .replaceAll('{{SITUATION_CARDS}}', situationCardsHtml())
+  .replaceAll('{{POPULAR_Q}}', popularQHtml())
+  .replaceAll('{{BASIS_DL}}', basisDlHtml())
   .replaceAll('{{JSON_LD}}', jsonLd)
   .replaceAll('{{FAQ_SECTION}}', faqSectionHtml())
 ;
