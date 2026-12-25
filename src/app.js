@@ -141,7 +141,8 @@ function switchTab(tab, { updateHash = true, scroll = true } = {}) {
     btn.setAttribute('aria-selected', on ? 'true' : 'false');
     btn.tabIndex = on ? 0 : -1;
   });
-  $$('.panel').forEach((p) => { p.hidden = p.id !== `panel-${tab}`; });
+  // 탭 패널만 숨긴다 — #guide·#basis·#popular·#faq 는 .panel 이지만 탭 패널이 아니다
+  $$('.panel[role="tabpanel"]').forEach((p) => { p.hidden = p.id !== `panel-${tab}`; });
   if (updateHash) {
     try { history.replaceState(null, '', `#${tab}`); } catch { /* file:// 등 */ }
   }
