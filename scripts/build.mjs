@@ -1355,7 +1355,6 @@ ${jsonLdScript(ld)}
           <span class="brand-mark" aria-hidden="true"><img class="brand-logo" src="/assets/logo-symbol.svg" alt="" width="34" height="34"></span>
           <span class="brand-name">사주시세</span>
         </a>
-        <p class="brand-tagline">사주·운세 가격·혜택 비교 시세표</p>
       </div>
     </div>
   </header>
@@ -1511,7 +1510,6 @@ ${jsonLdScript(ld)}
           <span class="brand-mark" aria-hidden="true"><img class="brand-logo" src="/assets/logo-symbol.svg" alt="" width="34" height="34"></span>
           <span class="brand-name">사주시세</span>
         </a>
-        <p class="brand-tagline">사주·운세 가격·혜택 비교 시세표</p>
       </div>
     </div>
   </header>
