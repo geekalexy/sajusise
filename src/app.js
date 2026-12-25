@@ -457,6 +457,13 @@ function renderServiceList() {
   $$('[data-open-service]', list).forEach((btn) => btn.addEventListener('click', () => openServiceModal(btn.dataset.openService)));
 }
 
+// 서비스 공식 페이지(website_url)가 확인된 경우에만 바로가기 버튼을 보여 준다.
+// website_url 이 없으면 출처 글(블로그 등)을 서비스 페이지처럼 안내하지 않는다.
+function serviceGoBtn(svc) {
+  if (!svc || !svc.website_url) return '';
+  return `<a class="btn-primary btn-go" href="${esc(svc.website_url)}" target="_blank" rel="noopener noreferrer" data-action="go-service">${esc(svc.name)} 바로가기 ↗</a>`;
+}
+
 function openProductSheet(productId) {
   const it = state.prices.items.find((x) => x.product_id === productId);
   if (!it) return;
@@ -483,13 +490,14 @@ function openProductSheet(productId) {
     </div>
     <p class="sheet-price">${fmtWon(it.final_price_krw)}${it.discount_pct != null ? `<small>${it.discount_pct}% 할인</small>` : ''}<small>실결제가</small></p>
     <dl class="price-breakdown">${breakdown}</dl>
+    ${serviceGoBtn(svc) ? `<div class="sheet-cta">${serviceGoBtn(svc)}</div>` : ''}
     ${it.note ? `<p class="sheet-note">${esc(it.note)}</p>` : ''}
     <div class="sheet-section">
       <h3>확인·출처</h3>
       <ul class="kv">
         <li><span class="k">신뢰 등급</span><span class="v">${esc(it.confidence)} — ${esc(CONFIDENCE_DESC[it.confidence] || '')}</span></li>
         <li><span class="k">최종 확인</span><span class="v">${esc(it.last_verified_at)}</span></li>
-        <li><span class="k">출처</span><span class="v"><a href="${esc(it.source_url)}" target="_blank" rel="noopener noreferrer">${esc(it.source_url)} ↗</a> (${esc(SOURCE_TYPE_LABELS[it.source_type] || it.source_type)})</span></li>
+        <li class="src-row"><span class="k">출처</span><span class="v"><a class="source-link" href="${esc(it.source_url)}" target="_blank" rel="noopener noreferrer">${esc(it.source_url)} ↗</a> (${esc(SOURCE_TYPE_LABELS[it.source_type] || it.source_type)})</span></li>
         ${it.category?.length ? `<li><span class="k">분류</span><span class="v">${it.category.map((c) => esc(catName(c))).join(', ')}</span></li>` : '<li><span class="k">분류</span><span class="v">앱 부가 상품 (사주 리포트 아님)</span></li>'}
       </ul>
     </div>
@@ -498,7 +506,7 @@ function openProductSheet(productId) {
       <div class="mini-grid">${benefitRows}</div>
     </div>
     <div class="modal-actions">
-      <button type="button" class="btn-primary" data-action="add-benefit" data-service="${esc(it.service_id)}">혜택 비교에 추가</button>
+      <button type="button" class="btn-ghost" data-action="add-benefit" data-service="${esc(it.service_id)}">혜택 비교에 추가</button>
       <button type="button" class="btn-ghost" data-action="close">닫기</button>
     </div>`;
   openSheet(html, (sheet, close) => {
@@ -537,6 +545,7 @@ function openServiceModal(serviceId) {
     </div>
     ${s.related_party && s.related_party_note ? `<p class="sheet-note">${esc(s.related_party_note)}</p>` : ''}
     <p class="sheet-note">${esc(s.summary)}</p>
+    ${serviceGoBtn(s) ? `<div class="sheet-cta">${serviceGoBtn(s)}</div>` : ''}
     <div class="sheet-section">
       <h3>혜택 7축 — 같은 기준 비교</h3>
       <div class="mini-grid">${rows}</div>
@@ -553,11 +562,11 @@ function openServiceModal(serviceId) {
       <h3>출처</h3>
       <ul class="kv">
         <li><span class="k">최종 확인</span><span class="v">${esc(s.last_verified_at)}</span></li>
-        <li><span class="k">출처 링크</span><span class="v">${(s.source_urls || []).map((u) => `<a href="${esc(u)}" target="_blank" rel="noopener noreferrer">${esc(u)} ↗</a>`).join('<br>')}</span></li>
+        <li class="src-row"><span class="k">출처 링크</span><span class="v">${(s.source_urls || []).map((u) => `<a class="source-link" href="${esc(u)}" target="_blank" rel="noopener noreferrer">${esc(u)} ↗</a>`).join('<br>')}</span></li>
       </ul>
     </div>
     <div class="modal-actions">
-      <button type="button" class="btn-primary" data-action="add-benefit" data-service="${esc(s.id)}">혜택 비교에 추가</button>
+      <button type="button" class="btn-ghost" data-action="add-benefit" data-service="${esc(s.id)}">혜택 비교에 추가</button>
       <button type="button" class="btn-ghost" data-action="close">닫기</button>
     </div>`;
   openSheet(html, (sheet, close) => {
