@@ -669,7 +669,7 @@ const mcpCard = {
       header_required: false,
       cors: '*',
       methods: ['initialize', 'notifications/initialized', 'ping', 'tools/list', 'tools/call'],
-      note: '공개 원격 MCP(Cloudflare Worker, Free 플랜) — 무상태·무인증·읽기 전용. POST /mcp 로 JSON-RPC 2.0 요청, GET /health 상태 확인. 데이터는 sajusise.pages.dev/api/v1 JSON 을 엣지 캐시(300초)로 읽어 매일 스냅샷 갱신을 자동 반영합니다.',
+      note: '공개 원격 MCP(Cloudflare Worker, Free 플랜) — 무상태·무인증·읽기 전용. POST /mcp 로 JSON-RPC 2.0 요청, GET /health 상태 확인. 데이터는 sajusise.com/api/v1 JSON 을 엣지 캐시(300초)로 읽어 매일 스냅샷 갱신을 자동 반영합니다.',
     }] : []),
   ],
   tools: TOOL_DEFINITIONS.map((t) => ({

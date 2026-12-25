@@ -40,7 +40,7 @@ sajusise-mvp/
 │  └─ server.mjs                  # Node 전송 계층 (stdio + 로컬 HTTP 스텁) · data/ 파일 로딩
 ├─ worker/
 │  ├─ index.mjs                   # Cloudflare Worker (원격 HTTP MCP, 무상태·읽기 전용·무인증)
-│  ├─ data-loader.mjs             # sajusise.pages.dev/api/v1 JSON fetch + 엣지 캐시(300s) + 메모리 캐시
+│  ├─ data-loader.mjs             # sajusise.com/api/v1 JSON fetch + 엣지 캐시(300s) + 메모리 캐시
 │  ├─ wrangler.toml               # Worker 설정 (바인딩 없음, Free 플랜)
 │  └─ dist/sajusise-mcp-worker.mjs  # 단일 파일 ESM 번들 (대시보드 코드 에디터에 붙여넣는 산출물)
 ├─ test/
@@ -146,17 +146,17 @@ MCP resources: `sajusise://prices/today`, `sajusise://categories/matrix`, `sajus
 - **공개 원격 HTTP MCP (Cloudflare Worker, Free 플랜 · 무상태 · 무인증 · 읽기 전용)**
   - 엔드포인트: `https://sajusise-mcp.mycrew-bridge-relay.workers.dev/mcp` — `POST /mcp` (JSON-RPC 2.0, JSON 응답, Streamable HTTP) · `GET /health` · `GET /` · `OPTIONS` CORS `*`
   - 지원 메서드: `initialize`, `notifications/initialized`, `ping`, `tools/list`, `tools/call` (도구 6종 동일 스키마). `GET /mcp`는 405(SSE 스트림 없음).
-  - 데이터: `https://sajusise.pages.dev/api/v1/*.json`을 fetch — 엣지 캐시 300초 + isolate 메모리 60초, 업스트림 장애 시 최근 성공 데이터(최대 6시간) 재사용. 매일 스냅샷이 Pages에 배포되면 Worker 재배포 없이 자동 반영(`meta.json`의 `counts.snapshot_dates` 기준).
+  - 데이터: `https://sajusise.com/api/v1/*.json`을 fetch — 엣지 캐시 300초 + isolate 메모리 60초, 업스트림 장애 시 최근 성공 데이터(최대 6시간) 재사용. 매일 스냅샷이 Pages에 배포되면 Worker 재배포 없이 자동 반영(`meta.json`의 `counts.snapshot_dates` 기준).
   - 빌드: `node scripts/build-worker.mjs` → `worker/dist/sajusise-mcp-worker.mjs` (단일 ESM 번들, ~73KB, 외부 의존성 0). Cloudflare 대시보드 Workers & Pages → `sajusise-mcp` → Edit code 에 이 파일을 붙여넣고 Deploy.
   - 라이브 검증: daily-snapshot 워크플로의 `Verify live site after deploy` 단계(`/`, `/api/v1/meta.json`, `/api/v1/prices/today.json`, 원격 MCP `/health`)
-  - 사이트 메타데이터 반영은 `MCP_REMOTE_URL` 환경변수와 함께 빌드: `SITE_URL=https://sajusise.pages.dev MCP_REMOTE_URL=https://sajusise-mcp.mycrew-bridge-relay.workers.dev/mcp node scripts/build.mjs` → `/.well-known/mcp.json` transports·`llms.txt`·`llms-full.txt`·`api/v1/meta.json`에 등록.
+  - 사이트 메타데이터 반영은 `MCP_REMOTE_URL` 환경변수와 함께 빌드: `SITE_URL=https://sajusise.com MCP_REMOTE_URL=https://sajusise-mcp.mycrew-bridge-relay.workers.dev/mcp node scripts/build.mjs` → `/.well-known/mcp.json` transports·`llms.txt`·`llms-full.txt`·`api/v1/meta.json`에 등록.
 - 로컬 HTTP 스텁(`--http`)은 개발·테스트용입니다. 원격 Worker 와 같은 코어(`mcp/core.mjs`)를 사용합니다.
 
 ---
 
 ## 4. 배포·일일 스냅샷 자동화 (GitHub Actions + Cloudflare Pages)
 
-- **라이브 사이트**: https://sajusise.pages.dev (Cloudflare Pages, 프로젝트 `sajusise`, Direct Upload)
+- **라이브 사이트**: https://sajusise.com (Cloudflare Pages, 프로젝트 `sajusise`, Direct Upload)
 - **원격 HTTP MCP**: https://sajusise-mcp.mycrew-bridge-relay.workers.dev/mcp (Cloudflare Worker — `api/v1/*.json`을 실시간 fetch하므로 Pages만 갱신되면 Worker 재배포 불필요)
 - **저장소**: https://github.com/geekalexy/sajusise (public · 코드에 시크릿/개인정보 없음 · GitHub Actions 무료)
 - **필수 GitHub Actions Secrets**: `CLOUDFLARE_API_TOKEN` (Account → Cloudflare Pages: Edit, 해당 계정 한정), `CLOUDFLARE_ACCOUNT_ID`
@@ -179,7 +179,7 @@ MCP resources: `sajusise://prices/today`, `sajusise://categories/matrix`, `sajus
 ```bash
 node scripts/snapshot-update.mjs --dry-run      # 네트워크 점검 결과만 출력(파일 변경 없음)
 node scripts/snapshot-update.mjs                # 오늘(KST) 스냅샷 생성·changelog 갱신
-SITE_URL=https://sajusise.pages.dev \
+SITE_URL=https://sajusise.com \
   MCP_REMOTE_URL=https://sajusise-mcp.mycrew-bridge-relay.workers.dev/mcp \
   node scripts/build.mjs                        # 데이터 검증 + public/ 생성
 node --test test/*.test.mjs                     # 단위 테스트 41개

@@ -1,5 +1,5 @@
 // 사주시세 원격 HTTP MCP Worker 테스트 — 외부 의존성 없음
-// 로컬 정적 서버가 public/ 를 sajusise.pages.dev 대신 서빙하고, worker.fetch() 를 직접 호출한다.
+// 로컬 정적 서버가 public/ 를 sajusise.com 대신 서빙하고, worker.fetch() 를 직접 호출한다.
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import { createServer } from 'node:http';

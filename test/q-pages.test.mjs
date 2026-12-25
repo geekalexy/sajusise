@@ -12,7 +12,7 @@ const PUB = join(ROOT, 'public');
 test('build: /q 16페이지·h1·FAQ·404·sitemap 산출물', () => {
   execFileSync(process.execPath, [join(ROOT, 'scripts/build.mjs')], {
     cwd: ROOT,
-    env: { ...process.env, SITE_URL: 'https://sajusise.pages.dev' },
+    env: { ...process.env, SITE_URL: 'https://sajusise.com' },
     stdio: 'pipe',
   });
 
@@ -25,7 +25,7 @@ test('build: /q 16페이지·h1·FAQ·404·sitemap 산출물', () => {
     assert.ok(existsSync(file), `missing ${c.id}.html`);
     const html = readFileSync(file, 'utf8');
     assert.equal((html.match(/<h1/g) || []).length, 1, `${c.id}: h1 count`);
-    assert.ok(html.includes(`<link rel="canonical" href="https://sajusise.pages.dev/q/${c.id}.html">`));
+    assert.ok(html.includes(`<link rel="canonical" href="https://sajusise.com/q/${c.id}.html">`));
     assert.ok(html.includes('application/ld+json'));
     assert.ok(html.includes('"@type": "FAQPage"'));
     assert.ok(html.includes('"@type": "BreadcrumbList"'));
@@ -70,8 +70,11 @@ test('relations·404 메타 보강 + /q 16페이지 전수 OG/Twitter', () => {
   const rel = readFileSync(join(PUB, 'about', 'relations.html'), 'utf8');
   assert.ok(rel.includes('og:title') && rel.includes('og:image'));
   assert.ok(rel.includes('twitter:card'));
+  assert.ok(rel.includes('<link rel="canonical" href="https://sajusise.com/about/relations">'), 'relations canonical');
+  assert.ok(rel.includes('twitter:image:alt'), 'relations twitter:image:alt');
   const rl = rel.match(/<script type="application\/ld\+json">([\s\S]*?)<\/script>/);
   assert.ok(rl, 'relations JSON-LD');
+  assert.ok(rl[1].includes('\\u003c') || !rl[1].includes('<'), 'relations JSON-LD < escaped');
   const rld = JSON.parse(rl[1]);
   const types = rld['@graph'].map((x) => x['@type']);
   assert.ok(types.includes('AboutPage') && types.includes('BreadcrumbList'));
@@ -101,7 +104,7 @@ test('롱테일 Q&A 페이지 50개: h1·canonical·JSON-LD·사이트맵·내�
     assert.ok(existsSync(f), `missing ${p.slug}`);
     const h = readFileSync(f, 'utf8');
     assert.equal((h.match(/<h1/g) || []).length, 1, `${p.slug} h1`);
-    assert.ok(h.includes(`<link rel="canonical" href="https://sajusise.pages.dev/q/${p.slug}.html">`), `${p.slug} canonical`);
+    assert.ok(h.includes(`<link rel="canonical" href="https://sajusise.com/q/${p.slug}.html">`), `${p.slug} canonical`);
     assert.ok(h.includes('"@type": "FAQPage"') && h.includes('"@type": "BreadcrumbList"') && h.includes('"@type": "WebPage"'), `${p.slug} ld`);
     assert.ok(h.includes('og:image') && h.includes('twitter:image:alt'), `${p.slug} meta`);
     assert.ok(h.includes(`/q/${p.category}.html`), `${p.slug} 내부링크`);
@@ -109,7 +112,7 @@ test('롱테일 Q&A 페이지 50개: h1·canonical·JSON-LD·사이트맵·내�
     // 운나리는 표에 다른 서비스와 같은 형식으로만 등장(관계사 배지), 별도 강조 문구 없음
     if (h.includes('운나리')) assert.ok(h.includes('badge-rel'), `${p.slug} 운나리 등장 시 관계사 배지`);
     assert.ok(!h.includes('운나리와 같은 회사'), `${p.slug} 관계사 문구 없음`);
-    assert.ok(sm.includes(`<loc>https://sajusise.pages.dev/q/${p.slug}.html</loc>`), `${p.slug} sitemap`);
+    assert.ok(sm.includes(`<loc>https://sajusise.com/q/${p.slug}.html</loc>`), `${p.slug} sitemap`);
     assert.ok(idx.includes(`/q/${p.slug}.html`), `${p.slug} index link`);
     const ld = JSON.parse(h.match(/<script type="application\/ld\+json">([\s\S]*?)<\/script>/)[1]);
     assert.ok(ld['@graph']);
