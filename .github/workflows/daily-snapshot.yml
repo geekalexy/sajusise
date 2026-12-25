@@ -28,7 +28,7 @@ jobs:
     timeout-minutes: 20
     env:
       TZ: Asia/Seoul
-      SITE_URL: https://sajusise.pages.dev
+      SITE_URL: https://sajusise.com
       MCP_REMOTE_URL: https://sajusise-mcp.mycrew-bridge-relay.workers.dev/mcp
     steps:
       - name: Checkout
@@ -89,7 +89,7 @@ jobs:
         if: steps.deploy.outcome == 'success'
         run: |
           set -euo pipefail
-          BASE="https://sajusise.pages.dev"
+          BASE="https://sajusise.com"
           MCP="https://sajusise-mcp.mycrew-bridge-relay.workers.dev"
           SNAPSHOT_DATE=$(ls data/prices | grep -E '^[0-9]{4}-[0-9]{2}-[0-9]{2}\.json$' | sort | tail -1 | sed 's/\.json$//')
           echo "기대 기준일: ${SNAPSHOT_DATE}"
