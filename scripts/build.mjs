@@ -803,7 +803,11 @@ function priceDistHtml() {
     { label: '4만원 이상', lo: 40000, hi: Infinity },
   ].map((b) => ({ ...b, n: el.filter((i) => i.final_price_krw >= b.lo && i.final_price_krw < b.hi).length }));
   const top = bands.reduce((a, b) => (b.n > a.n ? b : a), bands[0]);
-  const pos = Math.min(97, Math.max(3, ((st.median - st.min) / (st.max - st.min)) * 100));
+  // 막대는 구간별 상품 수(flex) 기준이므로 핀도 상품 수 누적 위치로 (가격 선형 아님)
+  const n = el.length;
+  const less = el.filter((i) => i.final_price_krw < st.median).length;
+  const equal = el.filter((i) => i.final_price_krw === st.median).length;
+  const pos = Math.min(97, Math.max(3, ((less + equal / 2) / n) * 100));
   const segs = bands
     .filter((b) => b.n > 0)
     .map((b) => `<span class="dist-seg" style="flex:${b.n}" title="${escapeHtml(b.label)} ${b.n}개"></span>`)
