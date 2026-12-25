@@ -1008,8 +1008,6 @@ function situationCardsHtml() {
       answer: free ? `무료로 일부 범위를 보여 주는 서비스 ${free}곳이 있습니다. 로그인 없이 볼 수 있는 범위는 서비스마다 다릅니다.` : '무료 범위는 아직 확인 전입니다.',
       link: '/q/free-saju.html',
       label: '무료 사주 가격 비교',
-      href: '#panel-chart',
-      action: '내 원국 무료로 보기',
     },
     {
       q: '2027 신년운세 가성비',
