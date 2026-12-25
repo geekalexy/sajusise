@@ -14,6 +14,8 @@
     "test": "node --test test/*.test.mjs",
     "serve": "node scripts/serve.mjs",
     "screenshot": "node scripts/screenshot.mjs",
+    "indexnow:dry": "node scripts/indexnow-submit.mjs --dry-run",
+    "indexnow": "node scripts/indexnow-submit.mjs",
     "mcp": "node mcp/server.mjs",
     "mcp:http": "node mcp/server.mjs --http --port 8787",
     "worker:build": "node scripts/build-worker.mjs",

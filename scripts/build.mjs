@@ -292,6 +292,12 @@ for (const f of ['logo-symbol.png', 'logo-symbol.svg', 'favicon.svg', 'favicon-3
   cpSync(join(SRC_DIR, f), join(PUBLIC_DIR, f === 'logo-symbol.png' || f === 'logo-symbol.svg' ? join('assets', f) : f), { recursive: true });
 }
 
+// 4-1c. IndexNow 키 파일 — INDEXNOW_KEY 가 있으면 public/<key>.txt 생성(값은 env로만, 저장소 커밋 금지)
+const INDEXNOW_KEY = (process.env.INDEXNOW_KEY || '').trim();
+if (/^[A-Za-z0-9-]{8,128}$/.test(INDEXNOW_KEY)) {
+  writeFile(`${INDEXNOW_KEY}.txt`, INDEXNOW_KEY + '\n');
+}
+
 // 4-2. API JSON
 const priceToday = envelope({
   date_kst: DATE_KST,
