@@ -766,29 +766,73 @@ writeFile('_headers', [
 ].join('\n'));
 
 // 4-7. 요약 카드 HTML (빌드 시 데이터에서 생성 → 단일 소스)
-function summaryCardsHtml() {
+function heroStatsHtml() {
   const fl = summary.free_scope_leader;
-  const leaderShort = fl.service_name.replace(/\s*운세\/사주$/, '');
   const st = priceStats(items.filter(isEligible));
+  const freeServices = services.filter((s) => Object.values(s.categories || {}).some((c) => c.free === true)).length;
   return `
-    <article class="summary-card summary-card--hero" id="card-range">
-      <p class="card-eyebrow">실결제가 중앙값 <span class="badge badge-a">A·B 등급</span></p>
-      <p class="card-value">${st ? st.median.toLocaleString('ko-KR') : '—'}<span class="unit">원</span></p>
-      <p class="card-sub">${st ? `판매 중 상품 ${st.count}개 · 범위 ${fmtWon(st.min)}~${fmtWon(st.max)}` : '가격 상품 수집 전'}</p>
-      <p class="card-foot">표시가에서 즉시 할인만 뺀 실결제가 기준 · 무료 제외 · 특정 서비스 순위를 매기지 않습니다</p>
-    </article>
-    <article class="summary-card" id="card-free">
-      <p class="card-eyebrow">무료 범위가 가장 넓은 곳</p>
-      <p class="card-value card-value--name">${escapeHtml(leaderShort)}</p>
-      <p class="card-sub">로그인 없이 ${fl.free_category_count}개 카테고리 무료 <span class="badge badge-${fl.confidence.toLowerCase()}">${fl.confidence}</span></p>
-      <p class="card-foot">신토정비결·오늘의 운세·평생운세 등</p>
-    </article>
-    <article class="summary-card" id="card-services">
-      <p class="card-eyebrow">등록 서비스</p>
-      <p class="card-value">${summary.service_count}<span class="unit">곳</span></p>
-      <p class="card-sub">종합앱 ${typeCounts.A || 0} · AI 리포트 ${typeCounts.B || 0} · 상담 ${typeCounts.C || 0} · 무료 ${typeCounts.D || 0} · 자사 ${typeCounts.E || 0}</p>
-      <p class="card-foot">가격 상품 ${summary.item_count}개 · ${escapeHtml(SNAPSHOT_NOTE)}</p>
-    </article>`;
+      <div class="hero-stats">
+        <div class="hero-stat" id="card-range">
+          <strong class="hero-stat-num">${st ? fmtWon(st.median) : '—'}</strong>
+          <span class="hero-stat-label">중앙값</span>
+        </div>
+        <div class="hero-stat" id="card-free">
+          <strong class="hero-stat-num">${freeServices}<span class="hero-stat-unit">곳</span></strong>
+          <span class="hero-stat-label">무료 범위</span>
+        </div>
+        <div class="hero-stat" id="card-services">
+          <strong class="hero-stat-num">${services.length}<span class="hero-stat-unit">곳</span></strong>
+          <span class="hero-stat-label">등록 서비스</span>
+        </div>
+      </div>`;
+}
+
+function heroSubText() {
+  return `국내 ${services.length}곳 ${items.length}개 상품의 가격과 무료 범위를 매일 같은 기준으로 비교합니다. 특정 서비스를 추천하지 않습니다.`;
+}
+
+// 히어로 오른쪽: 전체 상품 가격 분포(A·B 등급·판매 중) — 구간별 상품 수 막대 + 중앙값 핀
+function priceDistHtml() {
+  const el = items.filter(isEligible).sort(byFinalAsc);
+  const st = priceStats(el);
+  if (!st) return '';
+  // 경계는 시세표 필터(inBand)와 같은 기준: <=1만 / >1만~2만 / >2만~<4만 / >=4만 (겹침·누락 없음)
+  const bands = [
+    { label: '1만원 이하', lo: 0, hi: 10000 },
+    { label: '1만~2만원', lo: 10000, hi: 20000 },
+    { label: '2만~4만원 미만', lo: 20000, hi: 40000 },
+    { label: '4만원 이상', lo: 40000, hi: Infinity },
+  ].map((b, idx) => ({ ...b, n: el.filter((i) => (idx === 0 ? i.final_price_krw <= b.hi : idx === 3 ? i.final_price_krw >= b.lo : idx === 2 ? i.final_price_krw > b.lo && i.final_price_krw < b.hi : i.final_price_krw > b.lo && i.final_price_krw <= b.hi)).length }));
+  const topN = Math.max(...bands.map((b) => b.n));
+  const tops = bands.filter((b) => b.n === topN);
+  const topText = tops.length > 1
+    ? `${tops.map((b) => b.label).join('·')} 각 ${topN}개(공동)`
+    : `${tops[0].label} (${topN}개)`;
+  // 막대는 구간별 상품 수(flex) 기준이므로 핀도 상품 수 누적 위치로 (가격 선형 아님)
+  const n = el.length;
+  const less = el.filter((i) => i.final_price_krw < st.median).length;
+  const equal = el.filter((i) => i.final_price_krw === st.median).length;
+  const pos = Math.min(97, Math.max(3, ((less + equal / 2) / n) * 100));
+  const segs = bands
+    .filter((b) => b.n > 0)
+    .map((b) => `<span class="dist-seg" style="flex:${b.n}" title="${escapeHtml(b.label)} ${b.n}개"></span>`)
+    .join('');
+  return `
+    <aside class="price-dist" aria-label="전체 상품 가격 분포">
+      <div class="dist-head">
+        <h3 class="dist-title">전체 상품 가격 분포</h3>
+        <span class="dist-badge">A·B 등급 ${st.count}개</span>
+      </div>
+      <div class="dist-bar" role="img" aria-label="실결제가 분포: 최저 ${fmtWon(st.min)}, 중앙값 ${fmtWon(st.median)}, 최고 ${fmtWon(st.max)}">
+        <span class="dist-pin" style="left:${pos.toFixed(1)}%"><span class="dist-pin-label">중앙값 ${fmtWon(st.median)}</span></span>
+        <span class="dist-segs">${segs}</span>
+      </div>
+      <div class="dist-scale"><span>${fmtWon(st.min)}</span><span>${fmtWon(st.max)}</span></div>
+      <ul class="dist-facts">
+        <li>최저가 ${fmtWon(st.min)} ~ 최고가 ${fmtWon(st.max)}</li>
+        <li>상품이 가장 많은 가격대: ${escapeHtml(topText)}</li>
+      </ul>
+    </aside>`;
 }
 
 function escapeHtml(str) {
@@ -960,6 +1004,7 @@ function situationCardsHtml() {
   const cards = [
     {
       q: '처음이라 무료로만',
+      icon: '🪙',
       answer: free ? `무료로 일부 범위를 보여 주는 서비스 ${free}곳이 있습니다. 로그인 없이 볼 수 있는 범위는 서비스마다 다릅니다.` : '무료 범위는 아직 확인 전입니다.',
       link: '/q/free-saju.html',
       label: '무료 사주 가격 비교',
@@ -968,24 +1013,28 @@ function situationCardsHtml() {
     },
     {
       q: '2027 신년운세 가성비',
+      icon: '📅',
       answer: ny.st ? `A·B 등급·판매 중 상품 ${ny.st.count}개, 중앙값 ${fmtWon(ny.st.median)}, 최저 ${fmtWon(ny.st.min)}.` : '신년운세 가격은 아직 수집 전입니다.',
       link: '/q/newyear.html',
       label: '신년운세 가격 비교',
     },
     {
       q: '궁합·연애 상세 풀이',
+      icon: '💚',
       answer: couple.st ? `궁합 카테고리 확인 상품 ${couple.st.count}개, 중앙값 ${fmtWon(couple.st.median)}, 범위 ${fmtWon(couple.st.min)}~${fmtWon(couple.st.max)}.` : '궁합 카테고리 가격은 아직 수집 전입니다.',
       link: '/q/couple.html',
       label: '궁합 가격 비교',
     },
     {
       q: '구독 없이 1회 결제',
+      icon: '💳',
       answer: ot ? `1회 결제 상품 ${ot.count}개, 중앙값 ${fmtWon(ot.median)}, 최저 ${fmtWon(ot.min)}. 구독형은 제외했습니다.` : '1회 결제 상품은 아직 수집 전입니다.',
       link: '/q/saju-price.html',
       label: '사주 사이트 가격 비교',
     },
   ];
   return cards.map((c) => `      <article class="situation-card">
+        <span class="situation-icon" aria-hidden="true">${c.icon}</span>
         <h3 class="situation-q">${escapeHtml(c.q)}</h3>
         <p class="situation-a">${escapeHtml(c.answer)}</p>
         <p class="situation-links"><a class="situation-link" href="${c.link}">${escapeHtml(c.label)} →</a>${c.href ? ` <a class="situation-link" href="${c.href}" data-quick="chart">${escapeHtml(c.action)} →</a>` : ''}</p>
@@ -1121,7 +1170,9 @@ const indexHtml = indexTemplate
   .replaceAll('{{DATA_VERSION}}', priceFile.data_version)
   .replaceAll('{{AS_OF_DATE}}', DATE_KST)
   .replaceAll('{{GENERATED_TIME}}', GENERATED_TIME_KST)
-  .replaceAll('{{SUMMARY_CARDS}}', summaryCardsHtml())
+  .replaceAll('{{HERO_STATS}}', heroStatsHtml())
+  .replaceAll('{{HERO_SUB}}', heroSubText())
+  .replaceAll('{{PRICE_DIST}}', priceDistHtml())
   .replaceAll('{{ANSWER_BOX}}', homeAnswerHtml())
   .replaceAll('{{SITUATION_CARDS}}', situationCardsHtml())
   .replaceAll('{{HOME_GUIDE}}', homeGuideHtml())

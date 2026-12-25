@@ -42,6 +42,12 @@
         </a>
         <p class="brand-tagline">사주·운세 가격·혜택 비교 시세표</p>
       </div>
+      <nav class="header-nav" aria-label="주요 섹션">
+        <a href="#panel-prices" data-quick="prices">시세 비교</a>
+        <a href="#panel-chart" data-quick="chart">무료 원국</a>
+        <a href="#panel-benefits" data-quick="benefits">무료 혜택</a>
+        <a href="#basis">서비스 소개</a>
+      </nav>
       <div class="header-meta" aria-label="데이터 기준일">
         <span class="asof-label">기준일</span>
         <time class="asof-date" datetime="{{AS_OF_DATE}}">{{AS_OF_DATE}}</time>
@@ -53,20 +59,25 @@
 
   <main id="main">
     <section class="hero" aria-label="사주시세 소개">
-      <h2 class="hero-title">사주·운세, 얼마인지부터 먼저 보세요</h2>
-      <p class="hero-sub">국내 사주·운세 서비스의 가격과 무료 범위를 매일 같은 기준으로 비교합니다. 특정 서비스를 추천하지 않습니다.</p>
-      {{ANSWER_BOX}}
-      <nav class="hero-actions" aria-label="빠른 이동">
-        <a class="hero-btn hero-btn--primary" href="#panel-chart" data-quick="chart">무료로 시작</a>
-        <a class="hero-btn" href="#panel-prices" data-quick="prices">가격 비교</a>
-        <a class="hero-btn" href="#situations">상황별 고르기</a>
-      </nav>
+      <div class="hero-copy">
+        <p class="hero-eyebrow">매일 갱신되는 사주·운세 가격 비교</p>
+        <h2 class="hero-title">사주·운세, 얼마인지부터</h2>
+        <p class="hero-sub">{{HERO_SUB}}</p>
+        {{HERO_STATS}}
+        <nav class="hero-actions" aria-label="빠른 이동">
+          <a class="hero-btn hero-btn--primary" href="#panel-chart" data-quick="chart">무료로 시작 <span aria-hidden="true">→</span></a>
+          <a class="hero-btn" href="#panel-prices" data-quick="prices">전체 가격 비교</a>
+          <a class="hero-btn" href="#situations">상황별 고르기</a>
+        </nav>
+      </div>
+      {{PRICE_DIST}}
     </section>
 
+    <div class="hero-answer">
+      {{ANSWER_BOX}}
+    </div>
+
     <section class="summary" aria-label="오늘의 시세 요약">
-      <div class="summary-grid">
-        {{SUMMARY_CARDS}}
-      </div>
       <p class="summary-note">
         가격은 확인 시점 기준이라 바뀔 수 있습니다. 최저가는 <strong>A·B 등급 · 판매 중 · 무료 제외 · 즉시 할인만 반영</strong>으로 셉니다.
       </p>
@@ -117,7 +128,7 @@
             <option value="all">전체 가격대</option>
             <option value="under_10000">1만원 이하</option>
             <option value="10000_20000">1만~2만원</option>
-            <option value="20000_40000">2만~4만원</option>
+            <option value="20000_40000">2만~4만원 미만</option>
             <option value="over_40000">4만원 이상</option>
           </select>
         </label>
@@ -166,7 +177,7 @@
             <option value="all">전체 가격대</option>
             <option value="under_10000">1만원 이하</option>
             <option value="10000_20000">1만~2만원</option>
-            <option value="20000_40000">2만~4만원</option>
+            <option value="20000_40000">2만~4만원 미만</option>
             <option value="over_40000">4만원 이상</option>
           </select>
         </label>
