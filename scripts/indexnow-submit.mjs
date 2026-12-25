@@ -52,6 +52,20 @@ if (!existsSync(keyFile) || readFileSync(keyFile, 'utf8').trim() !== key) {
   process.exit(2);
 }
 
+// 배포된 사이트에 키 파일이 실제로 올라가 있는지 먼저 확인(배포 빌드에 INDEXNOW_KEY 가 없으면 404)
+try {
+  const kr = await fetch(`${SITE_URL}/${key}.txt`, { redirect: 'error' });
+  const kt = kr.ok ? (await kr.text()).trim() : '';
+  if (!kr.ok || kt !== key) {
+    console.error(`배포된 키 파일 ${SITE_URL}/${key}.txt 가 없거나 값이 다릅니다(HTTP ${kr.status}).`);
+    console.error('daily-snapshot 워크플로의 Build 단계에도 INDEXNOW_KEY Secret 을 넘겨야 배포 사이트에 키 파일이 올라갑니다.');
+    process.exit(3);
+  }
+} catch (e) {
+  console.error(`키 파일 확인 실패: ${SITE_URL}/${key}.txt (${e.message})`);
+  process.exit(3);
+}
+
 const body = {
   host: new URL(SITE_URL).host,
   key,

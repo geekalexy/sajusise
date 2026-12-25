@@ -42,8 +42,10 @@ jobs:
 
       - name: Check INDEXNOW_KEY secret
         id: key
+        env:
+          INDEXNOW_KEY: ${{ secrets.INDEXNOW_KEY }}
         run: |
-          if [ -z "${{ secrets.INDEXNOW_KEY }}" ]; then
+          if [ -z "$INDEXNOW_KEY" ]; then
             echo "INDEXNOW_KEY secret 이 없어 제출을 건너뜁니다."
             echo "has_key=false" >> "$GITHUB_OUTPUT"
           else
@@ -60,9 +62,10 @@ jobs:
         if: steps.key.outputs.has_key == 'true'
         env:
           INDEXNOW_KEY: ${{ secrets.INDEXNOW_KEY }}
+          LIMIT: ${{ github.event.inputs.limit }}
         run: |
-          if [ "${{ github.event.inputs.limit }}" != "" ] && [ "${{ github.event.inputs.limit }}" != "0" ]; then
-            node scripts/indexnow-submit.mjs --limit "${{ github.event.inputs.limit }}"
-          else
-            node scripts/indexnow-submit.mjs
-          fi
+          case "$LIMIT" in
+            ''|0) node scripts/indexnow-submit.mjs ;;
+            *[!0-9]*) echo "limit 값이 숫자가 아닙니다."; exit 1 ;;
+            *) node scripts/indexnow-submit.mjs --limit "$LIMIT" ;;
+          esac
