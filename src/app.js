@@ -229,6 +229,7 @@ function renderPriceTable() {
     return;
   }
   wrap.innerHTML = `<table class="price-table">
+    <caption>일별 시세표 — 실결제가·표시가·전일 대비 (${esc(state.prices.as_of_date)} 기준)</caption>
     <thead><tr>
       <th scope="col">서비스</th><th scope="col">상품</th><th scope="col" class="num">실결제가</th><th scope="col" class="num">표시가</th>
       <th scope="col">단위</th><th scope="col">전일</th><th scope="col">확인</th><th scope="col">출처</th>
@@ -430,6 +431,7 @@ function renderBenefits() {
     ${sel.map((s) => `<td>${row.render(s)}</td>`).join('')}
   </tr>`).join('');
   compare.innerHTML = `<table class="compare-table">
+    <caption>선택한 서비스의 혜택 항목 비교 (최대 3곳)</caption>
     <thead><tr><th scope="col">기준</th>${headCells}</tr></thead>
     <tbody>${bodyRows}</tbody>
   </table>`;
@@ -639,6 +641,7 @@ function renderMatrix() {
       ${cols.map((c) => `<td class="cat-col">${matrixCellHtml(s, c.id)}</td>`).join('')}
     </tr>`).join('');
   wrap.innerHTML = `<table class="matrix-table" style="min-width:${minWidth}px">
+    <caption>서비스 × 사주 종류 — 지원 여부와 최저 실결제가</caption>
     <thead><tr><th scope="col">서비스</th>${head}</tr></thead>
     <tbody>${body}</tbody>
   </table>`;

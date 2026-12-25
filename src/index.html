@@ -52,12 +52,14 @@
   </header>
 
   <main id="main">
+    {{ANSWER_BOX}}
+
     <section class="summary" aria-label="오늘의 시세 요약">
       <div class="summary-grid">
         {{SUMMARY_CARDS}}
       </div>
       <p class="summary-note">
-        가격은 확인 시점 기준 스냅샷이며 변동될 수 있습니다. 최저가 기준: <strong>A·B 등급 · 판매 중(available) · 무료 제외 · 즉시 적용 할인만 반영</strong> (C·D 등급과 판매 준비중 상품은 제외).
+        가격은 확인 시점 기준이라 바뀔 수 있습니다. 최저가는 <strong>A·B 등급 · 판매 중 · 무료 제외 · 즉시 할인만 반영</strong>으로 셉니다.
       </p>
     </section>
 
@@ -78,7 +80,7 @@
 
     <!-- ① 일별 시세표 -->
     <section id="panel-prices" class="panel" role="tabpanel" aria-labelledby="tab-prices">
-      <h2 class="panel-title">① 일별 시세표 <small>표시가 → 실결제가, 전일 대비, 출처·신뢰 등급</small></h2>
+      <h2 class="panel-title">① 일별 시세표 <small>표시가와 실제 결제가, 어제와의 차이, 출처</small></h2>
       <div class="filter-bar" role="group" aria-label="시세표 필터">
         <label class="field"><span>카테고리</span>
           <select id="price-category" aria-label="카테고리 필터"></select>
@@ -112,16 +114,16 @@
       </div>
       <p class="result-count" id="price-count" aria-live="polite"></p>
       <div id="price-table-wrap" class="table-wrap table-wrap--price" aria-live="polite"></div>
-      <p class="table-help">행을 누르면 상세 시트(표시가·할인·확인 시각·출처·혜택 요약)가 열립니다. 표는 가로로 스크롤되며 첫 열(서비스)이 고정됩니다. <span class="badge badge-new">신규</span>는 첫 스냅샷이라 전일 비교가 없다는 뜻입니다.</p>
+      <p class="table-help">행을 누르면 상세 정보가 열립니다. 표는 옆으로 밀어서 볼 수 있고 첫 열은 고정됩니다. <span class="badge badge-new">신규</span>는 어제와 비교할 값이 없다는 뜻입니다.</p>
     </section>
 
     <!-- ② 혜택 비교 -->
     <section id="panel-benefits" class="panel" role="tabpanel" aria-labelledby="tab-benefits" hidden>
-      <h2 class="panel-title">② 혜택 비교 <small>점수·별점 없이 확인된 사실만 같은 기준으로</small></h2>
+      <h2 class="panel-title">② 혜택 비교 <small>점수 없이, 확인된 사실만 같은 기준으로</small></h2>
       <div class="benefit-controls">
         <p class="control-label">비교할 서비스 <small>최대 3곳</small></p>
         <div id="benefit-chips" class="chip-row" role="group" aria-label="비교할 서비스 선택"></div>
-        <p class="hint" id="benefit-hint">확인되지 않은 항목은 <span class="pending">수집 예정</span>으로 표시합니다. 추정값을 사실처럼 쓰지 않습니다.</p>
+        <p class="hint" id="benefit-hint">확인하지 못한 항목은 <span class="pending">수집 예정</span>으로 둡니다. 추정값은 쓰지 않습니다.</p>
       </div>
       <div id="benefit-compare" class="table-wrap table-wrap--compare" aria-live="polite"></div>
       <h3 class="section-heading">서비스 상세 <small>12곳 · 가격·혜택·출처 한눈에</small></h3>
@@ -130,7 +132,7 @@
 
     <!-- ③ 사주 종류 -->
     <section id="panel-categories" class="panel" role="tabpanel" aria-labelledby="tab-categories" hidden>
-      <h2 class="panel-title">③ 사주 종류 <small>서비스 × 카테고리 매트릭스 (지원·무료·최저 실결제가)</small></h2>
+      <h2 class="panel-title">③ 사주 종류 <small>서비스별로 무엇을 지원하고 무료인지, 최저가는 얼마인지</small></h2>
       <div class="filter-bar filter-bar--cat" role="group" aria-label="매트릭스 필터">
         <label class="field"><span>타입</span>
           <select id="cat-type" aria-label="타입 필터">
@@ -157,15 +159,15 @@
       <div id="cat-chips" class="chip-row" role="group" aria-label="카테고리 선택"></div>
       <p class="result-count" id="cat-count" aria-live="polite"></p>
       <div id="cat-matrix" class="table-wrap table-wrap--matrix" aria-live="polite"></div>
-      <p class="table-help">— 는 미지원이 아니라 <strong>지원 여부 미확인(수집 예정)</strong>입니다. 셀의 가격은 확인된 최저 실결제가이며, <span class="mx-conf">C</span> 는 제3자 인용(재확인 필요)으로 최저가 계산에서 제외됩니다. 행을 누르면 서비스 상세가 열립니다.</p>
+      <p class="table-help">— 는 미지원이 아니라 <strong>아직 확인 전</strong>이라는 뜻입니다. 셀 가격은 확인된 최저 결제가이고, <span class="mx-conf">C</span> 는 다른 곳에서 옮긴 값이라 최저가에서 뺍니다. 행을 누르면 서비스 상세가 열립니다.</p>
     </section>
 
     <!-- ④ 내 원국 무료 확인 -->
     <section id="panel-chart" class="panel" role="tabpanel" aria-labelledby="tab-chart" hidden>
-      <h2 class="panel-title">④ 나의 원국 무료 확인 <small>브라우저 내 100% 로컬 계산 · 무저장</small></h2>
+      <h2 class="panel-title">④ 내 원국 무료로 보기 <small>내 브라우저 안에서만 계산 · 저장 없음</small></h2>
       <div class="privacy-banner" role="note">
         <strong>서버 전송 0건 · 저장 없음</strong>
-        <p>입력한 생년월일·시간은 이 브라우저 안에서만 계산됩니다. 서버로 보내지 않고, 어디에도 저장하지 않으며(localStorage 저장 옵션 기본 OFF), 분석 이벤트에도 포함하지 않습니다.</p>
+        <p>생년월일·시간은 이 브라우저 안에서만 계산합니다. 서버로 보내지 않고, 저장하지 않으며, 분석에도 넣지 않습니다.</p>
       </div>
 
       <form id="chart-form" class="chart-form" novalidate autocomplete="off">
