@@ -263,13 +263,15 @@ test('PR B: /q/* kind별 차별화 — 고르는 기준·관련 질문·Aggregat
   // 4채널 동기화: 홈 직답 ↔ JSON API ↔ llms.txt ↔ llms-full
   const api = JSON.parse(readFileSync(join(PUB, 'api', 'v1', 'prices', 'today.json'), 'utf8'));
   const st = api.summary.eligible_price_stats;
-  assert.ok(st && st.count === 60 && st.median_krw === 15900, 'api stats');
+  assert.ok(st && st.count > 0 && st.min_krw <= st.median_krw && st.median_krw <= st.max_krw, 'api stats');
+  const med = st.median_krw.toLocaleString('ko-KR') + '원';
+  const range = `${st.min_krw.toLocaleString('ko-KR')}원~${st.max_krw.toLocaleString('ko-KR')}원`;
   const home = readFileSync(join(PUB, 'index.html'), 'utf8');
   const llms = readFileSync(join(PUB, 'llms.txt'), 'utf8');
   const full = readFileSync(join(PUB, 'llms-full.txt'), 'utf8');
-  assert.ok(home.includes('중앙값은 15,900원') && home.includes('400원~71,500원'), 'home stats');
-  assert.ok(llms.includes('중앙값 15,900원') && llms.includes('400원~71,500원'), 'llms stats');
-  assert.ok(full.includes('중앙값 15,900원'), 'llms-full stats');
+  assert.ok(home.includes(`중앙값은 ${med}`) && home.includes(range), 'home stats');
+  assert.ok(llms.includes(`중앙값 ${med}`) && llms.includes(range), 'llms stats');
+  assert.ok(full.includes(`중앙값 ${med}`), 'llms-full stats');
   assert.ok(llms.split('\n').length <= 50, 'llms <= 50 lines');
 });
 

@@ -873,7 +873,7 @@ function qGuideHtml(pg, cat, catItems) {
     checks = ['2027년 상품인지(이전 연도 상품이 섞이지 않았는지) 확인', '표시가보다 즉시 할인 반영 실결제가로 비교', '신년 시즌 할인 마감일 확인', '무료 신년운세가 있는 곳이면 먼저 비교'];
   } else if (pg.category === 'couple' || pg.category === 'love') {
     title = '궁합·연애 상세 풀이 고르는 법';
-    answer = st ? `궁합·연애 카테고리 확인 상품 ${st.count}개, 중앙값 ${fmtWon(st.median)}, 범위 ${fmtWon(st.min)}~${fmtWon(st.max)}입니다. 상담형과 리포트형을 나눠 보세요.` : '궁합·연애 카테고리 확인 상품은 아직 수집 전입니다.';
+    answer = st ? `${cat.name} 카테고리 확인 상품 ${st.count}개, 중앙값 ${fmtWon(st.median)}, 범위 ${fmtWon(st.min)}~${fmtWon(st.max)}입니다. 상담형과 리포트형을 나눠 보세요.` : `${cat.name} 카테고리 확인 상품은 아직 수집 전입니다.`;
     checks = ['두 사람 정보가 필요한지(궁합) 한 사람이면 되는지(연애운) 확인', '리포트형인지 상담형인지 확인', '분량(쪽·문항 수)이 적혀 있는지 확인', '1회 결제인지 구독인지 확인'];
   } else if (/subscription|구독/.test(pg.slug + pg.h1)) {
     const ot = priceStats(items.filter((it) => it.price_type === 'one_time' && it.final_price_krw > 0 && isEligible(it)));
