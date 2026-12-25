@@ -221,3 +221,83 @@ test('랜딩 확장(PR A): 히어로·빠른 이동·상황별 카드·기준 dl
   const app = readFileSync(join(PUB, 'assets', 'app.js'), 'utf8');
   assert.ok(app.includes('bindQuickLinks'), 'quick link handler');
 });
+
+test('PR B: /q/* kind별 차별화 — 고르는 기준·관련 질문·AggregateOffer·동기화', () => {
+  const lt = JSON.parse(readFileSync(join(ROOT, 'data', 'longtail.json'), 'utf8')).pages;
+  const kinds = new Set(lt.map((p) => p.kind));
+  assert.deepEqual([...kinds].sort(), ['free', 'price', 'recommend', 'season', 'type']);
+  for (const p of lt) {
+    const h = readFileSync(join(PUB, 'q', `${p.slug}.html`), 'utf8');
+    assert.ok(h.includes('class="criteria-list"'), `${p.slug} criteria`);
+    assert.ok((h.match(/class="criteria-list"[\s\S]*?<\/ol>/)[0].match(/<li>/g) || []).length === 3, `${p.slug} 3 criteria`);
+    assert.ok(h.includes('class="related-list"'), `${p.slug} related`);
+    const rel = h.match(/class="related-list"[\s\S]*?<\/ul>/)[0];
+    const relLinks = rel.match(/href="\/q\/[^"]+\.html"/g) || [];
+    assert.equal(relLinks.length, 3, `${p.slug} 3 related links`);
+    for (const l of relLinks) {
+      const slug = l.match(/\/q\/(.+)\.html/)[1];
+      assert.ok(existsSync(join(PUB, 'q', `${slug}.html`)), `${p.slug} related target ${slug}`);
+    }
+    const ld = JSON.parse(h.match(/<script type="application\/ld\+json">([\s\S]*?)<\/script>/)[1]);
+    const agg = ld['@graph'].find((g) => g['@type'] === 'AggregateOffer');
+    if (agg) {
+      assert.ok(agg.lowPrice <= agg.highPrice && agg.offerCount >= 1, `${p.slug} aggregate range`);
+      assert.equal(agg.priceCurrency, 'KRW');
+    }
+    // 순서: 직답 → 고르는 기준 → 표 → FAQ → 관련 질문
+    assert.ok(h.indexOf('class="answer-box"') < h.indexOf('class="criteria-list"'), `${p.slug} order 1`);
+    if (h.includes('<table')) {
+      assert.ok(h.indexOf('class="criteria-list"') < h.indexOf('<table'), `${p.slug} order 2`);
+      assert.ok(h.indexOf('<table') < h.indexOf('class="related-list"'), `${p.slug} order 3`);
+    }
+  }
+  // kind별 기준 문구가 서로 다름
+  const texts = new Set();
+  for (const k of kinds) {
+    const p = lt.find((x) => x.kind === k);
+    const h = readFileSync(join(PUB, 'q', `${p.slug}.html`), 'utf8');
+    texts.add(h.match(/class="criteria-list"[\s\S]*?<\/ol>/)[0]);
+  }
+  assert.equal(texts.size, 5, 'kind별 기준 상이');
+
+  // 4채널 동기화: 홈 직답 ↔ JSON API ↔ llms.txt ↔ llms-full
+  const api = JSON.parse(readFileSync(join(PUB, 'api', 'v1', 'prices', 'today.json'), 'utf8'));
+  const st = api.summary.eligible_price_stats;
+  assert.ok(st && st.count > 0 && st.min_krw <= st.median_krw && st.median_krw <= st.max_krw, 'api stats');
+  const med = st.median_krw.toLocaleString('ko-KR') + '원';
+  const range = `${st.min_krw.toLocaleString('ko-KR')}원~${st.max_krw.toLocaleString('ko-KR')}원`;
+  const home = readFileSync(join(PUB, 'index.html'), 'utf8');
+  const llms = readFileSync(join(PUB, 'llms.txt'), 'utf8');
+  const full = readFileSync(join(PUB, 'llms-full.txt'), 'utf8');
+  assert.ok(home.includes(`중앙값은 ${med}`) && home.includes(range), 'home stats');
+  assert.ok(llms.includes(`중앙값 ${med}`) && llms.includes(range), 'llms stats');
+  assert.ok(full.includes(`중앙값 ${med}`), 'llms-full stats');
+  assert.ok(llms.split('\n').length <= 50, 'llms <= 50 lines');
+});
+
+test('PR B 강화: 상황별 선택 가이드·체크리스트·무료 만세력 입구', () => {
+  const lt = JSON.parse(readFileSync(join(ROOT, 'data', 'longtail.json'), 'utf8')).pages;
+  for (const p of lt) {
+    const h = readFileSync(join(PUB, 'q', `${p.slug}.html`), 'utf8');
+    assert.ok(h.includes('class="guide"'), `${p.slug} guide`);
+    const checks = h.match(/class="guide-checks"[\s\S]*?<\/ul>/)[0].match(/<li>/g) || [];
+    assert.ok(checks.length >= 3 && checks.length <= 4, `${p.slug} checks ${checks.length}`);
+    assert.ok(h.includes('class="guide-answer"'), `${p.slug} guide answer`);
+  }
+  const manse = readFileSync(join(PUB, 'q', 'free-manseryeok.html'), 'utf8');
+  assert.ok(manse.includes('class="manse"') && manse.includes('calculate_free_saju_chart'), 'manse entry');
+  assert.ok(manse.includes('href="/#chart"'), 'manse link');
+  const sub = readFileSync(join(PUB, 'q', 'saju-subscription.html'), 'utf8');
+  assert.ok(sub.includes('구독 없이 1회 결제로 고르는 법'), 'subscription guide');
+  const ny = readFileSync(join(PUB, 'q', 'newyear-2027.html'), 'utf8');
+  assert.ok(ny.includes('2027 신년 가성비 가이드'), 'season guide');
+  const home = readFileSync(join(PUB, 'index.html'), 'utf8');
+  assert.ok(home.includes('class="home-guide-list"') && home.includes('id="guide"'), 'home guide');
+  assert.ok(home.includes('calculate_free_saju_chart'), 'home manse note');
+  // 중립성: 가이드에 특정 서비스명 없음
+  const svcNames = JSON.parse(readFileSync(join(ROOT, 'data', 'services.json'), 'utf8')).services.map((s) => s.name);
+  const guideBlocks = [home.match(/id="guide"[\s\S]*?<\/section>/)[0], ...lt.slice(0, 10).map((p) => readFileSync(join(PUB, 'q', `${p.slug}.html`), 'utf8').match(/class="guide"[\s\S]*?<\/section>/)[0])];
+  for (const b of guideBlocks) for (const n of svcNames) assert.ok(!b.includes(n), `guide mentions ${n}`);
+  const css = readFileSync(join(PUB, 'assets', 'styles.css'), 'utf8');
+  assert.ok(css.includes('.guide-checks') && css.includes('.home-guide-list'), 'guide styles');
+});
