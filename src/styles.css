@@ -501,7 +501,7 @@ body[data-tab="chart"] .floating-cta { display: none !important; }
 .hero-btn {
   flex: 1 1 auto; min-height: 44px; min-width: 96px; padding: 0 14px; border-radius: 11px;
   border: 1px solid var(--line-2); background: #fff; color: var(--ink);
-  font-size: 13.5px; font-weight: 800; letter-spacing: 0.01em;
+  font-size: 13.5px; font-weight: 800; letter-spacing: 0.01em; white-space: nowrap;
   display: inline-flex; align-items: center; justify-content: center; text-decoration: none;
 }
 .hero-btn:hover { text-decoration: none; background: #f4fbf9; }
@@ -541,7 +541,7 @@ body[data-tab="chart"] .floating-cta { display: none !important; }
 }
 @media (max-width: 479px) {
   .hero-actions { display: grid; grid-template-columns: repeat(3, 1fr); }
-  .hero-btn { min-width: 0; padding: 0 6px; font-size: 12.5px; }
+  .hero-btn { min-width: 0; padding: 0 6px; font-size: 12px; white-space: nowrap; }
   .situation-grid { grid-template-columns: 1fr; }
   .hero-title { font-size: 22px; }
 }
