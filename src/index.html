@@ -52,7 +52,16 @@
   </header>
 
   <main id="main">
-    {{ANSWER_BOX}}
+    <section class="hero" aria-label="사주시세 소개">
+      <h2 class="hero-title">사주·운세, 얼마인지부터 먼저 보세요</h2>
+      <p class="hero-sub">국내 사주·운세 서비스의 가격과 무료 범위를 매일 같은 기준으로 비교합니다. 특정 서비스를 추천하지 않습니다.</p>
+      {{ANSWER_BOX}}
+      <nav class="hero-actions" aria-label="빠른 이동">
+        <a class="hero-btn hero-btn--primary" href="#panel-chart" data-quick="chart">무료로 시작</a>
+        <a class="hero-btn" href="#panel-prices" data-quick="prices">가격 비교</a>
+        <a class="hero-btn" href="#situations">상황별 고르기</a>
+      </nav>
+    </section>
 
     <section class="summary" aria-label="오늘의 시세 요약">
       <div class="summary-grid">
@@ -61,6 +70,14 @@
       <p class="summary-note">
         가격은 확인 시점 기준이라 바뀔 수 있습니다. 최저가는 <strong>A·B 등급 · 판매 중 · 무료 제외 · 즉시 할인만 반영</strong>으로 셉니다.
       </p>
+    </section>
+
+    <section id="situations" class="situations" aria-labelledby="situations-title">
+      <h2 class="section-heading" id="situations-title">어떤 게 궁금하세요? <small>상황별로 바로 출발</small></h2>
+      <div class="situation-grid">
+{{SITUATION_CARDS}}
+      </div>
+      <p class="table-help">카드의 숫자는 전부 위 시세표에서 계산한 중앙값·범위이고, 특정 서비스를 고르지 않습니다.</p>
     </section>
 
     <nav class="tabs" role="tablist" aria-label="사주시세 기능">
@@ -216,6 +233,20 @@
       </form>
 
       <div id="chart-result" class="chart-result" aria-live="polite"></div>
+    </section>
+
+    <section id="basis" class="panel basis" aria-labelledby="basis-title">
+      <h2 class="panel-title" id="basis-title">이 표, 어떻게 만들었나요 <small>숫자를 믿을 수 있도록 기준을 다 적습니다</small></h2>
+      {{BASIS_DL}}
+      <p class="table-help">확인하지 못한 값은 추정하지 않고 <strong>수집 예정</strong>으로 둡니다. 원본 데이터는 <a href="/api/v1/prices/today.json">JSON API</a>, <a href="/llms.txt">llms.txt</a>, <a href="/.well-known/mcp.json">MCP</a>로도 같은 값을 보여 줍니다.</p>
+    </section>
+
+    <section id="popular" class="panel" aria-labelledby="popular-title">
+      <h2 class="panel-title" id="popular-title">많이 찾는 질문 <small>질문별로 바로 답이 있는 페이지</small></h2>
+      <ul class="popular-list">
+        {{POPULAR_Q}}
+      </ul>
+      <p class="table-help"><a href="/q/">질의별 가격 비교 전체 목차 보기 →</a></p>
     </section>
 
     <section id="faq" class="panel" aria-labelledby="faq-title">

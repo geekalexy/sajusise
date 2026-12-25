@@ -186,3 +186,38 @@ test('UI/UX·GEO: 직답 요약 블록·시맨틱 표·대비 토큰·금지 색
   const app = readFileSync(join(PUB, 'assets', 'app.js'), 'utf8');
   assert.ok((app.match(/<caption>/g) || []).length >= 3, 'app tables caption');
 });
+
+test('랜딩 확장(PR A): 히어로·빠른 이동·상황별 카드·기준 dl·인기 /q 허브', () => {
+  const home = readFileSync(join(PUB, 'index.html'), 'utf8');
+  assert.ok(home.includes('class="hero"'), 'hero');
+  assert.ok(home.includes('class="hero-actions"'), 'hero quick nav');
+  assert.ok((home.match(/class="hero-btn/g) || []).length >= 3, '3 quick buttons');
+  assert.ok(home.includes('data-quick="chart"') && home.includes('data-quick="prices"'), 'quick targets');
+  assert.ok((home.match(/class="situation-card"/g) || []).length === 4, '4 situation cards');
+  for (const q of ['처음이라 무료로만', '2027 신년운세 가성비', '궁합·연애 상세 풀이', '구독 없이 1회 결제']) {
+    assert.ok(home.includes(q), `situation card: ${q}`);
+  }
+  assert.ok(home.includes('class="basis-dl"'), 'basis dl');
+  assert.ok(home.includes('<dt>기준일</dt>') && home.includes('<dt>제외 기준</dt>'), 'basis dt');
+  assert.ok(home.includes('class="popular-list"'), 'popular list');
+  const pop = home.match(/class="popular-list"[\s\S]*?<\/ul>/)[0];
+  const links = pop.match(/href="\/q\/[^"]+\.html"/g) || [];
+  assert.ok(links.length >= 5 && links.length <= 8, `popular links ${links.length}`);
+  for (const l of links) {
+    const slug = l.match(/\/q\/(.+)\.html/)[1];
+    assert.ok(existsSync(join(PUB, 'q', `${slug}.html`)), `popular link target ${slug}`);
+  }
+  // 중립성: 상황별 카드에 특정 서비스명 없음
+  const sit = home.match(/class="situation-grid"[\s\S]*?<\/section>/)[0];
+  const svcNames = JSON.parse(readFileSync(join(ROOT, 'data', 'services.json'), 'utf8')).services.map((s) => s.name);
+  for (const n of svcNames) assert.ok(!sit.includes(n), `situation card mentions service ${n}`);
+  // 섹션 순서: 히어로 → 상황별 → 탭
+  assert.ok(home.indexOf('class="hero"') < home.indexOf('id="situations"'));
+  assert.ok(home.indexOf('id="situations"') < home.indexOf('class="tabs"'));
+  const css = readFileSync(join(PUB, 'assets', 'styles.css'), 'utf8');
+  assert.ok(css.includes('.hero-btn') && css.includes('min-height: 44px'), 'touch 44px');
+  assert.ok(css.includes('.situation-grid') && css.includes('.basis-dl') && css.includes('.popular-list'), 'landing styles');
+  assert.ok(css.includes('.situation-grid { grid-template-columns: 1fr; }'), '390 mobile single column');
+  const app = readFileSync(join(PUB, 'assets', 'app.js'), 'utf8');
+  assert.ok(app.includes('bindQuickLinks'), 'quick link handler');
+});

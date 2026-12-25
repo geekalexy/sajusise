@@ -101,6 +101,7 @@ async function boot() {
   bindCategoryControls();
   bindChartForm();
   bindFloatingCta();
+  bindQuickLinks();
 
   renderPriceTable();
   renderBenefits();
@@ -834,6 +835,22 @@ function handleMatch(kind) {
     switchTab('benefits');
     toast('혜택 비교 탭을 열었습니다.');
   }
+}
+
+function bindQuickLinks() {
+  $$('[data-quick]').forEach((el) => {
+    el.addEventListener('click', (ev) => {
+      ev.preventDefault();
+      const tab = el.dataset.quick;
+      switchTab(tab);
+      if (tab === 'chart') {
+        setTimeout(() => {
+          const form = $('#chart-form');
+          if (form) form.scrollIntoView({ behavior: 'smooth', block: 'start' });
+        }, 60);
+      }
+    });
+  });
 }
 
 function bindFloatingCta() {
