@@ -120,3 +120,10 @@ test('롱테일 Q&A 페이지 50개: h1·canonical·JSON-LD·사이트맵·내�
   // 16 카테고리 slug와 겹치지 않음
   for (const c of cats.filter((c) => c.order >= 1 && c.order <= 16)) assert.ok(!slugs.has(c.id));
 });
+
+test('소유확인 메타: 홈 head에 google-site-verification·naver-site-verification', () => {
+  const home = readFileSync(join(PUB, 'index.html'), 'utf8');
+  assert.ok(home.includes('<meta name="google-site-verification" content="MDEH9O57FUB8sYOvHI_Tvg_Rx55X0WogwZRwyMD9EOE" />'));
+  assert.ok(home.includes('<meta name="naver-site-verification" content="1fd2b10d023625268e9917ce3ab9419e520864e8" />'));
+  assert.ok(home.indexOf('site-verification') < home.indexOf('</head>'));
+});
