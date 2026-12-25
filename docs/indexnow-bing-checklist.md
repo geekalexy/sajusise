@@ -22,9 +22,7 @@
    - Name: `INDEXNOW_KEY`
    - Value: 위에서 만든 키
 3. **daily-snapshot 워크플로에도 `INDEXNOW_KEY` 를 넘겨야 합니다** — 배포 빌드가 `public/<key>.txt` 를 만들어야 제출이 통과합니다. `.github/workflows/daily-snapshot.yml` 의 Build 단계 env 에 `INDEXNOW_KEY: ${{ secrets.INDEXNOW_KEY }}` 를 한 줄 추가(또는 제출 스크립트가 배포된 키 파일을 확인하고 없으면 멈춥니다).
-4. 워크플로 파일 `.github/workflows/indexnow.yml` 을 저장소에 추가
-   - 이 PR에는 `docs/indexnow.workflow.yml` 사본이 있습니다.
-   - `gh` 토큰에 `workflow` 권한이 없어 push가 막혀 있어, GitHub 웹 UI에서 파일 추가(또는 `gh auth refresh -s workflow`)가 필요합니다.
+4. 워크플로 파일 `.github/workflows/indexnow.yml` 은 이 PR에 포함되어 있습니다(`daily-snapshot.yml` Build 단계에도 `INDEXNOW_KEY` 전달 추가).
 5. Actions → **indexnow** → Run workflow 로 한 번 수동 실행해 제출 확인
    - `daily-snapshot` 워크플로가 성공하면 자동으로 이어서 실행됩니다.
 
