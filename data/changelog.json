@@ -1,8 +1,8 @@
 {
   "schema_version": "1.0",
-  "date_kst": "2026-12-24",
-  "generated_at": "2026-12-24T11:14:40+09:00",
-  "data_version": "2026-12-24.1",
+  "date_kst": "2026-12-25",
+  "generated_at": "2026-12-25T11:10:10+09:00",
+  "data_version": "2026-12-25.1",
   "note": "가격 스냅샷 변경 로그. 필드별 변동과 일일 점검 결과를 기록한다. 값이 확인되지 않은 항목은 변동 없음으로 기록하지 않고 status(unchanged_unverified)로 남긴다.",
   "items": [
     {
@@ -155,6 +155,17 @@
       "product_id": null,
       "field": "daily_check",
       "before": "2026-12-23",
+      "after": "검증 52건(변동 0건) · 기존값 유지(미확인) 15건",
+      "reason": "일일 스냅샷 점검",
+      "source_url": null
+    },
+    {
+      "date": "2026-12-25",
+      "service_id": null,
+      "service_name": null,
+      "product_id": null,
+      "field": "daily_check",
+      "before": "2026-12-24",
       "after": "검증 52건(변동 0건) · 기존값 유지(미확인) 15건",
       "reason": "일일 스냅샷 점검",
       "source_url": null
