@@ -60,6 +60,9 @@ jobs:
         run: node scripts/build.mjs
 
       - name: Unit tests
+        env:
+          # 테스트가 build.mjs 를 다시 실행해 public/ 를 재생성하므로 키 파일이 지워지지 않게 함께 넘긴다
+          INDEXNOW_KEY: ${{ secrets.INDEXNOW_KEY }}
         run: node --test test/*.test.mjs
 
       - name: Commit snapshot data
