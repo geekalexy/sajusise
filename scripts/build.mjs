@@ -755,16 +755,15 @@ writeFile('_headers', [
 
 // 4-7. 요약 카드 HTML (빌드 시 데이터에서 생성 → 단일 소스)
 function summaryCardsHtml() {
-  const ln = summary.lowest_newyear_ab;
-  const lr = summary.lowest_report_ab;
   const fl = summary.free_scope_leader;
   const leaderShort = fl.service_name.replace(/\s*운세\/사주$/, '');
+  const st = priceStats(items.filter(isEligible));
   return `
-    <article class="summary-card summary-card--hero" id="card-lowest">
-      <p class="card-eyebrow">2027 신년운세 최저 결제가 <span class="badge badge-${ln.confidence.toLowerCase()}">${ln.confidence}</span></p>
-      <p class="card-value">${ln.final_price_krw.toLocaleString('ko-KR')}<span class="unit">원</span></p>
-      <p class="card-sub">${escapeHtml(ln.service_name)} · 표시가 ${fmtWon(ln.list_price_krw)}에서 ${ln.discount_pct}% 할인</p>
-      <p class="card-foot">A·B 등급·판매 중 기준 · 유료 리포트 최저 ${fmtWon(lr.final_price_krw)}(${escapeHtml(lr.service_name)})</p>
+    <article class="summary-card summary-card--hero" id="card-range">
+      <p class="card-eyebrow">실결제가 중앙값 <span class="badge badge-a">A·B 등급</span></p>
+      <p class="card-value">${st ? st.median.toLocaleString('ko-KR') : '—'}<span class="unit">원</span></p>
+      <p class="card-sub">${st ? `판매 중 상품 ${st.count}개 · 범위 ${fmtWon(st.min)}~${fmtWon(st.max)}` : '가격 상품 수집 전'}</p>
+      <p class="card-foot">표시가에서 즉시 할인만 뺀 실결제가 기준 · 무료 제외 · 특정 서비스 순위를 매기지 않습니다</p>
     </article>
     <article class="summary-card" id="card-free">
       <p class="card-eyebrow">무료 범위가 가장 넓은 곳</p>
