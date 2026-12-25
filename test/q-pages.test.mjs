@@ -328,3 +328,16 @@ test('가격대 경계: 1만·2만·4만 경계가 겹치거나 빠지지 않음
   const elig = pf.items.filter((i) => ['A', 'B'].includes(i.confidence) && i.availability === 'available' && i.price_type !== 'free' && typeof i.final_price_krw === 'number' && i.final_price_krw > 0);
   assert.equal(counts.reduce((a, b) => a + b, 0), elig.length, 'dist bands sum equals eligible count');
 });
+
+test('홈 탭 전환은 탭 패널만 숨기고 guide·basis·popular·faq 섹션은 항상 노출', () => {
+  const app = readFileSync(join(ROOT, 'src', 'app.js'), 'utf8');
+  assert.ok(app.includes(`$$('.panel[role="tabpanel"]')`), 'switchTab targets tabpanels only');
+  assert.ok(!app.includes("$$('.panel').forEach((p) => { p.hidden"), 'no blanket .panel hiding');
+  const home = readFileSync(join(PUB, 'index.html'), 'utf8');
+  for (const id of ['guide', 'basis', 'popular', 'faq']) {
+    const m = home.match(new RegExp(`<section id="${id}"[^>]*>`));
+    assert.ok(m, `${id} section exists`);
+    assert.ok(!/\bhidden\b/.test(m[0]), `${id} is not hidden in markup`);
+    assert.ok(!/role="tabpanel"/.test(m[0]), `${id} is not a tabpanel`);
+  }
+});
