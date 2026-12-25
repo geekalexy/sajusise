@@ -2,7 +2,7 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import { execFileSync } from 'node:child_process';
-import { readFileSync, existsSync } from 'node:fs';
+import { readFileSync, existsSync, readdirSync } from 'node:fs';
 import { join, dirname, resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
 
@@ -301,4 +301,30 @@ test('PR B 강화: 상황별 선택 가이드·체크리스트·무료 만세력
   for (const b of guideBlocks) for (const n of svcNames) assert.ok(!b.includes(n), `guide mentions ${n}`);
   const css = readFileSync(join(PUB, 'assets', 'styles.css'), 'utf8');
   assert.ok(css.includes('.guide-checks') && css.includes('.home-guide-list'), 'guide styles');
+});
+
+test('가격대 경계: 1만·2만·4만 경계가 겹치거나 빠지지 않음(필터·분포 일치)', () => {
+  const app = readFileSync(join(ROOT, 'src', 'app.js'), 'utf8');
+  const fn = app.match(/function inBand\(price, band, isFree = false\) \{[\s\S]*?\n\}/)[0];
+  const inBand = new Function(`${fn}; return inBand;`)();
+  const bands = ['under_10000', '10000_20000', '20000_40000', 'over_40000'];
+  for (const p of [0, 1, 9999, 10000, 10001, 20000, 20001, 39999, 40000, 40001, 71500]) {
+    const hit = bands.filter((b) => inBand(p, b));
+    assert.equal(hit.length, 1, `price ${p} → exactly one band (got ${hit.join(',')})`);
+  }
+  assert.equal(inBand(10000, 'under_10000'), true);
+  assert.equal(inBand(10000, '10000_20000'), false);
+  assert.equal(inBand(20000, '10000_20000'), true);
+  assert.equal(inBand(40000, '20000_40000'), false);
+  assert.equal(inBand(40000, 'over_40000'), true);
+
+  // 분포 막대 합계 = 적격 상품 수 (경계 중복이면 합계가 커진다)
+  const home = readFileSync(join(PUB, 'index.html'), 'utf8');
+  const counts = [...home.matchAll(/class="dist-seg"[^>]*title="[^"]*? (\d+)개"/g)].map((m) => Number(m[1]));
+  assert.equal(counts.length, 4, '4 dist segments');
+  const pdir = join(ROOT, 'data', 'prices');
+  const latest = readdirSync(pdir).filter((f) => f.endsWith('.json')).sort().pop();
+  const pf = JSON.parse(readFileSync(join(pdir, latest), 'utf8'));
+  const elig = pf.items.filter((i) => ['A', 'B'].includes(i.confidence) && i.availability === 'available' && i.price_type !== 'free' && typeof i.final_price_krw === 'number' && i.final_price_krw > 0);
+  assert.equal(counts.reduce((a, b) => a + b, 0), elig.length, 'dist bands sum equals eligible count');
 });

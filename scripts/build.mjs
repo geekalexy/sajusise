@@ -796,13 +796,13 @@ function priceDistHtml() {
   const el = items.filter(isEligible).sort(byFinalAsc);
   const st = priceStats(el);
   if (!st) return '';
-  // 경계는 시세표 가격대 필터(inBand)와 같은 기준: <=1만 / 1만~2만 / 2만~4만 / 4만원 이상(>=40000)
+  // 경계는 시세표 필터(inBand)와 같은 기준: <=1만 / >1만~2만 / >2만~<4만 / >=4만 (겹침·누락 없음)
   const bands = [
     { label: '1만원 이하', lo: 0, hi: 10000 },
     { label: '1만~2만원', lo: 10000, hi: 20000 },
-    { label: '2만~4만원', lo: 20000, hi: 40000 },
+    { label: '2만~4만원 미만', lo: 20000, hi: 40000 },
     { label: '4만원 이상', lo: 40000, hi: Infinity },
-  ].map((b, idx) => ({ ...b, n: el.filter((i) => (idx === 0 ? i.final_price_krw <= b.hi : idx === 3 ? i.final_price_krw >= b.lo : i.final_price_krw > b.lo && i.final_price_krw <= b.hi)).length }));
+  ].map((b, idx) => ({ ...b, n: el.filter((i) => (idx === 0 ? i.final_price_krw <= b.hi : idx === 3 ? i.final_price_krw >= b.lo : idx === 2 ? i.final_price_krw > b.lo && i.final_price_krw < b.hi : i.final_price_krw > b.lo && i.final_price_krw <= b.hi)).length }));
   const topN = Math.max(...bands.map((b) => b.n));
   const tops = bands.filter((b) => b.n === topN);
   const topText = tops.length > 1
