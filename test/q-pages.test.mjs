@@ -144,7 +144,7 @@ test('브랜드 심볼·파비콘 에셋과 헤더 민트 테마 반영', () => 
     assert.ok(!h.includes('<i></i><i></i><i></i>'), `${f} old brand-mark bars`);
   }
   const css = readFileSync(join(PUB, 'assets', 'styles.css'), 'utf8');
-  assert.ok(css.includes('rgba(229, 249, 244, 0.82)') && css.includes('backdrop-filter: blur(8px)'), 'header mint glass');
+  assert.ok(css.includes('rgba(229, 249, 244, 0.86)') && css.includes('rgba(226, 238, 255, 0.86)') && css.includes('backdrop-filter: blur(8px)'), 'header mint-blue glass');
 });
 
 test('UI/UX·GEO: 직답 요약 블록·시맨틱 표·대비 토큰·금지 색상 제거', () => {
@@ -175,7 +175,7 @@ test('UI/UX·GEO: 직답 요약 블록·시맨틱 표·대비 토큰·금지 색
 
   const css = readFileSync(join(PUB, 'assets', 'styles.css'), 'utf8');
   assert.ok(!/#ffedd5|#fef3c7|#92400e|#9a3412|#78350f|#7a5200/i.test(css), '금지 살구·밤색 제거');
-  assert.ok(css.includes('--accent: #0f766e') && css.includes('--bg: #eef8f5'), '민트·제이드 토큰');
+  assert.ok(css.includes('--accent: #0b7f74') && css.includes('--bg: #eef8f5') && css.includes('--grad-mint-blue: linear-gradient(135deg, #0b7f74 0%, #1d4ed8 100%)'), '민트·블루 토큰');
   assert.ok(css.includes('line-height: 1.65'), '본문 행간 1.65');
   assert.ok(css.includes('font-variant-numeric: tabular-nums'), '가격 tabular-nums');
   assert.ok(css.includes('.answer-box'), 'answer box style');
@@ -191,7 +191,7 @@ test('랜딩 확장(PR A): 히어로·빠른 이동·상황별 카드·기준 dl
   const home = readFileSync(join(PUB, 'index.html'), 'utf8');
   assert.ok(home.includes('class="hero"'), 'hero');
   assert.ok(home.includes('class="hero-actions"'), 'hero quick nav');
-  assert.ok((home.match(/class="hero-btn/g) || []).length >= 3, '3 quick buttons');
+  assert.ok((home.match(/class="hero-btn/g) || []).length >= 2, '2 quick buttons');
   assert.ok(home.includes('data-quick="chart"') && home.includes('data-quick="prices"'), 'quick targets');
   assert.ok((home.match(/class="situation-card"/g) || []).length === 4, '4 situation cards');
   for (const q of ['처음이라 무료로만', '2027 신년운세 가성비', '궁합·연애 상세 풀이', '구독 없이 1회 결제']) {
