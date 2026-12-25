@@ -127,3 +127,22 @@ test('소유확인 메타: 홈 head에 google-site-verification·naver-site-veri
   assert.ok(home.includes('<meta name="naver-site-verification" content="1fd2b10d023625268e9917ce3ab9419e520864e8" />'));
   assert.ok(home.indexOf('site-verification') < home.indexOf('</head>'));
 });
+
+test('브랜드 심볼·파비콘 에셋과 헤더 민트 테마 반영', () => {
+  for (const f of ['favicon.svg', 'favicon-32x32.png', 'apple-touch-icon.png', 'assets/logo-symbol.png', 'assets/logo-symbol.svg']) {
+    assert.ok(existsSync(join(PUB, f)), `missing ${f}`);
+  }
+  for (const f of ['index.html', 'about/relations.html', 'q/newyear.html', 'q/saju-price.html', '404.html', 'q/index.html']) {
+    const h = readFileSync(join(PUB, f), 'utf8');
+    assert.ok(h.includes('<meta name="theme-color" content="#e5f9f4">'), `${f} theme-color`);
+    assert.ok(h.includes('href="/favicon-32x32.png"'), `${f} favicon-32`);
+    assert.ok(h.includes('href="/apple-touch-icon.png"'), `${f} apple-touch-icon`);
+  }
+  for (const f of ['index.html', 'about/relations.html', 'q/newyear.html', 'q/saju-price.html']) {
+    const h = readFileSync(join(PUB, f), 'utf8');
+    assert.ok(h.includes('class="brand-logo"') && h.includes('src="/assets/logo-symbol.svg"'), `${f} brand-logo`);
+    assert.ok(!h.includes('<i></i><i></i><i></i>'), `${f} old brand-mark bars`);
+  }
+  const css = readFileSync(join(PUB, 'assets', 'styles.css'), 'utf8');
+  assert.ok(css.includes('rgba(229, 249, 244, 0.82)') && css.includes('backdrop-filter: blur(8px)'), 'header mint glass');
+});
