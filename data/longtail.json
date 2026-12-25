@@ -1,0 +1,356 @@
+{
+ "schema_version": 1,
+ "note": "롱테일 Q&A 페이지 정의 — 카피(인트로)는 2026-12-25 OpenAI gpt-4o-mini로 생성, 수치는 전부 빌드가 스냅샷에서 채움",
+ "pages": [
+  {
+   "slug": "saju-price",
+   "h1": "사주 사이트 가격 비교",
+   "category": "lifetime",
+   "kind": "price",
+   "intro": "이 페이지는 사주 사이트의 가격을 비교합니다. 사주시세는 다양한 사주 서비스의 표시가와 실결제를 확인할 수 있습니다."
+  },
+  {
+   "slug": "fortune-price",
+   "h1": "운세 사이트 가격 비교",
+   "category": "today",
+   "kind": "price",
+   "intro": "운세 사이트의 가격을 비교하는 페이지입니다. 사주시세는 다양한 운세 서비스의 가격을 실결제 기준으로 제공합니다."
+  },
+  {
+   "slug": "newyear-price",
+   "h1": "신년운세 가격 비교",
+   "category": "newyear",
+   "kind": "price",
+   "intro": "신년운세 서비스의 가격 비교 페이지입니다. 사주시세는 신년운세의 다양한 가격을 실결제로 나열합니다."
+  },
+  {
+   "slug": "tojeong-price",
+   "h1": "토정비결 가격 비교",
+   "category": "tojeong",
+   "kind": "price",
+   "intro": "토정비결 서비스의 가격을 비교하는 페이지입니다. 사주시세에서는 실제 결제 가격을 기준으로 다양한 토정비결 서비스를 나열합니다."
+  },
+  {
+   "slug": "couple-price",
+   "h1": "궁합 가격 비교",
+   "category": "couple",
+   "kind": "price",
+   "intro": "궁합 서비스의 가격 비교 페이지입니다. 사주시세는 궁합 서비스의 실결제 가격을 기준으로 다양한 옵션을 제공합니다."
+  },
+  {
+   "slug": "love-price",
+   "h1": "연애운세·재회 가격 비교",
+   "category": "love",
+   "kind": "price",
+   "intro": "연애운세 및 재회 서비스의 가격을 비교합니다. 사주시세는 이들 서비스의 실결제 가격을 기준으로 정보를 제공합니다."
+  },
+  {
+   "slug": "money-price",
+   "h1": "재물운세 가격 비교",
+   "category": "money",
+   "kind": "price",
+   "intro": "재물운세 서비스의 가격을 비교하는 페이지입니다. 사주시세는 재물운세 관련 서비스의 가격을 실결제 기준으로 제공합니다."
+  },
+  {
+   "slug": "career-price",
+   "h1": "직업운세 가격 비교",
+   "category": "career",
+   "kind": "price",
+   "intro": "직업운세 관련 서비스의 가격을 비교합니다. 사주시세는 다양한 직업운세 서비스의 실결제 가격을 나열합니다."
+  },
+  {
+   "slug": "tarot-price",
+   "h1": "타로 가격 비교",
+   "category": "tarot",
+   "kind": "price",
+   "intro": "타로 서비스의 가격 비교 페이지입니다. 사주시세는 타로 서비스의 가격을 실결제로 확인할 수 있습니다."
+  },
+  {
+   "slug": "dream-price",
+   "h1": "꿈해몽 가격 비교",
+   "category": "dream",
+   "kind": "price",
+   "intro": "꿈해몽 서비스의 가격을 비교하는 페이지입니다. 사주시세는 꿈해몽의 다양한 가격을 실결제 기준으로 제공합니다."
+  },
+  {
+   "slug": "manseryeok-price",
+   "h1": "만세력 가격 비교",
+   "category": "manseryeok",
+   "kind": "price",
+   "intro": "만세력 서비스의 가격을 비교합니다. 사주시세는 만세력 관련 서비스의 실결제 가격을 기준으로 정보를 제공합니다."
+  },
+  {
+   "slug": "phone-consult-price",
+   "h1": "전화 상담 가격 비교",
+   "category": "phone_consult",
+   "kind": "price",
+   "intro": "전화 상담 서비스의 가격 비교 페이지입니다. 사주시세는 전화 상담 서비스의 실결제 가격을 확인할 수 있습니다."
+  },
+  {
+   "slug": "health-price",
+   "h1": "건강운 가격 비교",
+   "category": "health",
+   "kind": "price",
+   "intro": "건강운 서비스의 가격을 비교하는 페이지입니다. 사주시세는 건강운 관련 서비스의 실결제 가격을 기준으로 정보를 제공합니다."
+  },
+  {
+   "slug": "study-price",
+   "h1": "학업·시험운세 가격 비교",
+   "category": "study",
+   "kind": "price",
+   "intro": "학업 및 시험운세 서비스의 가격을 비교합니다. 사주시세는 이들 서비스의 실결제 가격을 기준으로 나열합니다."
+  },
+  {
+   "slug": "taekil-price",
+   "h1": "택일 가격 비교",
+   "category": "taekil",
+   "kind": "price",
+   "intro": "택일 서비스의 가격을 비교하는 페이지입니다. 사주시세는 택일 관련 서비스의 실결제 가격을 기준으로 제공합니다."
+  },
+  {
+   "slug": "naming-price",
+   "h1": "작명·개명 가격 비교",
+   "category": "naming",
+   "kind": "price",
+   "intro": "작명 및 개명 서비스의 가격을 비교합니다. 사주시세는 작명 관련 서비스의 실결제 가격을 기준으로 정보를 제공합니다."
+  },
+  {
+   "slug": "saju-free-vs-paid",
+   "h1": "사주 무료와 유료 차이",
+   "category": "lifetime",
+   "kind": "free",
+   "intro": "사주의 무료와 유료 서비스 차이를 설명하는 페이지입니다. 사주시세는 무료로 제공되는 정보와 유료 서비스의 가격을 비교합니다."
+  },
+  {
+   "slug": "free-fortune",
+   "h1": "무료 운세 사이트",
+   "category": "today",
+   "kind": "free",
+   "intro": "무료 운세 사이트를 소개하는 페이지입니다. 사주시세는 무료로 제공되는 운세 정보와 유료 서비스의 가격을 함께 비교합니다."
+  },
+  {
+   "slug": "free-today",
+   "h1": "무료 오늘의 운세",
+   "category": "today",
+   "kind": "free",
+   "intro": "오늘의 운세 무료 서비스를 비교하는 페이지입니다. 사주시세는 무료로 제공되는 정보와 유료 서비스의 가격을 나열합니다."
+  },
+  {
+   "slug": "free-tarot",
+   "h1": "무료 타로",
+   "category": "tarot",
+   "kind": "free",
+   "intro": "무료 타로 서비스에 대한 정보 페이지입니다. 사주시세는 무료 제공 범위와 유료 서비스의 가격을 비교합니다."
+  },
+  {
+   "slug": "free-dream",
+   "h1": "무료 꿈해몽",
+   "category": "dream",
+   "kind": "free",
+   "intro": "무료 꿈해몽 서비스의 비교 페이지입니다. 사주시세는 무료 정보와 유료 서비스의 가격을 함께 제공합니다."
+  },
+  {
+   "slug": "free-manseryeok",
+   "h1": "무료 만세력",
+   "category": "manseryeok",
+   "kind": "free",
+   "intro": "무료 만세력 서비스의 정보를 제공하는 페이지입니다. 사주시세는 무료로 제공되는 내용과 유료 서비스의 가격을 비교합니다."
+  },
+  {
+   "slug": "free-couple",
+   "h1": "무료 궁합",
+   "category": "couple",
+   "kind": "free",
+   "intro": "무료 궁합 서비스의 비교 페이지입니다. 사주시세는 무료 제공 범위와 유료 서비스의 가격을 나열합니다."
+  },
+  {
+   "slug": "free-newyear",
+   "h1": "무료 신년운세",
+   "category": "newyear",
+   "kind": "free",
+   "intro": "무료 신년운세 서비스의 정보를 제공하는 페이지입니다. 사주시세는 무료로 확인할 수 있는 내용과 유료 가격을 비교합니다."
+  },
+  {
+   "slug": "free-tojeong",
+   "h1": "무료 토정비결",
+   "category": "tojeong",
+   "kind": "free",
+   "intro": "무료 토정비결 서비스의 비교 페이지입니다. 사주시세는 무료로 제공되는 내용과 유료 서비스의 가격을 함께 나열합니다."
+  },
+  {
+   "slug": "free-saju",
+   "h1": "무료 사주",
+   "category": "lifetime",
+   "kind": "free",
+   "intro": "무료 사주 서비스의 정보를 제공하는 페이지입니다. 사주시세는 무료 제공 범위와 유료 서비스의 가격을 비교합니다."
+  },
+  {
+   "slug": "saju-types",
+   "h1": "사주 종류",
+   "category": "lifetime",
+   "kind": "type",
+   "intro": "사주의 다양한 종류를 설명하는 페이지입니다. 사주시세는 각 유형의 가격을 비교하는 정보를 제공합니다."
+  },
+  {
+   "slug": "saju-vs-manseryeok",
+   "h1": "사주와 만세력 차이",
+   "category": "manseryeok",
+   "kind": "type",
+   "intro": "사주와 만세력의 차이를 설명하는 페이지입니다. 사주시세는 두 서비스의 가격을 비교합니다."
+  },
+  {
+   "slug": "tojeong-vs-saju",
+   "h1": "토정비결과 사주 차이",
+   "category": "tojeong",
+   "kind": "type",
+   "intro": "토정비결과 사주의 차이를 설명하는 페이지입니다. 사주시세는 두 서비스의 가격을 비교합니다."
+  },
+  {
+   "slug": "ziwei-vs-saju",
+   "h1": "자미두수와 사주 차이",
+   "category": "ziwei_qimen",
+   "kind": "type",
+   "intro": "자미두수와 사주의 차이를 설명하는 페이지입니다. 사주시세는 각 서비스의 가격을 비교합니다."
+  },
+  {
+   "slug": "tarot-vs-saju",
+   "h1": "타로와 사주 차이",
+   "category": "tarot",
+   "kind": "type",
+   "intro": "타로와 사주 간의 차이를 설명하는 페이지입니다. 사주시세는 두 서비스의 가격을 비교합니다."
+  },
+  {
+   "slug": "face-vs-saju",
+   "h1": "관상·손금과 사주 차이",
+   "category": "face_palm",
+   "kind": "type",
+   "intro": "관상·손금과 사주의 차이를 설명하는 페이지입니다. 사주시세는 두 서비스의 가격을 비교합니다."
+  },
+  {
+   "slug": "dream-vs-saju",
+   "h1": "꿈해몽과 사주 차이",
+   "category": "dream",
+   "kind": "type",
+   "intro": "꿈해몽과 사주의 차이를 설명하는 페이지입니다. 사주시세는 두 서비스의 가격을 비교합니다."
+  },
+  {
+   "slug": "saju-ilgan",
+   "h1": "사주 일간이란",
+   "category": "lifetime",
+   "kind": "type",
+   "intro": "사주 일간에 대한 설명을 제공하는 페이지입니다. 사주시세는 이를 기준으로 한 가격 비교를 진행합니다."
+  },
+  {
+   "slug": "saju-four-pillars",
+   "h1": "사주(四柱)란",
+   "category": "lifetime",
+   "kind": "type",
+   "intro": "사주(四柱)가 무엇을 뜻하는지 설명하는 페이지입니다. 사주시세는 사주 상품의 가격을 같은 기준으로 비교합니다."
+  },
+  {
+   "slug": "newyear-vs-tojeong",
+   "h1": "신년운세와 토정비결 차이",
+   "category": "newyear",
+   "kind": "type",
+   "intro": "신년운세와 토정비결의 차이를 설명하는 페이지입니다. 사주시세는 두 서비스의 가격을 비교합니다."
+  },
+  {
+   "slug": "phone-vs-online",
+   "h1": "전화 상담과 온라인 사주 차이",
+   "category": "phone_consult",
+   "kind": "type",
+   "intro": "전화 상담과 온라인 사주의 차이를 설명하는 페이지입니다. 사주시세는 두 서비스의 가격을 비교합니다."
+  },
+  {
+   "slug": "ziwei-qimen-guide",
+   "h1": "자미두수·주역이란",
+   "category": "ziwei_qimen",
+   "kind": "type",
+   "intro": "자미두수·주역에 대한 설명을 제공하는 페이지입니다. 사주시세는 이들을 기준으로 한 가격 비교를 합니다."
+  },
+  {
+   "slug": "saju-compare",
+   "h1": "사주 사이트 비교",
+   "category": "lifetime",
+   "kind": "recommend",
+   "intro": "사주 사이트를 비교하는 페이지입니다. 사주시세는 다양한 사주 서비스의 가격을 비교합니다."
+  },
+  {
+   "slug": "saju-app-compare",
+   "h1": "사주 앱 비교",
+   "category": "today",
+   "kind": "recommend",
+   "intro": "사주 앱을 비교하는 페이지입니다. 사주시세는 여러 사주 앱의 가격을 나열합니다."
+  },
+  {
+   "slug": "couple-compare",
+   "h1": "궁합 사이트 비교",
+   "category": "couple",
+   "kind": "recommend",
+   "intro": "궁합 사이트를 비교하는 페이지입니다. 사주시세는 다양한 궁합 서비스의 가격을 확인합니다."
+  },
+  {
+   "slug": "tarot-compare",
+   "h1": "타로 사이트 비교",
+   "category": "tarot",
+   "kind": "recommend",
+   "intro": "타로 사이트를 비교하는 페이지입니다. 사주시세는 여러 타로 서비스의 가격을 나열합니다."
+  },
+  {
+   "slug": "newyear-compare",
+   "h1": "신년운세 사이트 비교",
+   "category": "newyear",
+   "kind": "recommend",
+   "intro": "신년운세 사이트를 비교하는 페이지입니다. 사주시세는 다양한 신년운세 서비스의 가격을 확인합니다."
+  },
+  {
+   "slug": "free-compare",
+   "h1": "무료 운세 사이트 비교",
+   "category": "today",
+   "kind": "recommend",
+   "intro": "무료 운세 사이트를 비교하는 페이지입니다. 사주시세는 무료 운세 서비스의 가격과 범위를 나열합니다."
+  },
+  {
+   "slug": "saju-subscription",
+   "h1": "사주 구독 서비스 비교",
+   "category": "lifetime",
+   "kind": "recommend",
+   "intro": "사주 구독 서비스를 비교하는 페이지입니다. 사주시세는 다양한 사주 구독 서비스의 가격을 확인합니다."
+  },
+  {
+   "slug": "phone-consult-compare",
+   "h1": "전화 상담 서비스 비교",
+   "category": "phone_consult",
+   "kind": "recommend",
+   "intro": "전화 상담 서비스 비교 페이지입니다. 사주시세는 여러 전화 상담의 가격을 나열합니다."
+  },
+  {
+   "slug": "newyear-2027",
+   "h1": "2027년 신년운세",
+   "category": "newyear",
+   "kind": "season",
+   "intro": "2027년 신년운세에 대한 정보를 제공하는 페이지입니다. 사주시세는 신년운세의 가격과 정보를 비교합니다."
+  },
+  {
+   "slug": "newyear-2027-price",
+   "h1": "2027년 신년운세 가격",
+   "category": "newyear",
+   "kind": "season",
+   "intro": "2027년 신년운세의 가격을 비교하는 페이지입니다. 사주시세는 다양한 신년운세 서비스의 실결제 가격을 확인합니다."
+  },
+  {
+   "slug": "tojeong-2027",
+   "h1": "2027년 토정비결",
+   "category": "tojeong",
+   "kind": "season",
+   "intro": "2027년 토정비결에 대한 정보를 제공하는 페이지입니다. 사주시세는 이와 관련한 가격과 정보를 비교합니다."
+  },
+  {
+   "slug": "newyear-animal-2027",
+   "h1": "2027년 띠별 신년운세",
+   "category": "newyear",
+   "kind": "season",
+   "intro": "2027년 띠별 신년운세에 대한 정보를 제공합니다. 사주시세는 띠별 신년운세의 가격과 정보를 비교합니다."
+  }
+ ]
+}
