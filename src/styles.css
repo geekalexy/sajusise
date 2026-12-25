@@ -85,7 +85,7 @@ main { max-width: 1120px; margin: 0 auto; padding: 14px 12px 20px; }
   background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius);
   padding: 14px 15px; box-shadow: var(--shadow); min-width: 0;
 }
-.summary-card--hero { grid-column: 1 / -1; background: linear-gradient(135deg, #0f172a 0%, #1e3a8a 100%); border: none; color: #fff; }
+.summary-card--hero { grid-column: 1 / -1; background: var(--grad-mint-blue); border: none; color: #fff; }
 .card-eyebrow { margin: 0; font-size: 12px; font-weight: 700; color: var(--muted); display: flex; align-items: center; flex-wrap: wrap; gap: 5px; letter-spacing: -0.01em; }
 .summary-card--hero .card-eyebrow { color: #bfdbfe; }
 .card-value { margin: 4px 0 2px; font-size: 27px; font-weight: 800; letter-spacing: -0.03em; line-height: 1.1; font-variant-numeric: tabular-nums; }
@@ -315,7 +315,7 @@ main { max-width: 1120px; margin: 0 auto; padding: 14px 12px 20px; }
 .bar-wood { background: #16a34a; } .bar-fire { background: #ef4444; } .bar-earth { background: #ca8a04; } .bar-metal { background: #64748b; } .bar-water { background: #2563eb; }
 .elem-value { text-align: right; font-variant-numeric: tabular-nums; color: var(--ink-2); font-size: 12px; white-space: nowrap; }
 .ten-god-chips { display: flex; flex-wrap: wrap; gap: 5px; }
-.ten-god-chip { background: #eff6ff; color: #1e40af; border: 1px solid #bfdbfe; border-radius: 7px; padding: 4px 8px; font-size: 12px; font-weight: 800; }
+.ten-god-chip { background: #e8f6f3; color: #0b4f48; border: 1px solid #bfe3dc; border-radius: 7px; padding: 4px 8px; font-size: 12px; font-weight: 800; }
 .basis-list { margin: 6px 0 0; padding-left: 17px; font-size: 12px; color: var(--ink-2); line-height: 1.65; }
 .warn-box { margin-top: 8px; background: #fff7ed; border: 1px solid #fed7aa; color: #c2410c; border-radius: 9px; padding: 9px 11px; font-size: 12px; font-weight: 700; line-height: 1.5; }
 .privacy-inline { margin: 8px 0 0 !important; font-size: 12px; font-weight: 700; color: #065f46; background: #ecfdf5; border: 1px solid #a7f3d0; border-radius: 8px; padding: 8px 10px; }
@@ -542,7 +542,7 @@ body[data-tab="chart"] .floating-cta { display: none !important; }
 .dist-seg:nth-child(1) { background: linear-gradient(90deg, #0b7f74, #0e8f9e); }
 .dist-seg:nth-child(2) { background: linear-gradient(90deg, #0e8f9e, #1478c4); }
 .dist-seg:nth-child(3) { background: linear-gradient(90deg, #1478c4, #1d4ed8); }
-.dist-seg:nth-child(4) { background: linear-gradient(90deg, #1d4ed8, #1e40af); }
+.dist-seg:nth-child(4) { background: linear-gradient(90deg, #1d4ed8, #1638a8); }
 .dist-pin { position: absolute; top: 0; bottom: 0; width: 0; }
 .dist-pin::before {
   content: ""; position: absolute; left: -5px; top: 3px; width: 10px; height: 20px; border-radius: 5px;
