@@ -191,7 +191,8 @@ test('랜딩 확장(PR A): 히어로·빠른 이동·상황별 카드·기준 dl
   const home = readFileSync(join(PUB, 'index.html'), 'utf8');
   assert.ok(home.includes('class="hero"'), 'hero');
   assert.ok(home.includes('class="hero-actions"'), 'hero quick nav');
-  assert.ok((home.match(/class="hero-btn/g) || []).length >= 2, '2 quick buttons');
+  assert.ok((home.match(/class="hero-btn/g) || []).length >= 3, '3 quick buttons');
+  assert.ok(home.includes('href="#situations"'), 'situations quick link');
   assert.ok(home.includes('data-quick="chart"') && home.includes('data-quick="prices"'), 'quick targets');
   assert.ok((home.match(/class="situation-card"/g) || []).length === 4, '4 situation cards');
   for (const q of ['처음이라 무료로만', '2027 신년운세 가성비', '궁합·연애 상세 풀이', '구독 없이 1회 결제']) {
