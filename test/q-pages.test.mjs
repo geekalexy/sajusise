@@ -25,7 +25,7 @@ test('build: /q 16페이지·h1·FAQ·404·sitemap 산출물', () => {
     assert.ok(existsSync(file), `missing ${c.id}.html`);
     const html = readFileSync(file, 'utf8');
     assert.equal((html.match(/<h1/g) || []).length, 1, `${c.id}: h1 count`);
-    assert.ok(html.includes(`<link rel="canonical" href="https://sajusise.com/q/${c.id}.html">`));
+    assert.ok(html.includes(`<link rel="canonical" href="https://sajusise.com/q/${c.id}">`));
     assert.ok(html.includes('application/ld+json'));
     assert.ok(html.includes('"@type": "FAQPage"'));
     assert.ok(html.includes('"@type": "BreadcrumbList"'));
@@ -42,7 +42,7 @@ test('build: /q 16페이지·h1·FAQ·404·sitemap 산출물', () => {
   assert.ok(existsSync(join(PUB, 'assets', 'og-image.png')));
 
   const sitemap = readFileSync(join(PUB, 'sitemap.xml'), 'utf8');
-  assert.ok(sitemap.includes('/q/newyear.html'));
+  assert.ok(sitemap.includes('/q/newyear'));
   assert.ok(!sitemap.includes('llms.txt'));
   assert.ok(sitemap.includes('/about/relations<'));
 });
@@ -104,16 +104,16 @@ test('롱테일 Q&A 페이지 50개: h1·canonical·JSON-LD·사이트맵·내�
     assert.ok(existsSync(f), `missing ${p.slug}`);
     const h = readFileSync(f, 'utf8');
     assert.equal((h.match(/<h1/g) || []).length, 1, `${p.slug} h1`);
-    assert.ok(h.includes(`<link rel="canonical" href="https://sajusise.com/q/${p.slug}.html">`), `${p.slug} canonical`);
+    assert.ok(h.includes(`<link rel="canonical" href="https://sajusise.com/q/${p.slug}">`), `${p.slug} canonical`);
     assert.ok(h.includes('"@type": "FAQPage"') && h.includes('"@type": "BreadcrumbList"') && h.includes('"@type": "WebPage"'), `${p.slug} ld`);
     assert.ok(h.includes('og:image') && h.includes('twitter:image:alt'), `${p.slug} meta`);
-    assert.ok(h.includes(`/q/${p.category}.html`), `${p.slug} 내부링크`);
+    assert.ok(h.includes(`/q/${p.category}`), `${p.slug} 내부링크`);
     assert.ok(h.includes('관계사 고지 전문'), `${p.slug} footer`);
     // 운나리는 표에 다른 서비스와 같은 형식으로만 등장(관계사 배지), 별도 강조 문구 없음
     if (h.includes('운나리')) assert.ok(h.includes('badge-rel'), `${p.slug} 운나리 등장 시 관계사 배지`);
     assert.ok(!h.includes('운나리와 같은 회사'), `${p.slug} 관계사 문구 없음`);
-    assert.ok(sm.includes(`<loc>https://sajusise.com/q/${p.slug}.html</loc>`), `${p.slug} sitemap`);
-    assert.ok(idx.includes(`/q/${p.slug}.html`), `${p.slug} index link`);
+    assert.ok(sm.includes(`<loc>https://sajusise.com/q/${p.slug}</loc>`), `${p.slug} sitemap`);
+    assert.ok(idx.includes(`/q/${p.slug}`), `${p.slug} index link`);
     const ld = JSON.parse(h.match(/<script type="application\/ld\+json">([\s\S]*?)<\/script>/)[1]);
     assert.ok(ld['@graph']);
   }
@@ -202,10 +202,10 @@ test('랜딩 확장(PR A): 히어로·빠른 이동·상황별 카드·기준 dl
   assert.ok(home.includes('<dt>기준일</dt>') && home.includes('<dt>제외 기준</dt>'), 'basis dt');
   assert.ok(home.includes('class="popular-list"'), 'popular list');
   const pop = home.match(/class="popular-list"[\s\S]*?<\/ul>/)[0];
-  const links = pop.match(/href="\/q\/[^"]+\.html"/g) || [];
+  const links = pop.match(/href="\/q\/[a-z0-9_-]+"/g) || [];
   assert.ok(links.length >= 5 && links.length <= 8, `popular links ${links.length}`);
   for (const l of links) {
-    const slug = l.match(/\/q\/(.+)\.html/)[1];
+    const slug = l.match(/\/q\/([a-z0-9_-]+)/)[1];
     assert.ok(existsSync(join(PUB, 'q', `${slug}.html`)), `popular link target ${slug}`);
   }
   // 중립성: 상황별 카드에 특정 서비스명 없음
@@ -233,10 +233,10 @@ test('PR B: /q/* kind별 차별화 — 고르는 기준·관련 질문·Aggregat
     assert.ok((h.match(/class="criteria-list"[\s\S]*?<\/ol>/)[0].match(/<li>/g) || []).length === 3, `${p.slug} 3 criteria`);
     assert.ok(h.includes('class="related-list"'), `${p.slug} related`);
     const rel = h.match(/class="related-list"[\s\S]*?<\/ul>/)[0];
-    const relLinks = rel.match(/href="\/q\/[^"]+\.html"/g) || [];
+    const relLinks = rel.match(/href="\/q\/[a-z0-9_-]+"/g) || [];
     assert.equal(relLinks.length, 3, `${p.slug} 3 related links`);
     for (const l of relLinks) {
-      const slug = l.match(/\/q\/(.+)\.html/)[1];
+      const slug = l.match(/\/q\/([a-z0-9_-]+)/)[1];
       assert.ok(existsSync(join(PUB, 'q', `${slug}.html`)), `${p.slug} related target ${slug}`);
     }
     const ld = JSON.parse(h.match(/<script type="application\/ld\+json">([\s\S]*?)<\/script>/)[1]);
@@ -340,4 +340,16 @@ test('홈 탭 전환은 탭 패널만 숨기고 guide·basis·popular·faq 섹�
     assert.ok(!/\bhidden\b/.test(m[0]), `${id} is not hidden in markup`);
     assert.ok(!/role="tabpanel"/.test(m[0]), `${id} is not a tabpanel`);
   }
+});
+
+test('색인 URL은 확장자 없는 /q/<slug> (canonical·sitemap·내부링크에 .html 없음)', () => {
+  const sm = readFileSync(join(PUB, 'sitemap.xml'), 'utf8');
+  assert.ok(!/\/q\/[^<]*\.html</.test(sm), 'sitemap 에 .html URL 없음');
+  assert.ok(sm.includes('<loc>https://sajusise.com/q/newyear</loc>'));
+  const q = readFileSync(join(PUB, 'q', 'newyear.html'), 'utf8');
+  assert.ok(!/\/q\/[a-z0-9_-]+\.html/.test(q), '페이지 안 /q/*.html 링크 없음');
+  const home = readFileSync(join(PUB, 'index.html'), 'utf8');
+  assert.ok(!/\/q\/[a-z0-9_-]+\.html/.test(home), '홈에 /q/*.html 링크 없음');
+  const llms = readFileSync(join(PUB, 'llms-full.txt'), 'utf8');
+  assert.ok(!/\/q\/[a-z0-9_-]+\.html/.test(llms), 'llms-full 에 .html URL 없음');
 });
