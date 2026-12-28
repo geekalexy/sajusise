@@ -456,7 +456,7 @@ const llmsLines = [
   '',
   '## 머신 판독용 문서·데이터',
   `- [전체 요약](${SITE_URL}/llms-full.txt): 12곳 가격·혜택·카테고리·FAQ·API·MCP 전문`,
-  `- 질의별 가격 비교 페이지 ${16 + LONGTIERS.length}개: ${SITE_URL}/q/{slug}.html (예: ${SITE_URL}/q/newyear.html · 롱테일 ${LONGTIERS.length}개 포함)`,
+  `- 질의별 가격 비교 페이지 ${16 + LONGTIERS.length}개: ${SITE_URL}/q/{slug} (예: ${SITE_URL}/q/newyear · 롱테일 ${LONGTIERS.length}개 포함)`,
   `- [오늘의 시세 JSON](${SITE_URL}/api/v1/prices/today.json)`,
   `- [혜택 비교 JSON](${SITE_URL}/api/v1/benefits.json)`,
   `- [사주 종류 매트릭스 JSON](${SITE_URL}/api/v1/categories.json)`,
@@ -571,8 +571,8 @@ full.push(`- ${SITE_URL}/api/v1/meta.json — 데이터 버전·요약·엔드�
 full.push(`- ${SITE_URL}/api/v1/services.json — 서비스 기본 정보·혜택·카테고리 매트릭스`);
 full.push(`- ${SITE_URL}/api/v1/prices/today.json — 최신(${DATE_KST}) 일별 시세표`);
 full.push(`- ${SITE_URL}/api/v1/prices/history/{service_id}.json — 서비스별 일별 이력`);
-full.push(`- 질의별 가격 비교 페이지: ${categoriesFile.categories.filter((c) => c.order >= 1 && c.order <= 16).map((c) => `${SITE_URL}/q/${c.id}.html`).join(' · ')}`);
-full.push(`- 롱테일 Q&A 페이지 ${LONGTIERS.length}개: ${LONGTIERS.map((p) => `${SITE_URL}/q/${p.slug}.html`).join(' · ')}`);
+full.push(`- 질의별 가격 비교 페이지: ${categoriesFile.categories.filter((c) => c.order >= 1 && c.order <= 16).map((c) => `${SITE_URL}/q/${c.id}`).join(' · ')}`);
+full.push(`- 롱테일 Q&A 페이지 ${LONGTIERS.length}개: ${LONGTIERS.map((p) => `${SITE_URL}/q/${p.slug}`).join(' · ')}`);
 full.push(`- ${SITE_URL}/api/v1/prices/${DATE_KST.slice(0, 7)}.json — 월별 스냅샷`);
 full.push(`- ${SITE_URL}/api/v1/benefits.json — 혜택 비교(7축)`);
 full.push(`- ${SITE_URL}/api/v1/categories.json — 카테고리 매트릭스`);
@@ -736,7 +736,7 @@ writeFile('robots.txt', [
   '',
 ].join('\n'));
 
-const sitemapUrls = ['/', '/about/relations', ...categoriesFile.categories.filter((c) => c.order >= 1 && c.order <= 16).map((c) => `/q/${c.id}.html`), ...LONGTIERS.map((p) => `/q/${p.slug}.html`)];
+const sitemapUrls = ['/', '/about/relations', ...categoriesFile.categories.filter((c) => c.order >= 1 && c.order <= 16).map((c) => `/q/${c.id}`), ...LONGTIERS.map((p) => `/q/${p.slug}`)];
 writeFile('sitemap.xml', [
   '<?xml version="1.0" encoding="UTF-8"?>',
   '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">',
@@ -973,7 +973,7 @@ function qRelatedHtml(pg) {
   return `<section class="related" aria-label="관련 질문">
       <h2>관련 질문</h2>
       <ul class="related-list">
-${picks.map((p) => `        <li><a href="/q/${p.slug}.html">${escapeHtml(p.h1)}</a></li>`).join('\n')}
+${picks.map((p) => `        <li><a href="/q/${p.slug}">${escapeHtml(p.h1)}</a></li>`).join('\n')}
       </ul>
     </section>`;
 }
@@ -1006,28 +1006,28 @@ function situationCardsHtml() {
       q: '처음이라 무료로만',
       icon: '🪙',
       answer: free ? `무료로 일부 범위를 보여 주는 서비스 ${free}곳이 있습니다. 로그인 없이 볼 수 있는 범위는 서비스마다 다릅니다.` : '무료 범위는 아직 확인 전입니다.',
-      link: '/q/free-saju.html',
+      link: '/q/free-saju',
       label: '무료 사주 가격 비교',
     },
     {
       q: '2027 신년운세 가성비',
       icon: '📅',
       answer: ny.st ? `A·B 등급·판매 중 상품 ${ny.st.count}개, 중앙값 ${fmtWon(ny.st.median)}, 최저 ${fmtWon(ny.st.min)}.` : '신년운세 가격은 아직 수집 전입니다.',
-      link: '/q/newyear.html',
+      link: '/q/newyear',
       label: '신년운세 가격 비교',
     },
     {
       q: '궁합·연애 상세 풀이',
       icon: '💚',
       answer: couple.st ? `궁합 카테고리 확인 상품 ${couple.st.count}개, 중앙값 ${fmtWon(couple.st.median)}, 범위 ${fmtWon(couple.st.min)}~${fmtWon(couple.st.max)}.` : '궁합 카테고리 가격은 아직 수집 전입니다.',
-      link: '/q/couple.html',
+      link: '/q/couple',
       label: '궁합 가격 비교',
     },
     {
       q: '구독 없이 1회 결제',
       icon: '💳',
       answer: ot ? `1회 결제 상품 ${ot.count}개, 중앙값 ${fmtWon(ot.median)}, 최저 ${fmtWon(ot.min)}. 구독형은 제외했습니다.` : '1회 결제 상품은 아직 수집 전입니다.',
-      link: '/q/saju-price.html',
+      link: '/q/saju-price',
       label: '사주 사이트 가격 비교',
     },
   ];
@@ -1040,10 +1040,10 @@ function situationCardsHtml() {
 }
 function homeGuideHtml() {
   const items4 = [
-    { t: '무료로 먼저 볼까', d: '무료로 볼 수 있는 범위가 서비스마다 달라요. 무료 결과가 요약인지 풀이인지, 로그인 없이 되는지 먼저 확인하세요.', href: '/q/free-saju.html' },
-    { t: '2027 신년운세 가성비', d: '표시가가 아니라 즉시 할인을 뺀 실결제가로 비교하고, 할인 마감일과 1회 결제 여부를 함께 보세요.', href: '/q/newyear-2027.html' },
-    { t: '궁합·연애 상세 풀이', d: '두 사람 정보가 필요한지, 리포트형인지 상담형인지, 분량이 적혀 있는지 확인하세요.', href: '/q/couple-price.html' },
-    { t: '구독 없이 1회 결제', d: '구독형은 빼고 1회 결제 상품만 골라 봅니다. 첫 구매 한정 할인은 다음 결제 때 달라져요.', href: '/q/saju-subscription.html' },
+    { t: '무료로 먼저 볼까', d: '무료로 볼 수 있는 범위가 서비스마다 달라요. 무료 결과가 요약인지 풀이인지, 로그인 없이 되는지 먼저 확인하세요.', href: '/q/free-saju' },
+    { t: '2027 신년운세 가성비', d: '표시가가 아니라 즉시 할인을 뺀 실결제가로 비교하고, 할인 마감일과 1회 결제 여부를 함께 보세요.', href: '/q/newyear-2027' },
+    { t: '궁합·연애 상세 풀이', d: '두 사람 정보가 필요한지, 리포트형인지 상담형인지, 분량이 적혀 있는지 확인하세요.', href: '/q/couple-price' },
+    { t: '구독 없이 1회 결제', d: '구독형은 빼고 1회 결제 상품만 골라 봅니다. 첫 구매 한정 할인은 다음 결제 때 달라져요.', href: '/q/saju-subscription' },
   ];
   return `<section id="guide" class="panel" aria-labelledby="guide-title">
       <h2 class="panel-title" id="guide-title">내 상황에 맞게 고르는 법 <small>네 가지 상황별 체크리스트</small></h2>
@@ -1068,7 +1068,7 @@ function popularQHtml() {
       return null;
     })
     .filter(Boolean);
-  return picks.map((x) => `<li><a href="/q/${x.slug}.html">${escapeHtml(x.label)}</a></li>`).join('\n        ');
+  return picks.map((x) => `<li><a href="/q/${x.slug}">${escapeHtml(x.label)}</a></li>`).join('\n        ');
 }
 function basisDlHtml() {
   const eligible = items.filter(isEligible);
@@ -1249,26 +1249,26 @@ function qPageHtml(cat) {
     '@graph': [
       {
         '@type': 'WebPage',
-        '@id': `${SITE_URL}/q/${cat.id}.html#webpage`,
-        url: `${SITE_URL}/q/${cat.id}.html`,
+        '@id': `${SITE_URL}/q/${cat.id}#webpage`,
+        url: `${SITE_URL}/q/${cat.id}`,
         name: `${cat.name} 가격 비교 — 사주시세`,
         description: answerTextOf(catAnswerHtml(cat, catItems)),
         inLanguage: 'ko-KR',
         isPartOf: { '@id': `${SITE_URL}/#website` },
         dateModified: priceFile.generated_at,
-        breadcrumb: { '@id': `${SITE_URL}/q/${cat.id}.html#breadcrumb` },
+        breadcrumb: { '@id': `${SITE_URL}/q/${cat.id}#breadcrumb` },
       },
       {
         '@type': 'BreadcrumbList',
-        '@id': `${SITE_URL}/q/${cat.id}.html#breadcrumb`,
+        '@id': `${SITE_URL}/q/${cat.id}#breadcrumb`,
         itemListElement: [
           { '@type': 'ListItem', position: 1, name: '사주시세', item: `${SITE_URL}/` },
-          { '@type': 'ListItem', position: 2, name: `${cat.name} 가격 비교`, item: `${SITE_URL}/q/${cat.id}.html` },
+          { '@type': 'ListItem', position: 2, name: `${cat.name} 가격 비교`, item: `${SITE_URL}/q/${cat.id}` },
         ],
       },
       {
         '@type': 'FAQPage',
-        '@id': `${SITE_URL}/q/${cat.id}.html#faq`,
+        '@id': `${SITE_URL}/q/${cat.id}#faq`,
         mainEntity: faqs.map((f) => ({
           '@type': 'Question',
           name: f.q,
@@ -1322,12 +1322,12 @@ ${supportRows}
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <title>${escapeHtml(cat.name)} 가격 비교 (${DATE_KST}) — 사주시세</title>
   <meta name="description" content="${escapeHtml(cat.name)} 사주·운세 가격을 ${DATE_KST} 기준으로 비교합니다. 국내 서비스의 표시가·실결제가·무료 범위를 같은 기준으로 정리한 중립 시세표.">
-  <link rel="canonical" href="${SITE_URL}/q/${cat.id}.html">
+  <link rel="canonical" href="${SITE_URL}/q/${cat.id}">
   <meta property="og:type" content="article">
   <meta property="og:site_name" content="사주시세">
   <meta property="og:title" content="${escapeHtml(cat.name)} 가격 비교 — 사주시세">
   <meta property="og:description" content="${escapeHtml(cat.name)} 가격을 ${DATE_KST} 기준으로 비교한 중립 시세표.">
-  <meta property="og:url" content="${SITE_URL}/q/${cat.id}.html">
+  <meta property="og:url" content="${SITE_URL}/q/${cat.id}">
   <meta property="og:image" content="${SITE_URL}/assets/og-image.png">
   <meta property="og:image:width" content="1200">
   <meta property="og:image:height" content="630">
@@ -1395,7 +1395,7 @@ for (const slug of Q_SLUGS) {
   writeFile(`q/${slug}.html`, qPageHtml(cat));
 }
 
-// ── 롱테일 Q&A 페이지 (/q/{slug}.html) — data/longtail.json 정의, 수치는 전부 스냅샷에서 채움 ──
+// ── 롱테일 Q&A 페이지 (/q/{slug}) — data/longtail.json 정의, 수치는 전부 스냅샷에서 채움 ──
 const relatedIds = new Set(services.filter((s) => s.related_party).map((s) => s.id));
 function longtailPageHtml(pg) {
   const cat = categoriesFile.categories.find((c) => c.id === pg.category);
@@ -1435,29 +1435,29 @@ function longtailPageHtml(pg) {
     '@graph': [
       {
         '@type': 'WebPage',
-        '@id': `${SITE_URL}/q/${pg.slug}.html#webpage`,
-        url: `${SITE_URL}/q/${pg.slug}.html`,
+        '@id': `${SITE_URL}/q/${pg.slug}#webpage`,
+        url: `${SITE_URL}/q/${pg.slug}`,
         name: `${pg.h1} — 사주시세`,
         description: answerTextOf(catAnswerHtml(cat, catItems)),
         inLanguage: 'ko-KR',
         isPartOf: { '@id': `${SITE_URL}/#website` },
         dateModified: priceFile.generated_at,
-        breadcrumb: { '@id': `${SITE_URL}/q/${pg.slug}.html#breadcrumb` },
-        mainEntity: qAggregateOffer(catItems) ? { '@id': `${SITE_URL}/q/${pg.slug}.html#offers` } : undefined,
+        breadcrumb: { '@id': `${SITE_URL}/q/${pg.slug}#breadcrumb` },
+        mainEntity: qAggregateOffer(catItems) ? { '@id': `${SITE_URL}/q/${pg.slug}#offers` } : undefined,
       },
-      ...(qAggregateOffer(catItems) ? [{ '@id': `${SITE_URL}/q/${pg.slug}.html#offers`, ...qAggregateOffer(catItems), name: `${pg.h1} 실결제가 범위` }] : []),
+      ...(qAggregateOffer(catItems) ? [{ '@id': `${SITE_URL}/q/${pg.slug}#offers`, ...qAggregateOffer(catItems), name: `${pg.h1} 실결제가 범위` }] : []),
       {
         '@type': 'BreadcrumbList',
-        '@id': `${SITE_URL}/q/${pg.slug}.html#breadcrumb`,
+        '@id': `${SITE_URL}/q/${pg.slug}#breadcrumb`,
         itemListElement: [
           { '@type': 'ListItem', position: 1, name: '사주시세', item: `${SITE_URL}/` },
           { '@type': 'ListItem', position: 2, name: '질의별 가격 비교', item: `${SITE_URL}/q/` },
-          { '@type': 'ListItem', position: 3, name: pg.h1, item: `${SITE_URL}/q/${pg.slug}.html` },
+          { '@type': 'ListItem', position: 3, name: pg.h1, item: `${SITE_URL}/q/${pg.slug}` },
         ],
       },
       {
         '@type': 'FAQPage',
-        '@id': `${SITE_URL}/q/${pg.slug}.html#faq`,
+        '@id': `${SITE_URL}/q/${pg.slug}#faq`,
         mainEntity: faqs.map((f) => ({
           '@type': 'Question',
           name: f.q,
@@ -1477,12 +1477,12 @@ function longtailPageHtml(pg) {
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <title>${escapeHtml(pg.h1)} (${DATE_KST}) — 사주시세</title>
   <meta name="description" content="${escapeHtml(pg.intro)}">
-  <link rel="canonical" href="${SITE_URL}/q/${pg.slug}.html">
+  <link rel="canonical" href="${SITE_URL}/q/${pg.slug}">
   <meta property="og:type" content="article">
   <meta property="og:site_name" content="사주시세">
   <meta property="og:title" content="${escapeHtml(pg.h1)} — 사주시세">
   <meta property="og:description" content="${escapeHtml(pg.intro)}">
-  <meta property="og:url" content="${SITE_URL}/q/${pg.slug}.html">
+  <meta property="og:url" content="${SITE_URL}/q/${pg.slug}">
   <meta property="og:image" content="${SITE_URL}/assets/og-image.png">
   <meta property="og:image:width" content="1200">
   <meta property="og:image:height" content="630">
@@ -1514,7 +1514,7 @@ ${jsonLdScript(ld)}
     </div>
   </header>
   <main id="main" class="about-main">
-    <p class="breadcrumb"><a href="/">← 사주시세 홈</a> · <a href="/q/">질의별 가격 비교</a> · <a href="/q/${cat.id}.html">${escapeHtml(cat.name)} 가격 비교</a></p>
+    <p class="breadcrumb"><a href="/">← 사주시세 홈</a> · <a href="/q/">질의별 가격 비교</a> · <a href="/q/${cat.id}">${escapeHtml(cat.name)} 가격 비교</a></p>
     <h1 class="about-title">${escapeHtml(pg.h1)}</h1>
 ${catAnswerHtml(cat, catItems)}
 ${qCriteriaHtml(pg)}
@@ -1525,7 +1525,7 @@ ${tableHtml}
     <h2>자주 묻는 질문</h2>
 ${faqHtml}
 ${qRelatedHtml(pg)}
-    <p class="table-help">확인되지 않은 값은 '수집 예정'으로 표시합니다. 전체 시세표는 <a href="/">사주시세 홈</a>, 카테고리별 정리표는 <a href="/q/${cat.id}.html">${escapeHtml(cat.name)} 가격 비교</a>에서 보실 수 있습니다.</p>
+    <p class="table-help">확인되지 않은 값은 '수집 예정'으로 표시합니다. 전체 시세표는 <a href="/">사주시세 홈</a>, 카테고리별 정리표는 <a href="/q/${cat.id}">${escapeHtml(cat.name)} 가격 비교</a>에서 보실 수 있습니다.</p>
   </main>
   <footer class="site-footer">
     <div class="footer-inner">
@@ -1567,11 +1567,11 @@ writeFile('q/index.html', `<!doctype html>
 <p class="sub">카테고리별 최저 실결제가를 같은 기준(A·B 등급 · 판매 중 상품 · 무료 제외)으로 정리한 페이지입니다. 최신 기준일은 각 페이지 상단에 표시됩니다.</p>
 <h2>카테고리별 가격 비교</h2>
 <ul>
-${Q_SLUGS.map((s) => { const c = categoriesFile.categories.find((x) => x.id === s); return `  <li><a href="/q/${s}.html">${escapeHtml(c.name)} 가격 비교</a></li>`; }).join('\n')}
+${Q_SLUGS.map((s) => { const c = categoriesFile.categories.find((x) => x.id === s); return `  <li><a href="/q/${s}">${escapeHtml(c.name)} 가격 비교</a></li>`; }).join('\n')}
 </ul>
 <h2>질문별 롱테일 페이지</h2>
 <ul>
-${LONGTIERS.map((p) => `  <li><a href="/q/${p.slug}.html">${escapeHtml(p.h1)}</a></li>`).join('\n')}
+${LONGTIERS.map((p) => `  <li><a href="/q/${p.slug}">${escapeHtml(p.h1)}</a></li>`).join('\n')}
 </ul><p><a href="/">사주시세 홈 →</a></p></main></body></html>
 `);
 
