@@ -381,3 +381,26 @@ test('내부 /q/<slug> 링크는 실제로 빌드된 페이지를 가리킨다 (
   const taekil = readFileSync(join(qDir, 'taekil-price.html'), 'utf8');
   assert.ok(!taekil.includes('href="/q/taekil"'), '택일은 없는 카테고리 페이지로 링크하지 않음');
 });
+
+test('_redirects: 없는 카테고리 주소(/q/<id>·.html)는 같은 카테고리 가격 비교 페이지로 301', () => {
+  const file = join(PUB, '_redirects');
+  assert.ok(existsSync(file), '_redirects 생성');
+  const lines = readFileSync(file, 'utf8').split('\n').filter(Boolean);
+  const map = Object.fromEntries(lines.map((l) => {
+    const [from, to, code] = l.split(/\s+/);
+    assert.equal(code, '301', `${from}: 301`);
+    return [from, to];
+  }));
+  const qDir = join(PUB, 'q');
+  for (const slug of ['manseryeok', 'taekil', 'naming']) {
+    const target = `/q/${slug}-price`;
+    assert.equal(map[`/q/${slug}`], target, `/q/${slug} → ${target}`);
+    assert.equal(map[`/q/${slug}.html`], target, `/q/${slug}.html → ${target}`);
+    assert.ok(existsSync(join(qDir, `${slug}-price.html`)), `${target} 페이지 존재`);
+  }
+  // 카테고리 정리표가 있는 1~16번은 리다이렉트하지 않는다
+  const cats = JSON.parse(readFileSync(join(ROOT, 'data', 'categories.json'), 'utf8')).categories;
+  for (const c of cats.filter((x) => x.order >= 1 && x.order <= 16)) {
+    assert.ok(!map[`/q/${c.id}`], `${c.id} 는 리다이렉트 없음`);
+  }
+});

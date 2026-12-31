@@ -765,6 +765,18 @@ writeFile('_headers', [
   '',
 ].join('\n'));
 
+// 4-6b. _redirects — 카테고리 정리표 페이지가 없는 카테고리(17~19번: 만세력·택일·작명)의
+// 옛 /q/<cat.id> 주소(과거 내부 링크·크롤·외부 링크로 404 가 됨)를 같은 카테고리의
+// '가격 비교' 롱테일 페이지로 301 한다. (GSC '찾을 수 없음' 정리 + 들어오는 링크 유지)
+const redirectLines = categoriesFile.categories
+  .filter((c) => !(c.order >= 1 && c.order <= 16))
+  .flatMap((c) => {
+    const pg = LONGTIERS.find((p) => p.category === c.id && /-price$/.test(p.slug));
+    if (!pg) return [];
+    return [`/q/${c.id} /q/${pg.slug} 301`, `/q/${c.id}.html /q/${pg.slug} 301`];
+  });
+if (redirectLines.length) writeFile('_redirects', [...redirectLines, ''].join('\n'));
+
 // 4-7. 요약 카드 HTML (빌드 시 데이터에서 생성 → 단일 소스)
 function heroStatsHtml() {
   const fl = summary.free_scope_leader;
