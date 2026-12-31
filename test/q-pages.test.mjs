@@ -353,3 +353,31 @@ test('색인 URL은 확장자 없는 /q/<slug> (canonical·sitemap·내부링크
   const llms = readFileSync(join(PUB, 'llms-full.txt'), 'utf8');
   assert.ok(!/\/q\/[a-z0-9_-]+\.html/.test(llms), 'llms-full 에 .html URL 없음');
 });
+
+test('내부 /q/<slug> 링크는 실제로 빌드된 페이지를 가리킨다 (없는 카테고리 페이지 링크 금지)', () => {
+  const qDir = join(PUB, 'q');
+  const qFiles = readdirSync(qDir).filter((f) => f.endsWith('.html'));
+  const qPages = new Set(qFiles.map((f) => f.slice(0, -5)));
+  // 17~19번(만세력·택일·작명)은 카테고리 페이지가 없다 — 링크를 걸면 404 가 된다
+  for (const slug of ['manseryeok', 'taekil', 'naming']) {
+    assert.ok(!qPages.has(slug), `${slug} 카테고리 페이지는 아직 없다`);
+  }
+  const htmlFiles = [
+    join(PUB, 'index.html'),
+    join(PUB, 'about', 'relations.html'),
+    join(PUB, '404.html'),
+    ...qFiles.map((f) => join(qDir, f)),
+  ];
+  const missing = [];
+  for (const file of htmlFiles) {
+    const html = readFileSync(file, 'utf8');
+    for (const m of html.matchAll(/href="\/q\/([a-z0-9_-]+)"/g)) {
+      if (!qPages.has(m[1])) missing.push(`${file.replace(PUB, 'public')} → /q/${m[1]}`);
+    }
+  }
+  assert.deepEqual(missing, [], `없는 /q 페이지를 가리키는 링크: ${missing.join(', ')}`);
+  const manse = readFileSync(join(qDir, 'free-manseryeok.html'), 'utf8');
+  assert.ok(manse.includes('href="/q/manseryeok-price"'), '만세력 롱테일은 만세력 가격 비교 페이지로 연결');
+  const taekil = readFileSync(join(qDir, 'taekil-price.html'), 'utf8');
+  assert.ok(!taekil.includes('href="/q/taekil"'), '택일은 없는 카테고리 페이지로 링크하지 않음');
+});

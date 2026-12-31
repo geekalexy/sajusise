@@ -1399,6 +1399,15 @@ for (const slug of Q_SLUGS) {
 const relatedIds = new Set(services.filter((s) => s.related_party).map((s) => s.id));
 function longtailPageHtml(pg) {
   const cat = categoriesFile.categories.find((c) => c.id === pg.category);
+  // 카테고리 정리표(/q/<cat.id>)는 상위 16개(order 1~16)만 만든다.
+  // 17~19번(만세력·택일·작명)은 롱테일 페이지만 있어서 /q/<cat.id> 가 404 가 된다.
+  // 카테고리 페이지가 있으면 그리로, 없으면 같은 카테고리의 '가격 비교' 롱테일 페이지로 보내고,
+  // 그마저 없으면(그 페이지 자신) 카테고리 링크를 아예 넣지 않는다.
+  const catPageExists = Q_SLUGS.includes(cat.id);
+  const catPricePg = LONGTIERS.find((p) => p.category === cat.id && p.slug !== pg.slug && /-price$/.test(p.slug));
+  const catLink = catPageExists
+    ? { href: `/q/${cat.id}`, label: `${cat.name} 가격 비교` }
+    : (catPricePg ? { href: `/q/${catPricePg.slug}`, label: catPricePg.h1 } : null);
   const catItems = items.filter((it) => (it.category || []).includes(pg.category) && isEligible(it)).sort(byFinalAsc);
   const cheapest = catItems[0] || null;
   const freeSvcs = services.filter((s) => s.categories && s.categories[pg.category] && s.categories[pg.category].free === true);
@@ -1514,7 +1523,7 @@ ${jsonLdScript(ld)}
     </div>
   </header>
   <main id="main" class="about-main">
-    <p class="breadcrumb"><a href="/">← 사주시세 홈</a> · <a href="/q/">질의별 가격 비교</a> · <a href="/q/${cat.id}">${escapeHtml(cat.name)} 가격 비교</a></p>
+    <p class="breadcrumb"><a href="/">← 사주시세 홈</a> · <a href="/q/">질의별 가격 비교</a>${catLink ? ` · <a href="${catLink.href}">${escapeHtml(catLink.label)}</a>` : ''}</p>
     <h1 class="about-title">${escapeHtml(pg.h1)}</h1>
 ${catAnswerHtml(cat, catItems)}
 ${qCriteriaHtml(pg)}
@@ -1525,7 +1534,7 @@ ${tableHtml}
     <h2>자주 묻는 질문</h2>
 ${faqHtml}
 ${qRelatedHtml(pg)}
-    <p class="table-help">확인되지 않은 값은 '수집 예정'으로 표시합니다. 전체 시세표는 <a href="/">사주시세 홈</a>, 카테고리별 정리표는 <a href="/q/${cat.id}">${escapeHtml(cat.name)} 가격 비교</a>에서 보실 수 있습니다.</p>
+    <p class="table-help">확인되지 않은 값은 '수집 예정'으로 표시합니다. 전체 시세표는 <a href="/">사주시세 홈</a>, 카테고리별 정리표는 ${catLink ? `<a href="${catLink.href}">${escapeHtml(catLink.label)}</a>` : '<a href="/q/">질의별 가격 비교</a>'}에서 보실 수 있습니다.</p>
   </main>
   <footer class="site-footer">
     <div class="footer-inner">
