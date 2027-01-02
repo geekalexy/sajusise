@@ -19,6 +19,7 @@
     "mcp": "node mcp/server.mjs",
     "mcp:http": "node mcp/server.mjs --http --port 8787",
     "worker:build": "node scripts/build-worker.mjs",
+    "verify:seo": "node scripts/verify-seo.mjs",
     "verify:remote": "node verify-local/verify-remote-mcp.mjs"
   }
 }
