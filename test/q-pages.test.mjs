@@ -2,16 +2,25 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import { execFileSync } from 'node:child_process';
-import { readFileSync, existsSync, readdirSync } from 'node:fs';
+import { tmpdir } from 'node:os';
+import { cpSync, mkdtempSync, rmSync, readFileSync, existsSync, readdirSync } from 'node:fs';
 import { join, dirname, resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
 
+import { comparisonPages, validateSlugs } from '../scripts/longtail.mjs';
+
 const ROOT = resolve(dirname(fileURLToPath(import.meta.url)), '..');
-const PUB = join(ROOT, 'public');
+// Worker 테스트가 읽는 실제 public/과 분리한다. 빌드는 매번 출력 폴더를 지운다.
+const fixture = mkdtempSync(join(tmpdir(), 'sajusise-q-'));
+test.after(() => rmSync(fixture, { recursive: true, force: true }));
+const PUB = join(fixture, 'public');
 
 test('build: /q 16페이지·h1·FAQ·404·sitemap 산출물', () => {
-  execFileSync(process.execPath, [join(ROOT, 'scripts/build.mjs')], {
-    cwd: ROOT,
+  for (const dir of ['scripts', 'src', 'data', 'mcp']) {
+    cpSync(join(ROOT, dir), join(fixture, dir), { recursive: true });
+  }
+  execFileSync(process.execPath, [join(fixture, 'scripts/build.mjs')], {
+    cwd: fixture,
     env: { ...process.env, SITE_URL: 'https://sajusise.com' },
     stdio: 'pipe',
   });
@@ -403,4 +412,56 @@ test('_redirects: 없는 카테고리 주소(/q/<id>·.html)는 같은 카테고
   for (const c of cats.filter((x) => x.order >= 1 && x.order <= 16)) {
     assert.ok(!map[`/q/${c.id}`], `${c.id} 는 리다이렉트 없음`);
   }
+});
+
+test('롱테일 구성은 서비스 순서와 무관하며 카테고리·301·기존 시드 주소를 보존한다', () => {
+  const { services } = JSON.parse(readFileSync(join(ROOT, 'data/services.json')));
+  const { categories } = JSON.parse(readFileSync(join(ROOT, 'data/categories.json')));
+  const { pages } = JSON.parse(readFileSync(join(ROOT, 'data/longtail.json')));
+  const generated = comparisonPages(services, categories);
+  assert.deepEqual(generated, comparisonPages([...services].reverse(), categories));
+  assert.equal(pages.length + generated.length, 193);
+  validateSlugs(categories, [...pages, ...generated]);
+  for (const slug of ['index', 'manseryeok', 'newyear', '../escape', pages[0].slug]) {
+    assert.throws(() => validateSlugs(categories, [...pages, { slug }]));
+  }
+  const menuPages = generated.filter(p => p.kind === 'menu');
+  for (const p of menuPages) {
+    const cell = p.providers[0].categories[p.category];
+    assert(cell.supported && ['A', 'B'].includes(cell.confidence));
+  }
+  assert.equal(comparisonPages([{ id: 'example', confidence: 'C' }], categories).some(p => p.providers), false);
+});
+
+test('생성 페이지 상품·금액·날짜·첫 결제 조건을 원본 스냅샷과 대조한다', () => {
+  const { services } = JSON.parse(readFileSync(join(ROOT, 'data/services.json')));
+  const { categories } = JSON.parse(readFileSync(join(ROOT, 'data/categories.json')));
+  const dir = join(ROOT, 'data/prices');
+  const latest = readdirSync(dir).filter(f => /^\d{4}-\d\d-\d\d\.json$/.test(f)).sort().at(-1);
+  const { items } = JSON.parse(readFileSync(join(dir, latest)));
+  for (const page of comparisonPages(services, categories)) {
+    const html = readFileSync(join(PUB, 'q', page.slug + '.html'), 'utf8');
+    const rows = [...html.matchAll(/<tr data-product="([^"]+)">([\s\S]*?)<\/tr>/g)];
+    const expected = items.filter(i => ['A', 'B'].includes(i.confidence) && i.availability === 'available'
+      && i.price_type !== 'free' && Number.isFinite(i.final_price_krw)
+      && (!page.category || i.category.includes(page.category))
+      && (page.units ? page.units.includes(i.price_type) : page.providers.some(s => s.id === i.service_id)));
+    assert.deepEqual(rows.map(m => m[1]), expected.map(i => i.product_id), page.slug);
+    if (!rows.length) assert(html.includes('가격은 미확인'), page.slug);
+    if (page.kind === 'menu' && page.providers[0].categories[page.category].availability === 'preparing') {
+      assert(html.includes('판매 준비 중'), page.slug);
+      assert.equal(rows.length, 0, page.slug);
+    }
+    if (html.includes('운나리')) assert(html.includes('badge-rel'), page.slug);
+    rows.forEach(([, id, row], index) => {
+      const item = expected[index];
+      assert(row.includes('<td>' + item.final_price_krw.toLocaleString('ko-KR') + '원</td>'), id);
+      assert(row.includes(item.last_verified_at.slice(0, 10)), id);
+      assert.equal(row.includes('첫 결제 한정'), !!item.first_purchase_only, id);
+      assert.equal(row.includes('이전 확인가'), item.status === 'unchanged_unverified', id);
+    });
+  }
+  const consult = readFileSync(join(PUB, 'q/phone_consult.html'), 'utf8');
+  assert(!consult.includes('"@type": "AggregateOffer"'));
+  assert(consult.includes('30초당') && consult.includes('상담 1건'));
 });

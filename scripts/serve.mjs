@@ -1,6 +1,7 @@
 #!/usr/bin/env node
 // 사주시세 로컬 정적 서버 (외부 의존성 0). public/ 디렉터리를 제공한다.
 // 사용: node scripts/serve.mjs [--port 4173]
+import { existsSync, readFileSync } from 'node:fs';
 import { createServer } from 'node:http';
 import { readFile, stat } from 'node:fs/promises';
 import { extname, join, normalize, resolve, dirname, sep } from 'node:path';
@@ -22,6 +23,15 @@ const MIME = {
 };
 
 export function startStaticServer({ port = 4173, host = '127.0.0.1', root = PUBLIC_DIR } = {}) {
+  // 빌드가 생성하는 사이트 내부 고정 경로 301만 적용한다.
+  const rules = join(root, '_redirects');
+  const redirects = new Map();
+  if (existsSync(rules)) {
+    for (const line of readFileSync(rules, 'utf8').split('\n')) {
+      const [from, to, code] = line.trim().split(/\s+/);
+      if (code === '301' && /^\/[a-z0-9_/-]*$/.test(to) && !to.startsWith('//')) redirects.set(from, to);
+    }
+  }
   const server = createServer(async (req, res) => {
     try {
       if (req.method !== 'GET' && req.method !== 'HEAD') {
@@ -38,7 +48,12 @@ export function startStaticServer({ port = 4173, host = '127.0.0.1', root = PUBL
         res.end('Bad Request');
         return;
       }
-      if (pathname === '/') pathname = '/index.html';
+      if (redirects.has(pathname)) {
+        res.writeHead(301, { Location: redirects.get(pathname) + url.search });
+        res.end();
+        return;
+      }
+      if (/^\/(q|about)\/[a-z0-9_-]+$/.test(pathname)) pathname += '.html';
       if (pathname.endsWith('/')) pathname += 'index.html';
       const filePath = normalize(join(root, pathname));
       if (filePath !== root && !filePath.startsWith(root + sep)) {
